@@ -1,0 +1,3719 @@
+[
+ {
+  "id": 204,
+  "pl": "one, oni (o zwierzętach i rzeczach); je, ich",
+  "ex": {
+   "t": [
+    "我",
+    "家",
+    "有",
+    "两",
+    "只",
+    "猫",
+    "，",
+    "它们",
+    "都",
+    "很",
+    "可爱",
+    "。"
+   ],
+   "pl": "Mam w domu dwa koty, oba są bardzo słodkie.",
+   "en": "I have two cats at home; they're both very cute."
+  }
+ },
+ {
+  "id": 205,
+  "pl": "one (o kobietach); je, ich",
+  "ex": {
+   "t": [
+    "她们",
+    "是",
+    "我",
+    "的",
+    "大学",
+    "同学",
+    "。"
+   ],
+   "pl": "One są moimi koleżankami ze studiów.",
+   "en": "They are my university classmates."
+  }
+ },
+ {
+  "id": 206,
+  "pl": "zbyt, za (bardzo); bardzo",
+  "ex": {
+   "t": [
+    "这",
+    "件",
+    "衣服",
+    "太",
+    "贵",
+    "了",
+    "。"
+   ],
+   "pl": "To ubranie jest za drogie.",
+   "en": "This piece of clothing is too expensive."
+  }
+ },
+ {
+  "id": 207,
+  "pl": "dzień; niebo",
+  "ex": {
+   "t": [
+    "我",
+    "在",
+    "北京",
+    "住",
+    "了",
+    "三",
+    "天",
+    "。"
+   ],
+   "pl": "Spędziłem w Pekinie trzy dni.",
+   "en": "I stayed in Beijing for three days."
+  }
+ },
+ {
+  "id": 208,
+  "pl": "pogoda",
+  "ex": {
+   "t": [
+    "今天",
+    "天气",
+    "很",
+    "好",
+    "，",
+    "我们",
+    "去",
+    "公园",
+    "吧",
+    "。"
+   ],
+   "pl": "Dziś jest ładna pogoda, chodźmy do parku.",
+   "en": "The weather is nice today; let's go to the park."
+  }
+ },
+ {
+  "id": 209,
+  "pl": "słuchać; słyszeć; słuchać się (kogoś)",
+  "ex": {
+   "t": [
+    "我",
+    "每",
+    "天",
+    "晚上",
+    "听",
+    "音乐",
+    "。"
+   ],
+   "pl": "Każdego wieczoru słucham muzyki.",
+   "en": "I listen to music every evening."
+  }
+ },
+ {
+  "id": 210,
+  "pl": "usłyszeć; słyszeć",
+  "ex": {
+   "t": [
+    "你",
+    "听见",
+    "了",
+    "吗",
+    "？",
+    "外面",
+    "下雨",
+    "了",
+    "。"
+   ],
+   "pl": "Słyszysz? Na dworze pada deszcz.",
+   "en": "Do you hear that? It's raining outside."
+  }
+ },
+ {
+  "id": 211,
+  "pl": "kolega z klasy, koleżanka z klasy",
+  "ex": {
+   "t": [
+    "他",
+    "是",
+    "我",
+    "的",
+    "同学",
+    "，",
+    "我们",
+    "每",
+    "天",
+    "一起",
+    "上学",
+    "。"
+   ],
+   "pl": "To mój kolega z klasy, codziennie razem chodzimy do szkoły.",
+   "en": "He's my classmate; we go to school together every day."
+  }
+ },
+ {
+  "id": 212,
+  "pl": "zewnątrz, na zewnątrz; poza tym, oprócz",
+  "ex": {
+   "t": [
+    "门",
+    "外",
+    "有",
+    "人",
+    "在",
+    "等",
+    "你",
+    "。"
+   ],
+   "pl": "Ktoś czeka na ciebie za drzwiami.",
+   "en": "Someone is waiting for you outside the door."
+  }
+ },
+ {
+  "id": 213,
+  "pl": "na zewnątrz, na dworze; zewnętrzna strona",
+  "ex": {
+   "t": [
+    "外边",
+    "很",
+    "冷",
+    "，",
+    "我们",
+    "在",
+    "家",
+    "看",
+    "电视",
+    "吧",
+    "。"
+   ],
+   "pl": "Na dworze jest zimno, pooglądajmy telewizję w domu.",
+   "en": "It's cold outside; let's watch TV at home."
+  }
+ },
+ {
+  "id": 214,
+  "pl": "bawić się; grać; dobrze się bawić",
+  "ex": {
+   "t": [
+    "我",
+    "弟弟",
+    "在",
+    "外面",
+    "玩",
+    "呢",
+    "。"
+   ],
+   "pl": "Mój młodszy brat bawi się na dworze.",
+   "en": "My younger brother is playing outside."
+  }
+ },
+ {
+  "id": 215,
+  "pl": "wieczór; noc; późno, późny",
+  "ex": {
+   "t": [
+    "我",
+    "从",
+    "早",
+    "到",
+    "晚",
+    "都",
+    "在",
+    "工作",
+    "。"
+   ],
+   "pl": "Pracuję od rana do wieczora.",
+   "en": "I work from morning till night."
+  }
+ },
+ {
+  "id": 216,
+  "pl": "kolacja",
+  "ex": {
+   "t": [
+    "我们",
+    "七",
+    "点",
+    "吃",
+    "晚饭",
+    "。"
+   ],
+   "pl": "Jemy kolację o siódmej.",
+   "en": "We have dinner at seven."
+  }
+ },
+ {
+  "id": 217,
+  "pl": "wieczór; noc; wieczorem",
+  "ex": {
+   "t": [
+    "你",
+    "晚上",
+    "想",
+    "吃",
+    "什么",
+    "？"
+   ],
+   "pl": "Co chcesz zjeść wieczorem?",
+   "en": "What do you want to eat this evening?"
+  }
+ },
+ {
+  "id": 218,
+  "pl": "halo (przez telefon)",
+  "ex": {
+   "t": [
+    "喂",
+    "，",
+    "请问",
+    "王老师",
+    "在",
+    "吗",
+    "？"
+   ],
+   "pl": "Halo, czy zastałem nauczyciela Wanga?",
+   "en": "Hello, is Teacher Wang there?"
+  }
+ },
+ {
+  "id": 219,
+  "pl": "pytać; zapytać",
+  "ex": {
+   "t": [
+    "不",
+    "懂",
+    "的",
+    "时候",
+    "，",
+    "你",
+    "可以",
+    "问",
+    "老师",
+    "。"
+   ],
+   "pl": "Kiedy czegoś nie rozumiesz, możesz zapytać nauczyciela.",
+   "en": "When you don't understand something, you can ask the teacher."
+  }
+ },
+ {
+  "id": 220,
+  "pl": "pytanie; problem",
+  "ex": {
+   "t": [
+    "没",
+    "问题",
+    "，",
+    "我",
+    "明天",
+    "帮",
+    "你",
+    "。"
+   ],
+   "pl": "Nie ma problemu, jutro ci pomogę.",
+   "en": "No problem, I'll help you tomorrow."
+  }
+ },
+ {
+  "id": 221,
+  "pl": "ja; mnie; mój",
+  "ex": {
+   "t": [
+    "我",
+    "叫",
+    "李明",
+    "，",
+    "是",
+    "大学生",
+    "。"
+   ],
+   "pl": "Nazywam się Li Ming, jestem studentem.",
+   "en": "My name is Li Ming; I'm a university student."
+  }
+ },
+ {
+  "id": 222,
+  "pl": "my; nas, nam",
+  "ex": {
+   "t": [
+    "我们",
+    "明天",
+    "一起",
+    "去",
+    "看",
+    "电影",
+    "吧",
+    "。"
+   ],
+   "pl": "Chodźmy jutro razem do kina.",
+   "en": "Let's go see a movie together tomorrow."
+  }
+ },
+ {
+  "id": 223,
+  "pl": "pięć; 5",
+  "ex": {
+   "t": [
+    "我",
+    "家",
+    "有",
+    "五",
+    "口",
+    "人",
+    "。"
+   ],
+   "pl": "Moja rodzina liczy pięć osób.",
+   "en": "There are five people in my family."
+  }
+ },
+ {
+  "id": 224,
+  "pl": "obiad (posiłek w południe); lunch",
+  "ex": {
+   "t": [
+    "我",
+    "中午",
+    "在",
+    "公司",
+    "吃",
+    "午饭",
+    "。"
+   ],
+   "pl": "W południe jem lunch w firmie.",
+   "en": "I have lunch at the office at noon."
+  }
+ },
+ {
+  "id": 225,
+  "pl": "lubić; przepadać za; podobać się",
+  "ex": {
+   "t": [
+    "我",
+    "很",
+    "喜欢",
+    "吃",
+    "中国",
+    "菜",
+    "。"
+   ],
+   "pl": "Bardzo lubię chińskie jedzenie.",
+   "en": "I really like Chinese food."
+  }
+ },
+ {
+  "id": 226,
+  "pl": "w dół, na dół; schodzić; wysiadać (z pojazdu)",
+  "ex": {
+   "t": [
+    "到",
+    "了",
+    "，",
+    "我们",
+    "下",
+    "车",
+    "吧",
+    "。"
+   ],
+   "pl": "Jesteśmy na miejscu, wysiadajmy.",
+   "en": "We're here; let's get off."
+  }
+ },
+ {
+  "id": 227,
+  "pl": "padać (o deszczu)",
+  "ex": {
+   "t": [
+    "明天",
+    "可能",
+    "会",
+    "下雨",
+    "，",
+    "别",
+    "忘",
+    "了",
+    "带",
+    "伞",
+    "。"
+   ],
+   "pl": "Jutro może padać, nie zapomnij parasola.",
+   "en": "It might rain tomorrow; don't forget your umbrella."
+  }
+ },
+ {
+  "id": 228,
+  "pl": "kończyć pracę; wychodzić z pracy",
+  "ex": {
+   "t": [
+    "我",
+    "爸爸",
+    "每",
+    "天",
+    "六",
+    "点",
+    "下班",
+    "。"
+   ],
+   "pl": "Mój tata codziennie kończy pracę o szóstej.",
+   "en": "My dad finishes work at six every day."
+  }
+ },
+ {
+  "id": 229,
+  "pl": "kończyć lekcję, kończyć zajęcia",
+  "ex": {
+   "t": [
+    "下课",
+    "以后",
+    "，",
+    "我们",
+    "去",
+    "打篮球",
+    "吧",
+    "。"
+   ],
+   "pl": "Po lekcjach chodźmy pograć w koszykówkę.",
+   "en": "Let's go play basketball after class."
+  }
+ },
+ {
+  "id": 230,
+  "pl": "popołudnie; po południu",
+  "ex": {
+   "t": [
+    "我",
+    "下午",
+    "要",
+    "去",
+    "医院",
+    "看",
+    "奶奶",
+    "。"
+   ],
+   "pl": "Po południu idę do szpitala odwiedzić babcię.",
+   "en": "This afternoon I'm going to the hospital to visit my grandma."
+  }
+ },
+ {
+  "id": 231,
+  "pl": "pan; mąż",
+  "ex": {
+   "t": [
+    "先生",
+    "，",
+    "您",
+    "要",
+    "喝",
+    "什么",
+    "？"
+   ],
+   "pl": "Proszę pana, czego się pan napije?",
+   "en": "Sir, what would you like to drink?"
+  }
+ },
+ {
+  "id": 232,
+  "pl": "teraz; obecnie",
+  "ex": {
+   "t": [
+    "我",
+    "现在",
+    "很",
+    "忙",
+    "，",
+    "晚上",
+    "给",
+    "你",
+    "打电话",
+    "。"
+   ],
+   "pl": "Teraz jestem bardzo zajęty, zadzwonię do ciebie wieczorem.",
+   "en": "I'm very busy right now; I'll call you this evening."
+  }
+ },
+ {
+  "id": 233,
+  "pl": "chcieć; myśleć; tęsknić",
+  "ex": {
+   "t": [
+    "我",
+    "想",
+    "去",
+    "中国",
+    "学习",
+    "汉语",
+    "。"
+   ],
+   "pl": "Chcę pojechać do Chin uczyć się chińskiego.",
+   "en": "I want to go to China to study Chinese."
+  }
+ },
+ {
+  "id": 234,
+  "pl": "mały; drobny",
+  "ex": {
+   "t": [
+    "这个",
+    "房间",
+    "很",
+    "小",
+    "，",
+    "但是",
+    "很",
+    "干净",
+    "。"
+   ],
+   "pl": "Ten pokój jest mały, ale bardzo czysty.",
+   "en": "This room is small but very clean."
+  }
+ },
+ {
+  "id": 235,
+  "pl": "dziecko; maluch (także zwrot do dziecka)",
+  "ex": {
+   "t": [
+    "小朋友",
+    "，",
+    "你",
+    "今年",
+    "几",
+    "岁",
+    "了",
+    "？"
+   ],
+   "pl": "Ile masz lat, maluchu?",
+   "en": "How old are you, little one?"
+  }
+ },
+ {
+  "id": 236,
+  "pl": "godzina",
+  "ex": {
+   "t": [
+    "我",
+    "每",
+    "天",
+    "睡",
+    "八",
+    "个",
+    "小时",
+    "。"
+   ],
+   "pl": "Codziennie śpię osiem godzin.",
+   "en": "I sleep eight hours every day."
+  }
+ },
+ {
+  "id": 237,
+  "pl": "szkoła podstawowa",
+  "ex": {
+   "t": [
+    "我",
+    "妹妹",
+    "今年",
+    "上",
+    "小学",
+    "了",
+    "。"
+   ],
+   "pl": "Moja młodsza siostra poszła w tym roku do szkoły podstawowej.",
+   "en": "My younger sister started primary school this year."
+  }
+ },
+ {
+  "id": 238,
+  "pl": "uczeń szkoły podstawowej",
+  "ex": {
+   "t": [
+    "我",
+    "弟弟",
+    "是",
+    "小学生",
+    "，",
+    "今年",
+    "八",
+    "岁",
+    "。"
+   ],
+   "pl": "Mój młodszy brat chodzi do podstawówki, ma osiem lat.",
+   "en": "My younger brother is in primary school; he's eight this year."
+  }
+ },
+ {
+  "id": 239,
+  "pl": "trochę; kilka, parę (nieokreślona ilość)",
+  "ex": {
+   "t": [
+    "我",
+    "去",
+    "超市",
+    "买",
+    "些",
+    "水果",
+    "。"
+   ],
+   "pl": "Idę do supermarketu kupić trochę owoców.",
+   "en": "I'm going to the supermarket to buy some fruit."
+  }
+ },
+ {
+  "id": 240,
+  "pl": "pisać",
+  "ex": {
+   "t": [
+    "你",
+    "会",
+    "写",
+    "汉字",
+    "吗",
+    "？"
+   ],
+   "pl": "Umiesz pisać chińskie znaki?",
+   "en": "Can you write Chinese characters?"
+  }
+ },
+ {
+  "id": 241,
+  "pl": "dziękować; dziękuję",
+  "ex": {
+   "t": [
+    "谢谢",
+    "你",
+    "送",
+    "我",
+    "回",
+    "家",
+    "。"
+   ],
+   "pl": "Dziękuję, że odprowadziłeś mnie do domu.",
+   "en": "Thank you for taking me home."
+  }
+ },
+ {
+  "id": 242,
+  "pl": "nowy; nowo, niedawno",
+  "ex": {
+   "t": [
+    "我",
+    "买",
+    "了",
+    "一",
+    "个",
+    "新",
+    "手机",
+    "。"
+   ],
+   "pl": "Kupiłem nowy telefon.",
+   "en": "I bought a new phone."
+  }
+ },
+ {
+  "id": 243,
+  "pl": "tydzień; dzień tygodnia",
+  "ex": {
+   "t": [
+    "我",
+    "下",
+    "个",
+    "星期",
+    "要",
+    "去",
+    "北京",
+    "。"
+   ],
+   "pl": "W przyszłym tygodniu jadę do Pekinu.",
+   "en": "I'm going to Beijing next week."
+  }
+ },
+ {
+  "id": 244,
+  "pl": "niedziela",
+  "ex": {
+   "t": [
+    "星期日",
+    "我",
+    "一般",
+    "在",
+    "家",
+    "休息",
+    "。"
+   ],
+   "pl": "W niedziele zwykle odpoczywam w domu.",
+   "en": "On Sundays I usually rest at home."
+  }
+ },
+ {
+  "id": 245,
+  "pl": "niedziela",
+  "ex": {
+   "t": [
+    "这个",
+    "星期天",
+    "你",
+    "有",
+    "时间",
+    "吗",
+    "？"
+   ],
+   "pl": "Masz czas w tę niedzielę?",
+   "en": "Are you free this Sunday?"
+  }
+ },
+ {
+  "id": 246,
+  "pl": "odpoczywać; odpoczynek",
+  "ex": {
+   "t": [
+    "你",
+    "累",
+    "了",
+    "，",
+    "休息",
+    "一下",
+    "吧",
+    "。"
+   ],
+   "pl": "Jesteś zmęczony, odpocznij chwilę.",
+   "en": "You're tired; take a rest."
+  }
+ },
+ {
+  "id": 247,
+  "pl": "uczyć się",
+  "ex": {
+   "t": [
+    "我",
+    "想",
+    "跟",
+    "妈妈",
+    "学",
+    "做饭",
+    "。"
+   ],
+   "pl": "Chcę się nauczyć gotować od mamy.",
+   "en": "I want to learn to cook from my mom."
+  }
+ },
+ {
+  "id": 248,
+  "pl": "uczeń; student",
+  "ex": {
+   "t": [
+    "她",
+    "是",
+    "北京",
+    "大学",
+    "的",
+    "学生",
+    "。"
+   ],
+   "pl": "Ona jest studentką Uniwersytetu Pekińskiego.",
+   "en": "She's a student at Peking University."
+  }
+ },
+ {
+  "id": 249,
+  "pl": "uczyć się; nauka",
+  "ex": {
+   "t": [
+    "他",
+    "学习",
+    "非常",
+    "努力",
+    "，",
+    "每",
+    "天",
+    "都",
+    "去",
+    "图书馆",
+    "。"
+   ],
+   "pl": "Uczy się bardzo pilnie, codziennie chodzi do biblioteki.",
+   "en": "He studies very hard and goes to the library every day."
+  }
+ },
+ {
+  "id": 250,
+  "pl": "szkoła",
+  "ex": {
+   "t": [
+    "我们",
+    "学校",
+    "很",
+    "大",
+    "，",
+    "也",
+    "很",
+    "漂亮",
+    "。"
+   ],
+   "pl": "Nasza szkoła jest duża i bardzo ładna.",
+   "en": "Our school is big and very beautiful."
+  }
+ },
+ {
+  "id": 251,
+  "pl": "śnieg",
+  "ex": {
+   "t": [
+    "昨天",
+    "晚上",
+    "下",
+    "了",
+    "很",
+    "大",
+    "的",
+    "雪",
+    "。"
+   ],
+   "pl": "Wczoraj wieczorem spadło dużo śniegu.",
+   "en": "It snowed heavily last night."
+  }
+ },
+ {
+  "id": 252,
+  "pl": "chcieć; potrzebować, prosić o; mieć zamiar (wyraża przyszłość)",
+  "ex": {
+   "t": [
+    "我",
+    "要",
+    "两",
+    "个",
+    "包子",
+    "和",
+    "一",
+    "个",
+    "鸡蛋",
+    "。"
+   ],
+   "pl": "Poproszę dwie bułeczki na parze i jedno jajko.",
+   "en": "I'd like two steamed buns and an egg."
+  }
+ },
+ {
+  "id": 253,
+  "pl": "też, także, również; nawet",
+  "ex": {
+   "t": [
+    "他",
+    "会",
+    "说",
+    "汉语",
+    "，",
+    "也",
+    "会",
+    "写",
+    "汉字",
+    "。"
+   ],
+   "pl": "Umie mówić po chińsku, a także pisać chińskie znaki.",
+   "en": "He can speak Chinese and can also write Chinese characters."
+  }
+ },
+ {
+  "id": 254,
+  "pl": "jeden; pojedynczy",
+  "ex": {
+   "t": [
+    "一",
+    "年",
+    "有",
+    "十二",
+    "个",
+    "月",
+    "。"
+   ],
+   "pl": "Rok ma dwanaście miesięcy.",
+   "en": "A year has twelve months."
+  }
+ },
+ {
+  "id": 255,
+  "pl": "ubranie; odzież",
+  "ex": {
+   "t": [
+    "天气",
+    "冷",
+    "了",
+    "，",
+    "我",
+    "要",
+    "去",
+    "买",
+    "几",
+    "件",
+    "衣服",
+    "。"
+   ],
+   "pl": "Zrobiło się zimno, muszę kupić sobie trochę ubrań.",
+   "en": "It's getting cold; I need to go and buy some clothes."
+  }
+ },
+ {
+  "id": 256,
+  "pl": "lekarz",
+  "ex": {
+   "t": [
+    "我",
+    "妈妈",
+    "是",
+    "医生",
+    "，",
+    "她",
+    "在",
+    "医院",
+    "工作",
+    "。"
+   ],
+   "pl": "Moja mama jest lekarką, pracuje w szpitalu.",
+   "en": "My mom is a doctor; she works at a hospital."
+  }
+ },
+ {
+  "id": 257,
+  "pl": "szpital",
+  "ex": {
+   "t": [
+    "你",
+    "病",
+    "了",
+    "，",
+    "我",
+    "送",
+    "你",
+    "去",
+    "医院",
+    "吧",
+    "。"
+   ],
+   "pl": "Jesteś chory, zawiozę cię do szpitala.",
+   "en": "You're sick; let me take you to the hospital."
+  }
+ },
+ {
+  "id": 258,
+  "pl": "połowa",
+  "ex": {
+   "t": [
+    "这个",
+    "苹果",
+    "太",
+    "大",
+    "了",
+    "，",
+    "我们",
+    "一",
+    "人",
+    "一半",
+    "吧",
+    "。"
+   ],
+   "pl": "To jabłko jest za duże, podzielmy się nim po połowie.",
+   "en": "This apple is too big; let's have half each."
+  }
+ },
+ {
+  "id": 259,
+  "pl": "(po czasowniku) chwilę, trochę; nagle, od razu",
+  "ex": {
+   "t": [
+    "请",
+    "等",
+    "一下",
+    "，",
+    "我",
+    "马上",
+    "来",
+    "。"
+   ],
+   "pl": "Proszę chwilę zaczekać, zaraz przyjdę.",
+   "en": "Please wait a moment; I'll be right there."
+  }
+ },
+ {
+  "id": 260,
+  "pl": "krzesło",
+  "ex": {
+   "t": [
+    "请",
+    "坐",
+    "在",
+    "这",
+    "把",
+    "椅子",
+    "上",
+    "。"
+   ],
+   "pl": "Proszę usiąść na tym krześle.",
+   "en": "Please sit on this chair."
+  }
+ },
+ {
+  "id": 261,
+  "pl": "trochę; odrobinę",
+  "ex": {
+   "t": [
+    "我",
+    "会",
+    "说",
+    "一点儿",
+    "汉语",
+    "。"
+   ],
+   "pl": "Mówię trochę po chińsku.",
+   "en": "I can speak a little Chinese."
+  }
+ },
+ {
+  "id": 262,
+  "pl": "trochę; kilka; nieco (przy porównaniach)",
+  "ex": {
+   "t": [
+    "我",
+    "有",
+    "一些",
+    "问题",
+    "想",
+    "问",
+    "你",
+    "。"
+   ],
+   "pl": "Mam kilka pytań, które chciałbym ci zadać.",
+   "en": "I have some questions I'd like to ask you."
+  }
+ },
+ {
+  "id": 263,
+  "pl": "mieć; jest, są (istnieć, znajdować się)",
+  "ex": {
+   "t": [
+    "我",
+    "有",
+    "一",
+    "个",
+    "哥哥",
+    "和",
+    "一",
+    "个",
+    "妹妹",
+    "。"
+   ],
+   "pl": "Mam starszego brata i młodszą siostrę.",
+   "en": "I have an older brother and a younger sister."
+  }
+ },
+ {
+  "id": 264,
+  "pl": "niektóre; niektórzy",
+  "ex": {
+   "t": [
+    "我",
+    "的",
+    "同学",
+    "有的",
+    "是",
+    "中国",
+    "人",
+    "。"
+   ],
+   "pl": "Niektórzy z moich kolegów z klasy to Chińczycy.",
+   "en": "Some of my classmates are Chinese."
+  }
+ },
+ {
+  "id": 265,
+  "pl": "trochę, nieco (zwykle o czymś niepożądanym)",
+  "ex": {
+   "t": [
+    "今天",
+    "有点儿",
+    "冷",
+    "，",
+    "你",
+    "多",
+    "穿",
+    "一点儿",
+    "。"
+   ],
+   "pl": "Dziś jest trochę zimno, ubierz się cieplej.",
+   "en": "It's a bit cold today; put on some more clothes."
+  }
+ },
+ {
+  "id": 266,
+  "pl": "niektóre, niektórzy; trochę, nieco",
+  "ex": {
+   "t": [
+    "有些",
+    "学生",
+    "已经",
+    "回",
+    "家",
+    "了",
+    "。"
+   ],
+   "pl": "Niektórzy uczniowie już poszli do domu.",
+   "en": "Some students have already gone home."
+  }
+ },
+ {
+  "id": 267,
+  "pl": "deszcz",
+  "ex": {
+   "t": [
+    "雨",
+    "太",
+    "大",
+    "了",
+    "，",
+    "我们",
+    "等",
+    "一会儿",
+    "再",
+    "走",
+    "吧",
+    "。"
+   ],
+   "pl": "Za bardzo leje, poczekajmy chwilę, zanim pójdziemy.",
+   "en": "The rain is too heavy; let's wait a while before we go."
+  }
+ },
+ {
+  "id": 268,
+  "pl": "juan (jednostka waluty chińskiej)",
+  "ex": {
+   "t": [
+    "这",
+    "本",
+    "书",
+    "三十",
+    "元",
+    "。"
+   ],
+   "pl": "Ta książka kosztuje trzydzieści juanów.",
+   "en": "This book costs thirty yuan."
+  }
+ },
+ {
+  "id": 269,
+  "pl": "księżyc; miesiąc",
+  "ex": {
+   "t": [
+    "我",
+    "的",
+    "生日",
+    "是",
+    "五",
+    "月",
+    "八",
+    "号",
+    "。"
+   ],
+   "pl": "Moje urodziny są ósmego maja.",
+   "en": "My birthday is on May 8th."
+  }
+ },
+ {
+  "id": 270,
+  "pl": "znowu; jeszcze raz; potem, dopiero wtedy",
+  "ex": {
+   "t": [
+    "请",
+    "你",
+    "再",
+    "说",
+    "一",
+    "遍",
+    "。"
+   ],
+   "pl": "Proszę, powtórz jeszcze raz.",
+   "en": "Please say it again."
+  }
+ },
+ {
+  "id": 271,
+  "pl": "w, na (o miejscu); znajdować się; (przed czasownikiem) właśnie coś robić",
+  "ex": {
+   "t": [
+    "我",
+    "爸爸",
+    "在",
+    "银行",
+    "工作",
+    "。"
+   ],
+   "pl": "Mój tata pracuje w banku.",
+   "en": "My dad works at a bank."
+  }
+ },
+ {
+  "id": 272,
+  "pl": "do widzenia",
+  "ex": {
+   "t": [
+    "时间",
+    "不",
+    "早",
+    "了",
+    "，",
+    "我",
+    "先",
+    "走",
+    "了",
+    "，",
+    "再见",
+    "！"
+   ],
+   "pl": "Już późno, będę się zbierać. Do widzenia!",
+   "en": "It's getting late; I'll be off now. Goodbye!"
+  }
+ },
+ {
+  "id": 273,
+  "pl": "wcześnie, wczesny; rano",
+  "ex": {
+   "t": [
+    "你",
+    "今天",
+    "怎么",
+    "来",
+    "得",
+    "这么",
+    "早",
+    "？"
+   ],
+   "pl": "Czemu przyszedłeś dziś tak wcześnie?",
+   "en": "Why did you come so early today?"
+  }
+ },
+ {
+  "id": 274,
+  "pl": "śniadanie",
+  "ex": {
+   "t": [
+    "你",
+    "吃",
+    "早饭",
+    "了",
+    "吗",
+    "？"
+   ],
+   "pl": "Jadłeś już śniadanie?",
+   "en": "Have you had breakfast?"
+  }
+ },
+ {
+  "id": 275,
+  "pl": "wczesny ranek; rano",
+  "ex": {
+   "t": [
+    "我",
+    "早上",
+    "六",
+    "点",
+    "起床",
+    "。"
+   ],
+   "pl": "Wstaję o szóstej rano.",
+   "en": "I get up at six in the morning."
+  }
+ },
+ {
+  "id": 276,
+  "pl": "jak?; jak to?, dlaczego?",
+  "ex": {
+   "t": [
+    "请问",
+    "，",
+    "去",
+    "火车站",
+    "怎么",
+    "走",
+    "？"
+   ],
+   "pl": "Przepraszam, jak dojść na dworzec kolejowy?",
+   "en": "Excuse me, how do I get to the train station?"
+  }
+ },
+ {
+  "id": 277,
+  "pl": "jak?, jaki?; co powiesz na…?",
+  "ex": {
+   "t": [
+    "我们",
+    "明天",
+    "去",
+    "爬",
+    "山",
+    "，",
+    "怎么样",
+    "？"
+   ],
+   "pl": "Może pójdziemy jutro w góry?",
+   "en": "How about going hiking tomorrow?"
+  }
+ },
+ {
+  "id": 278,
+  "pl": "szukać",
+  "ex": {
+   "t": [
+    "我",
+    "在",
+    "找",
+    "我",
+    "的",
+    "手机",
+    "，",
+    "你",
+    "看见",
+    "了",
+    "吗",
+    "？"
+   ],
+   "pl": "Szukam swojego telefonu, widziałeś go?",
+   "en": "I'm looking for my phone; have you seen it?"
+  }
+ },
+ {
+  "id": 279,
+  "pl": "ten, ta, to; ci, te",
+  "ex": {
+   "t": [
+    "这",
+    "是",
+    "我",
+    "的",
+    "妹妹",
+    "。"
+   ],
+   "pl": "To jest moja młodsza siostra.",
+   "en": "This is my younger sister."
+  }
+ },
+ {
+  "id": 280,
+  "pl": "ta strona; tutaj, tędy",
+  "ex": {
+   "t": [
+    "洗手间",
+    "在",
+    "这边",
+    "，",
+    "请",
+    "跟",
+    "我",
+    "来",
+    "。"
+   ],
+   "pl": "Toaleta jest tutaj, proszę za mną.",
+   "en": "The restroom is this way; please follow me."
+  }
+ },
+ {
+  "id": 281,
+  "pl": "ten, ta, to",
+  "ex": {
+   "t": [
+    "这个",
+    "菜",
+    "很",
+    "好吃",
+    "，",
+    "你",
+    "尝",
+    "一下",
+    "。"
+   ],
+   "pl": "To danie jest pyszne, spróbuj.",
+   "en": "This dish is delicious; have a taste."
+  }
+ },
+ {
+  "id": 282,
+  "pl": "tutaj, tu",
+  "ex": {
+   "t": [
+    "这里",
+    "的",
+    "菜",
+    "又",
+    "便宜",
+    "又",
+    "好吃",
+    "。"
+   ],
+   "pl": "Jedzenie tutaj jest i tanie, i smaczne.",
+   "en": "The food here is cheap and tasty."
+  }
+ },
+ {
+  "id": 283,
+  "pl": "tutaj, tu",
+  "ex": {
+   "t": [
+    "你",
+    "在",
+    "这儿",
+    "等",
+    "我",
+    "，",
+    "我",
+    "马上",
+    "回来",
+    "。"
+   ],
+   "pl": "Poczekaj tu na mnie, zaraz wracam.",
+   "en": "Wait for me here; I'll be right back."
+  }
+ },
+ {
+  "id": 284,
+  "pl": "te, ci",
+  "ex": {
+   "t": [
+    "这些",
+    "苹果",
+    "是",
+    "我",
+    "妈妈",
+    "买",
+    "的",
+    "。"
+   ],
+   "pl": "Te jabłka kupiła moja mama.",
+   "en": "My mom bought these apples."
+  }
+ },
+ {
+  "id": 285,
+  "pl": "naprawdę; prawdziwie; prawdziwy",
+  "ex": {
+   "t": [
+    "今天",
+    "的",
+    "天气",
+    "真",
+    "好",
+    "！"
+   ],
+   "pl": "Ale dziś piękna pogoda!",
+   "en": "The weather is really nice today!"
+  }
+ },
+ {
+  "id": 286,
+  "pl": "właśnie (coś robić); być w trakcie",
+  "ex": {
+   "t": [
+    "他",
+    "正在",
+    "打电话",
+    "，",
+    "请",
+    "等",
+    "一下",
+    "。"
+   ],
+   "pl": "On właśnie rozmawia przez telefon, proszę chwilę zaczekać.",
+   "en": "He's on the phone right now; please wait a moment."
+  }
+ },
+ {
+  "id": 287,
+  "pl": "klasyfikator: dla zwierząt (np. ptaków, kotów) i niektórych przedmiotów",
+  "ex": {
+   "t": [
+    "树",
+    "上",
+    "有",
+    "两",
+    "只",
+    "鸟",
+    "。"
+   ],
+   "pl": "Na drzewie są dwa ptaki.",
+   "en": "There are two birds in the tree."
+  }
+ },
+ {
+  "id": 288,
+  "pl": "wiedzieć; dowiedzieć się",
+  "ex": {
+   "t": [
+    "你",
+    "知道",
+    "他",
+    "住",
+    "在",
+    "哪儿",
+    "吗",
+    "？"
+   ],
+   "pl": "Wiesz, gdzie on mieszka?",
+   "en": "Do you know where he lives?"
+  }
+ },
+ {
+  "id": 289,
+  "pl": "Chiny",
+  "ex": {
+   "t": [
+    "中国",
+    "很",
+    "大",
+    "，",
+    "有",
+    "很",
+    "多",
+    "有名",
+    "的",
+    "地方",
+    "。"
+   ],
+   "pl": "Chiny są bardzo duże i mają wiele słynnych miejsc.",
+   "en": "China is very big and has many famous places."
+  }
+ },
+ {
+  "id": 290,
+  "pl": "język chiński",
+  "ex": {
+   "t": [
+    "你",
+    "的",
+    "中文",
+    "说",
+    "得",
+    "真",
+    "好",
+    "！"
+   ],
+   "pl": "Świetnie mówisz po chińsku!",
+   "en": "You speak Chinese really well!"
+  }
+ },
+ {
+  "id": 291,
+  "pl": "południe (pora dnia)",
+  "ex": {
+   "t": [
+    "中午",
+    "我们",
+    "一起",
+    "吃",
+    "饭",
+    "吧",
+    "。"
+   ],
+   "pl": "W południe zjedzmy razem obiad.",
+   "en": "Let's have lunch together at noon."
+  }
+ },
+ {
+  "id": 292,
+  "pl": "szkoła średnia",
+  "ex": {
+   "t": [
+    "我",
+    "和",
+    "他",
+    "是",
+    "中学",
+    "同学",
+    "。"
+   ],
+   "pl": "Byliśmy z nim kolegami ze szkoły średniej.",
+   "en": "He and I were classmates in middle school."
+  }
+ },
+ {
+  "id": 293,
+  "pl": "uczeń szkoły średniej",
+  "ex": {
+   "t": [
+    "我",
+    "姐姐",
+    "是",
+    "中学生",
+    "，",
+    "她",
+    "学习",
+    "很",
+    "好",
+    "。"
+   ],
+   "pl": "Moja starsza siostra chodzi do szkoły średniej i bardzo dobrze się uczy.",
+   "en": "My older sister is a middle school student and does very well at school."
+  }
+ },
+ {
+  "id": 294,
+  "pl": "mieszkać; zatrzymać się (np. w hotelu)",
+  "ex": {
+   "t": [
+    "我",
+    "现在",
+    "住",
+    "在",
+    "学校",
+    "旁边",
+    "。"
+   ],
+   "pl": "Obecnie mieszkam obok szkoły.",
+   "en": "I currently live next to the school."
+  }
+ },
+ {
+  "id": 295,
+  "pl": "stół; biurko",
+  "ex": {
+   "t": [
+    "你",
+    "的",
+    "书",
+    "在",
+    "桌子",
+    "上",
+    "。"
+   ],
+   "pl": "Twoja książka leży na stole.",
+   "en": "Your book is on the table."
+  }
+ },
+ {
+  "id": 296,
+  "pl": "znak (chiński); słowo",
+  "ex": {
+   "t": [
+    "请问",
+    "，",
+    "这个",
+    "字",
+    "怎么",
+    "读",
+    "？"
+   ],
+   "pl": "Przepraszam, jak się czyta ten znak?",
+   "en": "Excuse me, how do you read this character?"
+  }
+ },
+ {
+  "id": 297,
+  "pl": "wczoraj",
+  "ex": {
+   "t": [
+    "昨天",
+    "我",
+    "去",
+    "商店",
+    "买",
+    "了",
+    "一",
+    "双",
+    "鞋",
+    "。"
+   ],
+   "pl": "Wczoraj poszedłem do sklepu i kupiłem parę butów.",
+   "en": "Yesterday I went to the store and bought a pair of shoes."
+  }
+ },
+ {
+  "id": 298,
+  "pl": "siedzieć, usiąść; jechać (czymś)",
+  "ex": {
+   "t": [
+    "坐",
+    "火车",
+    "去",
+    "北京",
+    "要",
+    "几",
+    "个",
+    "小时",
+    "？"
+   ],
+   "pl": "Ile godzin jedzie się pociągiem do Pekinu?",
+   "en": "How many hours does it take to get to Beijing by train?"
+  }
+ },
+ {
+  "id": 299,
+  "pl": "robić; wykonywać",
+  "ex": {
+   "t": [
+    "你",
+    "周末",
+    "一般",
+    "做",
+    "什么",
+    "？"
+   ],
+   "pl": "Co zwykle robisz w weekend?",
+   "en": "What do you usually do on weekends?"
+  }
+ },
+ {
+  "id": 300,
+  "pl": "gotować; przygotowywać posiłek",
+  "ex": {
+   "t": [
+    "今天",
+    "晚上",
+    "我",
+    "来",
+    "做饭",
+    "吧",
+    "。"
+   ],
+   "pl": "Dziś wieczorem ja ugotuję.",
+   "en": "Let me cook tonight."
+  }
+ },
+ {
+  "id": 301,
+  "pl": "(partykuła na końcu zdania: potwierdzenie, zgoda, wykrzyknienie)",
+  "ex": {
+   "t": [
+    "好",
+    "啊",
+    "，",
+    "我们",
+    "一起",
+    "去",
+    "吧",
+    "！"
+   ],
+   "pl": "Jasne, chodźmy razem!",
+   "en": "Sure, let's go together!"
+  }
+ },
+ {
+  "id": 302,
+  "pl": "hobby, zainteresowanie; lubić, interesować się",
+  "ex": {
+   "t": [
+    "我",
+    "的",
+    "爱好",
+    "是",
+    "游泳",
+    "和",
+    "看",
+    "电影",
+    "。"
+   ],
+   "pl": "Moje hobby to pływanie i oglądanie filmów.",
+   "en": "My hobbies are swimming and watching movies."
+  }
+ },
+ {
+  "id": 303,
+  "pl": "biały; kolor biały",
+  "ex": {
+   "t": [
+    "我",
+    "想",
+    "买",
+    "那",
+    "件",
+    "白色",
+    "的",
+    "衬衫",
+    "。"
+   ],
+   "pl": "Chcę kupić tamtą białą koszulę.",
+   "en": "I want to buy that white shirt."
+  }
+ },
+ {
+  "id": 304,
+  "pl": "klasa (grupa uczniów); grupa, zespół",
+  "ex": {
+   "t": [
+    "小王",
+    "和",
+    "我",
+    "在",
+    "一",
+    "个",
+    "班",
+    "。"
+   ],
+   "pl": "Xiao Wang i ja jesteśmy w tej samej klasie.",
+   "en": "Xiao Wang and I are in the same class."
+  }
+ },
+ {
+  "id": 305,
+  "pl": "pomagać",
+  "ex": {
+   "t": [
+    "明天",
+    "我",
+    "要",
+    "搬家",
+    "，",
+    "你",
+    "能",
+    "来",
+    "帮",
+    "我",
+    "吗",
+    "？"
+   ],
+   "pl": "Jutro się przeprowadzam, możesz przyjść mi pomóc?",
+   "en": "I'm moving tomorrow; can you come and help me?"
+  }
+ },
+ {
+  "id": 306,
+  "pl": "pomagać; podać pomocną dłoń",
+  "ex": {
+   "t": [
+    "如果",
+    "你",
+    "需要",
+    "帮忙",
+    "，",
+    "就",
+    "给",
+    "我",
+    "打电话",
+    "。"
+   ],
+   "pl": "Jeśli będziesz potrzebować pomocy, po prostu do mnie zadzwoń.",
+   "en": "If you need help, just give me a call."
+  }
+ },
+ {
+  "id": 307,
+  "pl": "owijać, zawijać; pakować; lepić (np. pierożki)",
+  "ex": {
+   "t": [
+    "我们",
+    "一起",
+    "包",
+    "饺子",
+    "吧",
+    "！"
+   ],
+   "pl": "Ulepmy razem pierożki!",
+   "en": "Let's make dumplings together!"
+  }
+ },
+ {
+  "id": 308,
+  "pl": "zeszyt; notes",
+  "ex": {
+   "t": [
+    "我",
+    "的",
+    "本子",
+    "用",
+    "完",
+    "了",
+    "，",
+    "要",
+    "买",
+    "新",
+    "的",
+    "。"
+   ],
+   "pl": "Skończył mi się zeszyt, muszę kupić nowy.",
+   "en": "My notebook is full; I need to buy a new one."
+  }
+ },
+ {
+  "id": 309,
+  "pl": "porównywać; (w porównaniach) niż, od",
+  "ex": {
+   "t": [
+    "今天",
+    "比",
+    "昨天",
+    "冷",
+    "多",
+    "了",
+    "。"
+   ],
+   "pl": "Dziś jest dużo zimniej niż wczoraj.",
+   "en": "Today is much colder than yesterday."
+  }
+ },
+ {
+  "id": 310,
+  "pl": "przybór do pisania (długopis, pióro); pędzelek; kreska (znaku)",
+  "ex": {
+   "t": [
+    "我",
+    "可以",
+    "用",
+    "一下",
+    "你",
+    "的",
+    "笔",
+    "吗",
+    "？"
+   ],
+   "pl": "Mogę na chwilę pożyczyć twój długopis?",
+   "en": "Can I use your pen for a moment?"
+  }
+ },
+ {
+  "id": 311,
+  "pl": "nie (rób czegoś) (wyraża zakaz)",
+  "ex": {
+   "t": [
+    "上课",
+    "的",
+    "时候",
+    "别",
+    "玩",
+    "手机",
+    "。"
+   ],
+   "pl": "Nie baw się telefonem na lekcji.",
+   "en": "Don't play on your phone during class."
+  }
+ },
+ {
+  "id": 312,
+  "pl": "niezły, całkiem dobry; poprawny",
+  "ex": {
+   "t": [
+    "这",
+    "家",
+    "饭馆",
+    "的",
+    "菜",
+    "很",
+    "不错",
+    "。"
+   ],
+   "pl": "Jedzenie w tej restauracji jest całkiem niezłe.",
+   "en": "The food at this restaurant is pretty good."
+  }
+ },
+ {
+  "id": 313,
+  "pl": "przepraszam; czuć się zakłopotanym",
+  "ex": {
+   "t": [
+    "不好意思",
+    "，",
+    "我",
+    "来",
+    "晚",
+    "了",
+    "。"
+   ],
+   "pl": "Przepraszam, spóźniłem się.",
+   "en": "Sorry, I'm late."
+  }
+ },
+ {
+  "id": 314,
+  "pl": "długi; długość",
+  "ex": {
+   "t": [
+    "这",
+    "条",
+    "裙子",
+    "太",
+    "长",
+    "了",
+    "，",
+    "有",
+    "短",
+    "一点儿",
+    "的",
+    "吗",
+    "？"
+   ],
+   "pl": "Ta spódnica jest za długa, macie trochę krótszą?",
+   "en": "This skirt is too long; do you have a shorter one?"
+  }
+ },
+ {
+  "id": 315,
+  "pl": "dworzec; przystanek",
+  "ex": {
+   "t": [
+    "明天",
+    "早上",
+    "八",
+    "点",
+    "，",
+    "我们",
+    "在",
+    "车站",
+    "见",
+    "。"
+   ],
+   "pl": "Spotkajmy się jutro o ósmej rano na dworcu.",
+   "en": "Let's meet at the station at eight tomorrow morning."
+  }
+ },
+ {
+  "id": 316,
+  "pl": "wychodzić; wydostawać się; pojawiać się, zdarzać się",
+  "ex": {
+   "t": [
+    "你",
+    "怎么",
+    "了",
+    "？",
+    "出",
+    "了",
+    "什么",
+    "事",
+    "？"
+   ],
+   "pl": "Co ci jest? Co się stało?",
+   "en": "What's wrong? What happened?"
+  }
+ },
+ {
+  "id": 317,
+  "pl": "wyjeżdżać za granicę",
+  "ex": {
+   "t": [
+    "他",
+    "明年",
+    "要",
+    "出国",
+    "留学",
+    "。"
+   ],
+   "pl": "W przyszłym roku wyjeżdża na studia za granicę.",
+   "en": "Next year he's going abroad to study."
+  }
+ },
+ {
+  "id": 318,
+  "pl": "wychodzić (na zewnątrz, w stronę mówiącego); pojawiać się",
+  "ex": {
+   "t": [
+    "你",
+    "快",
+    "出来",
+    "，",
+    "大家",
+    "都",
+    "在",
+    "等",
+    "你",
+    "。"
+   ],
+   "pl": "Wychodź szybko, wszyscy na ciebie czekają.",
+   "en": "Come out quickly; everyone is waiting for you."
+  }
+ },
+ {
+  "id": 319,
+  "pl": "wychodzić z domu",
+  "ex": {
+   "t": [
+    "我",
+    "每",
+    "天",
+    "早上",
+    "七",
+    "点",
+    "出门",
+    "。"
+   ],
+   "pl": "Codziennie rano wychodzę z domu o siódmej.",
+   "en": "I leave home at seven every morning."
+  }
+ },
+ {
+  "id": 320,
+  "pl": "wychodzić (na zewnątrz, od mówiącego)",
+  "ex": {
+   "t": [
+    "妈妈",
+    "出去",
+    "买",
+    "东西",
+    "了",
+    "。"
+   ],
+   "pl": "Mama wyszła na zakupy.",
+   "en": "Mom went out shopping."
+  }
+ },
+ {
+  "id": 321,
+  "pl": "łóżko",
+  "ex": {
+   "t": [
+    "他",
+    "还",
+    "在",
+    "床",
+    "上",
+    "睡觉",
+    "呢",
+    "。"
+   ],
+   "pl": "On jeszcze śpi w łóżku.",
+   "en": "He's still asleep in bed."
+  }
+ },
+ {
+  "id": 322,
+  "pl": "słowo, wyraz; tekst (piosenki)",
+  "ex": {
+   "t": [
+    "这个",
+    "词",
+    "是",
+    "什么",
+    "意思",
+    "？"
+   ],
+   "pl": "Co znaczy to słowo?",
+   "en": "What does this word mean?"
+  }
+ },
+ {
+  "id": 323,
+  "pl": "klasyfikator: raz (liczba powtórzeń)",
+  "ex": {
+   "t": [
+    "这个",
+    "电影",
+    "我",
+    "看",
+    "了",
+    "三",
+    "次",
+    "。"
+   ],
+   "pl": "Oglądałem ten film trzy razy.",
+   "en": "I've watched this movie three times."
+  }
+ },
+ {
+  "id": 324,
+  "pl": "od, z (o miejscu, czasie); przez",
+  "ex": {
+   "t": [
+    "你",
+    "是",
+    "从",
+    "哪儿",
+    "来",
+    "的",
+    "？"
+   ],
+   "pl": "Skąd jesteś?",
+   "en": "Where are you from?"
+  }
+ },
+ {
+  "id": 325,
+  "pl": "od dziecka, od małego",
+  "ex": {
+   "t": [
+    "他",
+    "从小",
+    "就",
+    "喜欢",
+    "踢",
+    "足球",
+    "。"
+   ],
+   "pl": "Od dziecka lubi grać w piłkę nożną.",
+   "en": "He has loved playing football since he was little."
+  }
+ },
+ {
+  "id": 326,
+  "pl": "błąd; błędny, zły",
+  "ex": {
+   "t": [
+    "对不起",
+    "，",
+    "是",
+    "我",
+    "错",
+    "了",
+    "。"
+   ],
+   "pl": "Przepraszam, to moja wina.",
+   "en": "Sorry, I was wrong."
+  }
+ },
+ {
+  "id": 327,
+  "pl": "bić, uderzać; walczyć, bić się",
+  "ex": {
+   "t": [
+    "哥哥",
+    "打",
+    "了",
+    "弟弟",
+    "，",
+    "妈妈",
+    "很",
+    "生气",
+    "。"
+   ],
+   "pl": "Starszy brat uderzył młodszego i mama bardzo się zdenerwowała.",
+   "en": "The older brother hit the younger one, and Mom got very angry."
+  }
+ },
+ {
+  "id": 328,
+  "pl": "wziąć taksówkę; jechać taksówką",
+  "ex": {
+   "t": [
+    "下雨",
+    "了",
+    "，",
+    "我们",
+    "打车",
+    "去",
+    "吧",
+    "。"
+   ],
+   "pl": "Pada deszcz, pojedźmy taksówką.",
+   "en": "It's raining; let's take a taxi."
+  }
+ },
+ {
+  "id": 329,
+  "pl": "otwierać; włączać",
+  "ex": {
+   "t": [
+    "请",
+    "打开",
+    "书",
+    "，",
+    "看",
+    "第",
+    "十",
+    "页",
+    "。"
+   ],
+   "pl": "Proszę otworzyć książki na stronie dziesiątej.",
+   "en": "Please open your books to page ten."
+  }
+ },
+ {
+  "id": 330,
+  "pl": "ale; jednak",
+  "ex": {
+   "t": [
+    "我",
+    "很",
+    "想",
+    "去",
+    "，",
+    "但",
+    "我",
+    "没有",
+    "时间",
+    "。"
+   ],
+   "pl": "Bardzo chcę iść, ale nie mam czasu.",
+   "en": "I really want to go, but I don't have time."
+  }
+ },
+ {
+  "id": 331,
+  "pl": "ale; jednak",
+  "ex": {
+   "t": [
+    "汉语",
+    "很",
+    "难",
+    "，",
+    "但是",
+    "很",
+    "有意思",
+    "。"
+   ],
+   "pl": "Chiński jest trudny, ale bardzo ciekawy.",
+   "en": "Chinese is hard, but very interesting."
+  }
+ },
+ {
+  "id": 332,
+  "pl": "(partykuła wprowadzająca dopełnienie stopnia lub sposobu po czasowniku)",
+  "ex": {
+   "t": [
+    "我",
+    "昨天",
+    "睡",
+    "得",
+    "很",
+    "晚",
+    "。"
+   ],
+   "pl": "Wczoraj bardzo późno poszedłem spać.",
+   "en": "I went to bed very late yesterday."
+  }
+ },
+ {
+  "id": 333,
+  "pl": "(partykuła łącząca okolicznik z czasownikiem, jak polskie -o/-ie w przysłówkach)",
+  "ex": {
+   "t": [
+    "她",
+    "每",
+    "天",
+    "都",
+    "认真",
+    "地",
+    "学习",
+    "汉语",
+    "。"
+   ],
+   "pl": "Codziennie pilnie uczy się chińskiego.",
+   "en": "She studies Chinese diligently every day."
+  }
+ },
+ {
+  "id": 334,
+  "pl": "czekać; aż, kiedy",
+  "ex": {
+   "t": [
+    "我",
+    "等",
+    "了",
+    "你",
+    "半",
+    "个",
+    "小时",
+    "。"
+   ],
+   "pl": "Czekałem na ciebie pół godziny.",
+   "en": "I waited for you for half an hour."
+  }
+ },
+ {
+  "id": 335,
+  "pl": "metro",
+  "ex": {
+   "t": [
+    "坐",
+    "地铁",
+    "去",
+    "机场",
+    "很",
+    "方便",
+    "。"
+   ],
+   "pl": "Na lotnisko wygodnie dojechać metrem.",
+   "en": "It's convenient to take the subway to the airport."
+  }
+ },
+ {
+  "id": 336,
+  "pl": "zamawiać (np. danie); wybierać",
+  "ex": {
+   "t": [
+    "你",
+    "想",
+    "点",
+    "什么",
+    "菜",
+    "？"
+   ],
+   "pl": "Co chcesz zamówić?",
+   "en": "What would you like to order?"
+  }
+ },
+ {
+  "id": 337,
+  "pl": "rozumieć",
+  "ex": {
+   "t": [
+    "这个",
+    "句子",
+    "我",
+    "看",
+    "不",
+    "懂",
+    "。"
+   ],
+   "pl": "Nie rozumiem tego zdania.",
+   "en": "I don't understand this sentence."
+  }
+ },
+ {
+  "id": 338,
+  "pl": "ruszać się; poruszać",
+  "ex": {
+   "t": [
+    "别",
+    "动",
+    "，",
+    "我",
+    "给",
+    "你",
+    "拍照",
+    "。"
+   ],
+   "pl": "Nie ruszaj się, zrobię ci zdjęcie.",
+   "en": "Don't move; I'll take your picture."
+  }
+ },
+ {
+  "id": 339,
+  "pl": "restauracja",
+  "ex": {
+   "t": [
+    "学校",
+    "旁边",
+    "新",
+    "开",
+    "了",
+    "一",
+    "家",
+    "饭馆",
+    "。"
+   ],
+   "pl": "Obok szkoły otworzyli nową restaurację.",
+   "en": "A new restaurant has opened next to the school."
+  }
+ },
+ {
+  "id": 340,
+  "pl": "latać, lecieć",
+  "ex": {
+   "t": [
+    "这",
+    "只",
+    "鸟",
+    "飞",
+    "得",
+    "很",
+    "高",
+    "。"
+   ],
+   "pl": "Ten ptak lata bardzo wysoko.",
+   "en": "This bird flies very high."
+  }
+ },
+ {
+  "id": 341,
+  "pl": "wysoki",
+  "ex": {
+   "t": [
+    "我",
+    "哥哥",
+    "比",
+    "我",
+    "高",
+    "。"
+   ],
+   "pl": "Mój starszy brat jest wyższy ode mnie.",
+   "en": "My older brother is taller than me."
+  }
+ },
+ {
+  "id": 342,
+  "pl": "liceum (szkoła średnia II stopnia)",
+  "ex": {
+   "t": [
+    "我",
+    "是",
+    "在",
+    "高中",
+    "开始",
+    "学",
+    "汉语",
+    "的",
+    "。"
+   ],
+   "pl": "Zacząłem się uczyć chińskiego w liceum.",
+   "en": "I started learning Chinese in high school."
+  }
+ },
+ {
+  "id": 343,
+  "pl": "powiedzieć (komuś); poinformować",
+  "ex": {
+   "t": [
+    "请",
+    "告诉",
+    "我",
+    "你",
+    "的",
+    "电话",
+    "号码",
+    "。"
+   ],
+   "pl": "Podaj mi, proszę, swój numer telefonu.",
+   "en": "Please tell me your phone number."
+  }
+ },
+ {
+  "id": 344,
+  "pl": "wzrost (postura)",
+  "ex": {
+   "t": [
+    "他",
+    "个子",
+    "很",
+    "高",
+    "，",
+    "喜欢",
+    "打篮球",
+    "。"
+   ],
+   "pl": "Jest bardzo wysoki i lubi grać w koszykówkę.",
+   "en": "He's very tall and likes playing basketball."
+  }
+ },
+ {
+  "id": 345,
+  "pl": "z (kimś); iść za, podążać",
+  "ex": {
+   "t": [
+    "你",
+    "想",
+    "跟",
+    "我",
+    "一起",
+    "去",
+    "吗",
+    "？"
+   ],
+   "pl": "Chcesz pójść ze mną?",
+   "en": "Do you want to go with me?"
+  }
+ },
+ {
+  "id": 346,
+  "pl": "autobus (komunikacji miejskiej)",
+  "ex": {
+   "t": [
+    "我",
+    "每",
+    "天",
+    "坐",
+    "公交车",
+    "去",
+    "学校",
+    "。"
+   ],
+   "pl": "Codziennie jeżdżę do szkoły autobusem.",
+   "en": "I take the bus to school every day."
+  }
+ },
+ {
+  "id": 347,
+  "pl": "przechodzić (przez); mijać; spędzać (czas)",
+  "ex": {
+   "t": [
+    "过",
+    "马路",
+    "的",
+    "时候",
+    "要",
+    "小心",
+    "。"
+   ],
+   "pl": "Uważaj, kiedy przechodzisz przez ulicę.",
+   "en": "Be careful when crossing the street."
+  }
+ },
+ {
+  "id": 348,
+  "pl": "podchodzić, przychodzić (tutaj); dawać sobie radę",
+  "ex": {
+   "t": [
+    "你",
+    "过来",
+    "一下",
+    "，",
+    "我",
+    "有",
+    "事",
+    "跟",
+    "你",
+    "说",
+    "。"
+   ],
+   "pl": "Podejdź na chwilę, muszę ci coś powiedzieć.",
+   "en": "Come over here for a moment; I have something to tell you."
+  }
+ },
+ {
+  "id": 349,
+  "pl": "obchodzić chiński Nowy Rok",
+  "ex": {
+   "t": [
+    "过年",
+    "的",
+    "时候",
+    "，",
+    "我",
+    "要",
+    "回",
+    "家",
+    "看",
+    "爸爸",
+    "妈妈",
+    "。"
+   ],
+   "pl": "Na chiński Nowy Rok pojadę do domu odwiedzić rodziców.",
+   "en": "For Chinese New Year I'm going home to see my parents."
+  }
+ },
+ {
+  "id": 350,
+  "pl": "przechodzić (tam), podchodzić; mijać",
+  "ex": {
+   "t": [
+    "你",
+    "在",
+    "那儿",
+    "等",
+    "着",
+    "，",
+    "我",
+    "马上",
+    "过去",
+    "。"
+   ],
+   "pl": "Czekaj tam, zaraz do ciebie przyjdę.",
+   "en": "Wait there; I'll come over right away."
+  }
+ },
+ {
+  "id": 351,
+  "pl": "(partykuła doświadczenia: coś się kiedyś zdarzyło lub zostało zrobione)",
+  "ex": {
+   "t": [
+    "你",
+    "以前",
+    "去",
+    "过",
+    "中国",
+    "吗",
+    "？"
+   ],
+   "pl": "Byłeś kiedyś w Chinach?",
+   "en": "Have you ever been to China?"
+  }
+ },
+ {
+  "id": 352,
+  "pl": "czy (w pytaniach alternatywnych); nadal, wciąż",
+  "ex": {
+   "t": [
+    "你",
+    "想",
+    "今天",
+    "去",
+    "还是",
+    "明天",
+    "去",
+    "？"
+   ],
+   "pl": "Chcesz iść dziś czy jutro?",
+   "en": "Do you want to go today or tomorrow?"
+  }
+ },
+ {
+  "id": 353,
+  "pl": "czarny; kolor czarny",
+  "ex": {
+   "t": [
+    "他",
+    "今天",
+    "穿",
+    "了",
+    "一",
+    "件",
+    "黑色",
+    "的",
+    "大衣",
+    "。"
+   ],
+   "pl": "Dziś ma na sobie czarny płaszcz.",
+   "en": "He's wearing a black coat today."
+  }
+ },
+ {
+  "id": 354,
+  "pl": "czarna herbata",
+  "ex": {
+   "t": [
+    "我",
+    "喜欢",
+    "喝",
+    "红茶",
+    "，",
+    "不",
+    "喜欢",
+    "喝",
+    "咖啡",
+    "。"
+   ],
+   "pl": "Lubię czarną herbatę, a kawy nie lubię.",
+   "en": "I like black tea, but I don't like coffee."
+  }
+ },
+ {
+  "id": 355,
+  "pl": "czerwony; rewolucyjny",
+  "ex": {
+   "t": [
+    "过年",
+    "的",
+    "时候",
+    "，",
+    "中国",
+    "人",
+    "喜欢",
+    "穿",
+    "红色",
+    "的",
+    "衣服",
+    "。"
+   ],
+   "pl": "Na chiński Nowy Rok Chińczycy lubią nosić czerwone ubrania.",
+   "en": "At Chinese New Year, Chinese people like to wear red clothes."
+  }
+ },
+ {
+  "id": 356,
+  "pl": "tył; z tyłu, za",
+  "ex": {
+   "t": [
+    "我",
+    "家",
+    "后面",
+    "有",
+    "一",
+    "个",
+    "公园",
+    "。"
+   ],
+   "pl": "Za moim domem jest park.",
+   "en": "There's a park behind my house."
+  }
+ },
+ {
+  "id": 357,
+  "pl": "kwiat",
+  "ex": {
+   "t": [
+    "公园",
+    "里",
+    "的",
+    "花",
+    "都",
+    "开",
+    "了",
+    "。"
+   ],
+   "pl": "W parku zakwitły wszystkie kwiaty.",
+   "en": "All the flowers in the park are in bloom."
+  }
+ },
+ {
+  "id": 358,
+  "pl": "wydawać (pieniądze, czas)",
+  "ex": {
+   "t": [
+    "这",
+    "次",
+    "旅游",
+    "我",
+    "花",
+    "了",
+    "很",
+    "多",
+    "钱",
+    "。"
+   ],
+   "pl": "Na tę wycieczkę wydałem dużo pieniędzy.",
+   "en": "I spent a lot of money on this trip."
+  }
+ },
+ {
+  "id": 359,
+  "pl": "rysować, malować; obraz, rysunek",
+  "ex": {
+   "t": [
+    "她",
+    "画",
+    "的",
+    "猫",
+    "很",
+    "可爱",
+    "。"
+   ],
+   "pl": "Kot, którego narysowała, jest bardzo uroczy.",
+   "en": "The cat she drew is very cute."
+  }
+ },
+ {
+  "id": 360,
+  "pl": "zły; zepsuty",
+  "ex": {
+   "t": [
+    "我",
+    "的",
+    "手机",
+    "坏",
+    "了",
+    "，",
+    "不",
+    "能",
+    "打电话",
+    "。"
+   ],
+   "pl": "Mój telefon się zepsuł, nie mogę dzwonić.",
+   "en": "My phone is broken; I can't make calls."
+  }
+ },
+ {
+  "id": 361,
+  "pl": "wracać (tutaj)",
+  "ex": {
+   "t": [
+    "你",
+    "什么",
+    "时候",
+    "回来",
+    "？",
+    "我们",
+    "等",
+    "你",
+    "吃",
+    "饭",
+    "。"
+   ],
+   "pl": "Kiedy wrócisz? Czekamy na ciebie z jedzeniem.",
+   "en": "When are you coming back? We're waiting for you to eat."
+  }
+ },
+ {
+  "id": 362,
+  "pl": "wracać (tam)",
+  "ex": {
+   "t": [
+    "太",
+    "晚",
+    "了",
+    "，",
+    "我",
+    "该",
+    "回去",
+    "了",
+    "。"
+   ],
+   "pl": "Już późno, muszę wracać.",
+   "en": "It's late; I should be going back."
+  }
+ },
+ {
+  "id": 363,
+  "pl": "lotnisko",
+  "ex": {
+   "t": [
+    "我",
+    "明天",
+    "早上",
+    "要",
+    "去",
+    "机场",
+    "接",
+    "朋友",
+    "。"
+   ],
+   "pl": "Jutro rano jadę na lotnisko odebrać przyjaciela.",
+   "en": "Tomorrow morning I'm going to the airport to pick up a friend."
+  }
+ },
+ {
+  "id": 364,
+  "pl": "bilet lotniczy",
+  "ex": {
+   "t": [
+    "我",
+    "已经",
+    "买",
+    "好",
+    "了",
+    "去",
+    "北京",
+    "的",
+    "机票",
+    "。"
+   ],
+   "pl": "Już kupiłem bilet lotniczy do Pekinu.",
+   "en": "I've already bought my plane ticket to Beijing."
+  }
+ },
+ {
+  "id": 365,
+  "pl": "pamiętać",
+  "ex": {
+   "t": [
+    "你",
+    "还",
+    "记得",
+    "我",
+    "吗",
+    "？"
+   ],
+   "pl": "Pamiętasz mnie jeszcze?",
+   "en": "Do you still remember me?"
+  }
+ },
+ {
+  "id": 366,
+  "pl": "klasyfikator: dla pomieszczeń, pokoi",
+  "ex": {
+   "t": [
+    "我",
+    "家",
+    "有",
+    "三",
+    "间",
+    "屋子",
+    "。"
+   ],
+   "pl": "W moim domu są trzy pokoje.",
+   "en": "My home has three rooms."
+  }
+ },
+ {
+  "id": 367,
+  "pl": "uczyć (kogoś), nauczać",
+  "ex": {
+   "t": [
+    "你",
+    "能",
+    "教",
+    "我",
+    "做",
+    "中国",
+    "菜",
+    "吗",
+    "？"
+   ],
+   "pl": "Możesz mnie nauczyć gotować chińskie potrawy?",
+   "en": "Can you teach me to cook Chinese food?"
+  }
+ },
+ {
+  "id": 368,
+  "pl": "klasa, sala lekcyjna",
+  "ex": {
+   "t": [
+    "下课",
+    "以后",
+    "，",
+    "教室",
+    "里",
+    "没有",
+    "人",
+    "了",
+    "。"
+   ],
+   "pl": "Po lekcjach w klasie nie ma już nikogo.",
+   "en": "After class, there's no one left in the classroom."
+  }
+ },
+ {
+  "id": 369,
+  "pl": "przedstawiać; przedstawienie, prezentacja",
+  "ex": {
+   "t": [
+    "我",
+    "来",
+    "介绍",
+    "一下",
+    "，",
+    "这",
+    "是",
+    "我",
+    "的",
+    "朋友",
+    "小王",
+    "。"
+   ],
+   "pl": "Pozwólcie, że przedstawię: to mój przyjaciel Xiao Wang.",
+   "en": "Let me introduce: this is my friend Xiao Wang."
+  }
+ },
+ {
+  "id": 370,
+  "pl": "wchodzić",
+  "ex": {
+   "t": [
+    "请",
+    "进",
+    "，",
+    "外面",
+    "太",
+    "冷",
+    "了",
+    "。"
+   ],
+   "pl": "Proszę wejść, na zewnątrz jest bardzo zimno.",
+   "en": "Please come in; it's too cold outside."
+  }
+ },
+ {
+  "id": 371,
+  "pl": "bliski; blisko",
+  "ex": {
+   "t": [
+    "超市",
+    "很",
+    "近",
+    "，",
+    "我们",
+    "走路",
+    "去",
+    "吧",
+    "。"
+   ],
+   "pl": "Supermarket jest blisko, chodźmy pieszo.",
+   "en": "The supermarket is close; let's walk there."
+  }
+ },
+ {
+  "id": 372,
+  "pl": "wchodzić (do środka, w stronę mówiącego)",
+  "ex": {
+   "t": [
+    "门",
+    "开",
+    "着",
+    "，",
+    "你",
+    "进来",
+    "吧",
+    "。"
+   ],
+   "pl": "Drzwi są otwarte, wejdź.",
+   "en": "The door is open; come in."
+  }
+ },
+ {
+  "id": 373,
+  "pl": "wchodzić (do środka, od mówiącego)",
+  "ex": {
+   "t": [
+    "你",
+    "先",
+    "进去",
+    "，",
+    "我",
+    "马上",
+    "就",
+    "来",
+    "。"
+   ],
+   "pl": "Wejdź pierwszy, zaraz przyjdę.",
+   "en": "You go in first; I'll be right there."
+  }
+ },
+ {
+  "id": 374,
+  "pl": "często; regularnie",
+  "ex": {
+   "t": [
+    "我",
+    "经常",
+    "在",
+    "网上",
+    "买",
+    "东西",
+    "。"
+   ],
+   "pl": "Często robię zakupy przez internet.",
+   "en": "I often shop online."
+  }
+ },
+ {
+  "id": 375,
+  "pl": "hotel",
+  "ex": {
+   "t": [
+    "我们",
+    "住",
+    "的",
+    "酒店",
+    "离",
+    "机场",
+    "很",
+    "近",
+    "。"
+   ],
+   "pl": "Hotel, w którym mieszkamy, jest blisko lotniska.",
+   "en": "The hotel we're staying at is close to the airport."
+  }
+ },
+ {
+  "id": 376,
+  "pl": "wtedy, w takim razie; zaraz, od razu (po)",
+  "ex": {
+   "t": [
+    "我",
+    "吃",
+    "了",
+    "早饭",
+    "就",
+    "去",
+    "学校",
+    "。"
+   ],
+   "pl": "Zaraz po śniadaniu idę do szkoły.",
+   "en": "I go to school right after breakfast."
+  }
+ },
+ {
+  "id": 377,
+  "pl": "kawa",
+  "ex": {
+   "t": [
+    "你",
+    "想",
+    "喝",
+    "咖啡",
+    "吗",
+    "？"
+   ],
+   "pl": "Chcesz się napić kawy?",
+   "en": "Do you want some coffee?"
+  }
+ },
+ {
+  "id": 378,
+  "pl": "zaczynać; początek",
+  "ex": {
+   "t": [
+    "我们",
+    "的",
+    "汉语",
+    "课",
+    "几",
+    "点",
+    "开始",
+    "？"
+   ],
+   "pl": "O której zaczyna się nasza lekcja chińskiego?",
+   "en": "What time does our Chinese class start?"
+  }
+ },
+ {
+  "id": 379,
+  "pl": "rozpoczynać rok szkolny; zaczynać naukę",
+  "ex": {
+   "t": [
+    "我们",
+    "九",
+    "月",
+    "一",
+    "号",
+    "开学",
+    "。"
+   ],
+   "pl": "Rok szkolny zaczynamy pierwszego września.",
+   "en": "Our school year starts on September 1st."
+  }
+ },
+ {
+  "id": 380,
+  "pl": "zdawać (egzamin); egzaminować",
+  "ex": {
+   "t": [
+    "你",
+    "这",
+    "次",
+    "考",
+    "得",
+    "怎么样",
+    "？"
+   ],
+   "pl": "Jak ci poszło na egzaminie tym razem?",
+   "en": "How did you do on the exam this time?"
+  }
+ },
+ {
+  "id": 381,
+  "pl": "egzamin; zdawać egzamin",
+  "ex": {
+   "t": [
+    "明天",
+    "有",
+    "考试",
+    "，",
+    "我",
+    "今天",
+    "晚上",
+    "要",
+    "复习",
+    "。"
+   ],
+   "pl": "Jutro mam egzamin, więc dziś wieczorem muszę powtórzyć materiał.",
+   "en": "I have an exam tomorrow, so I need to review tonight."
+  }
+ },
+ {
+  "id": 382,
+  "pl": "być może; możliwy",
+  "ex": {
+   "t": [
+    "他",
+    "今天",
+    "可能",
+    "不",
+    "来",
+    "了",
+    "。"
+   ],
+   "pl": "On dziś chyba nie przyjdzie.",
+   "en": "He might not come today."
+  }
+ },
+ {
+  "id": 383,
+  "pl": "spodnie",
+  "ex": {
+   "t": [
+    "我",
+    "想",
+    "试",
+    "一下",
+    "这",
+    "条",
+    "裤子",
+    "。"
+   ],
+   "pl": "Chciałbym przymierzyć te spodnie.",
+   "en": "I'd like to try on these trousers."
+  }
+ },
+ {
+  "id": 384,
+  "pl": "szybki; szybko",
+  "ex": {
+   "t": [
+    "他",
+    "跑",
+    "得",
+    "非常",
+    "快",
+    "。"
+   ],
+   "pl": "On biega bardzo szybko.",
+   "en": "He runs very fast."
+  }
+ },
+ {
+  "id": 385,
+  "pl": "szczęśliwy; radosny",
+  "ex": {
+   "t": [
+    "小李",
+    "，",
+    "生日",
+    "快乐",
+    "！",
+    "这",
+    "是",
+    "送",
+    "给",
+    "你",
+    "的",
+    "礼物",
+    "。"
+   ],
+   "pl": "Xiao Li, wszystkiego najlepszego z okazji urodzin! To prezent dla ciebie.",
+   "en": "Happy birthday, Xiao Li! This is a present for you."
+  }
+ },
+ {
+  "id": 386,
+  "pl": "zaraz, niedługo (coś nastąpi)",
+  "ex": {
+   "t": [
+    "快要",
+    "下雨",
+    "了",
+    "，",
+    "我们",
+    "回",
+    "家",
+    "吧",
+    "。"
+   ],
+   "pl": "Zaraz będzie padać, wracajmy do domu.",
+   "en": "It's about to rain; let's go home."
+  }
+ },
+ {
+  "id": 387,
+  "pl": "koszykówka; piłka do koszykówki",
+  "ex": {
+   "t": [
+    "我",
+    "很",
+    "喜欢",
+    "看",
+    "篮球",
+    "比赛",
+    "。"
+   ],
+   "pl": "Bardzo lubię oglądać mecze koszykówki.",
+   "en": "I really like watching basketball games."
+  }
+ },
+ {
+  "id": 388,
+  "pl": "zmęczony",
+  "ex": {
+   "t": [
+    "今天",
+    "工作",
+    "太",
+    "多",
+    "了",
+    "，",
+    "我",
+    "很",
+    "累",
+    "。"
+   ],
+   "pl": "Dziś miałem za dużo pracy, jestem bardzo zmęczony.",
+   "en": "I had too much work today; I'm very tired."
+  }
+ },
+ {
+  "id": 389,
+  "pl": "od (o odległości); oddalony od",
+  "ex": {
+   "t": [
+    "我",
+    "家",
+    "离",
+    "学校",
+    "不",
+    "远",
+    "，",
+    "走路",
+    "十",
+    "分钟",
+    "。"
+   ],
+   "pl": "Mój dom jest niedaleko szkoły, to dziesięć minut pieszo.",
+   "en": "My home isn't far from school; it's a ten-minute walk."
+  }
+ },
+ {
+  "id": 390,
+  "pl": "wnętrze; w środku",
+  "ex": {
+   "t": [
+    "你",
+    "的",
+    "书包",
+    "里面",
+    "有",
+    "什么",
+    "？"
+   ],
+   "pl": "Co masz w plecaku?",
+   "en": "What's in your school bag?"
+  }
+ },
+ {
+  "id": 391,
+  "pl": "budynek (piętrowy); piętro",
+  "ex": {
+   "t": [
+    "这个",
+    "楼",
+    "有",
+    "二十",
+    "层",
+    "。"
+   ],
+   "pl": "Ten budynek ma dwadzieścia pięter.",
+   "en": "This building has twenty floors."
+  }
+ },
+ {
+  "id": 392,
+  "pl": "droga; podróż",
+  "ex": {
+   "t": [
+    "我",
+    "不",
+    "认识",
+    "路",
+    "，",
+    "你",
+    "能",
+    "带",
+    "我",
+    "去",
+    "吗",
+    "？"
+   ],
+   "pl": "Nie znam drogi, możesz mnie zaprowadzić?",
+   "en": "I don't know the way; can you take me there?"
+  }
+ },
+ {
+  "id": 393,
+  "pl": "w drodze; po drodze",
+  "ex": {
+   "t": [
+    "我",
+    "在",
+    "路上",
+    "，",
+    "十",
+    "分钟",
+    "以后",
+    "到",
+    "。"
+   ],
+   "pl": "Jestem w drodze, będę za dziesięć minut.",
+   "en": "I'm on my way; I'll be there in ten minutes."
+  }
+ },
+ {
+  "id": 394,
+  "pl": "podróżować, zwiedzać; turystyka",
+  "ex": {
+   "t": [
+    "他",
+    "很",
+    "喜欢",
+    "旅游",
+    "，",
+    "去",
+    "过",
+    "很",
+    "多",
+    "国家",
+    "。"
+   ],
+   "pl": "Bardzo lubi podróżować, był już w wielu krajach.",
+   "en": "He loves traveling and has been to many countries."
+  }
+ },
+ {
+  "id": 395,
+  "pl": "zielona herbata",
+  "ex": {
+   "t": [
+    "中国",
+    "人",
+    "很",
+    "喜欢",
+    "喝",
+    "绿茶",
+    "。"
+   ],
+   "pl": "Chińczycy bardzo lubią pić zieloną herbatę.",
+   "en": "Chinese people really like drinking green tea."
+  }
+ },
+ {
+  "id": 396,
+  "pl": "zielony; kolor zielony",
+  "ex": {
+   "t": [
+    "我",
+    "最",
+    "喜欢",
+    "的",
+    "颜色",
+    "是",
+    "绿色",
+    "。"
+   ],
+   "pl": "Mój ulubiony kolor to zielony.",
+   "en": "My favorite color is green."
+  }
+ },
+ {
+  "id": 397,
+  "pl": "wolny, powolny; wolno",
+  "ex": {
+   "t": [
+    "请",
+    "你",
+    "说",
+    "慢",
+    "一点儿",
+    "，",
+    "好",
+    "吗",
+    "？"
+   ],
+   "pl": "Czy możesz mówić trochę wolniej?",
+   "en": "Could you speak a little more slowly, please?"
+  }
+ },
+ {
+  "id": 398,
+  "pl": "nudny; nieciekawy",
+  "ex": {
+   "t": [
+    "这个",
+    "电影",
+    "太",
+    "没意思",
+    "了",
+    "。"
+   ],
+   "pl": "Ten film jest strasznie nudny.",
+   "en": "This movie is really boring."
+  }
+ },
+ {
+  "id": 399,
+  "pl": "każdy",
+  "ex": {
+   "t": [
+    "我",
+    "每",
+    "天",
+    "早上",
+    "跑步",
+    "。"
+   ],
+   "pl": "Codziennie rano biegam.",
+   "en": "I go running every morning."
+  }
+ },
+ {
+  "id": 400,
+  "pl": "drzwi; brama",
+  "ex": {
+   "t": [
+    "走",
+    "的",
+    "时候",
+    "别",
+    "忘",
+    "了",
+    "关",
+    "门",
+    "。"
+   ],
+   "pl": "Nie zapomnij zamknąć drzwi, kiedy będziesz wychodzić.",
+   "en": "Don't forget to close the door when you leave."
+  }
+ },
+ {
+  "id": 401,
+  "pl": "wejście; przed drzwiami, przed bramą",
+  "ex": {
+   "t": [
+    "我们",
+    "在",
+    "学校",
+    "门口",
+    "见",
+    "吧",
+    "。"
+   ],
+   "pl": "Spotkajmy się przed bramą szkoły.",
+   "en": "Let's meet at the school gate."
+  }
+ },
+ {
+  "id": 402,
+  "pl": "bilet wstępu",
+  "ex": {
+   "t": [
+    "公园",
+    "的",
+    "门票",
+    "多少",
+    "钱",
+    "？"
+   ],
+   "pl": "Ile kosztuje bilet wstępu do parku?",
+   "en": "How much is the entrance ticket to the park?"
+  }
+ },
+ {
+  "id": 403,
+  "pl": "twarz; powierzchnia; strona",
+  "ex": {
+   "t": [
+    "我",
+    "只",
+    "见",
+    "过",
+    "他",
+    "一",
+    "面",
+    "。"
+   ],
+   "pl": "Widziałem go tylko raz.",
+   "en": "I've only met him once."
+  }
+ },
+ {
+  "id": 404,
+  "pl": "imię, nazwa; klasyfikator: dla osób",
+  "ex": {
+   "t": [
+    "我们",
+    "班",
+    "有",
+    "三十",
+    "名",
+    "学生",
+    "。"
+   ],
+   "pl": "W naszej klasie jest trzydziestu uczniów.",
+   "en": "There are thirty students in our class."
+  }
+ },
+ {
+  "id": 405,
+  "pl": "trzymać; brać",
+  "ex": {
+   "t": [
+    "你",
+    "手",
+    "里",
+    "拿",
+    "的",
+    "是",
+    "什么",
+    "？"
+   ],
+   "pl": "Co trzymasz w ręce?",
+   "en": "What are you holding in your hand?"
+  }
+ },
+ {
+  "id": 406,
+  "pl": "tak (bardzo), aż tak; w taki sposób; w takim razie",
+  "ex": {
+   "t": [
+    "他",
+    "没有",
+    "你",
+    "那么",
+    "高",
+    "。"
+   ],
+   "pl": "On nie jest tak wysoki jak ty.",
+   "en": "He isn't as tall as you."
+  }
+ }
+]

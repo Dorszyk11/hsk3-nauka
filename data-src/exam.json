@@ -1,0 +1,2138 @@
+{
+ "match": [
+  {
+   "a": "明天的会议几点开始？",
+   "b": "上午九点，在三层的会议室。",
+   "pl": {
+    "a": "O której zaczyna się jutrzejsze zebranie?",
+    "b": "O dziewiątej rano, w sali konferencyjnej na trzecim piętrze."
+   },
+   "en": {
+    "a": "What time does tomorrow's meeting start?",
+    "b": "At nine a.m., in the meeting room on the third floor."
+   }
+  },
+  {
+   "a": "你怎么还在办公室？",
+   "b": "经理让我把这几封邮件发完再走。",
+   "pl": {
+    "a": "Czemu jeszcze siedzisz w biurze?",
+    "b": "Kierownik kazał mi przed wyjściem wysłać jeszcze tych kilka maili."
+   },
+   "en": {
+    "a": "Why are you still in the office?",
+    "b": "The manager asked me to send these few emails before I leave."
+   }
+  },
+  {
+   "a": "经理，我想请假回家看看妈妈。",
+   "b": "可以，你走以前跟同事们说一下。",
+   "pl": {
+    "a": "Panie kierowniku, chciałbym wziąć wolne, żeby pojechać do domu odwiedzić mamę.",
+    "b": "Dobrze, tylko zanim wyjdziesz, uprzedź kolegów."
+   },
+   "en": {
+    "a": "Boss, I'd like to take some time off to go home and see my mum.",
+    "b": "All right — just let your colleagues know before you go."
+   }
+  },
+  {
+   "a": "新来的同事怎么样？",
+   "b": "他工作很认真，也很愿意帮助别人。",
+   "pl": {
+    "a": "Jaki jest ten nowy kolega z pracy?",
+    "b": "Bardzo sumiennie pracuje i chętnie pomaga innym."
+   },
+   "en": {
+    "a": "What's the new colleague like?",
+    "b": "He works very conscientiously and is always willing to help others."
+   }
+  },
+  {
+   "a": "你的办法经理同意了吗？",
+   "b": "同意了，他让我下个月就开始做。",
+   "pl": {
+    "a": "Czy kierownik zgodził się na twój pomysł?",
+    "b": "Tak, kazał mi zacząć już w przyszłym miesiącu."
+   },
+   "en": {
+    "a": "Did the manager approve your idea?",
+    "b": "Yes, he told me to start as early as next month."
+   }
+  },
+  {
+   "a": "这次数学考试你考得怎么样？",
+   "b": "比上次好多了，我得了九十五分。",
+   "pl": {
+    "a": "Jak ci poszedł ten egzamin z matematyki?",
+    "b": "Dużo lepiej niż ostatnio, dostałem dziewięćdziesiąt pięć punktów."
+   },
+   "en": {
+    "a": "How did you do on this maths exam?",
+    "b": "Much better than last time — I got ninety-five points."
+   }
+  },
+  {
+   "a": "你的作业写完了吗？",
+   "b": "还没完成呢，今天的作业特别多，还得写两个小时。",
+   "pl": {
+    "a": "Odrobiłeś już lekcje?",
+    "b": "Jeszcze nie skończyłem, dziś zadali strasznie dużo, muszę pisać jeszcze dwie godziny."
+   },
+   "en": {
+    "a": "Have you finished your homework?",
+    "b": "Not yet — there's a lot today, I need another two hours."
+   }
+  },
+  {
+   "a": "你明天能把字典带来吗？",
+   "b": "可以，不过我的字典有点儿旧了。",
+   "pl": {
+    "a": "Możesz jutro przynieść słownik?",
+    "b": "Mogę, tylko że mój słownik jest już trochę stary."
+   },
+   "en": {
+    "a": "Could you bring the dictionary tomorrow?",
+    "b": "Sure, but my dictionary is a bit old."
+   }
+  },
+  {
+   "a": "你为什么想去中国留学？",
+   "b": "我对中国文化很感兴趣，想去多了解一下。",
+   "pl": {
+    "a": "Dlaczego chcesz studiować w Chinach?",
+    "b": "Interesuję się chińską kulturą i chcę ją lepiej poznać."
+   },
+   "en": {
+    "a": "Why do you want to study in China?",
+    "b": "I'm very interested in Chinese culture and want to learn more about it."
+   }
+  },
+  {
+   "a": "下学期你打算选择什么课？",
+   "b": "我想选历史课，听说那个老师讲得很好。",
+   "pl": {
+    "a": "Jakie zajęcia zamierzasz wybrać w przyszłym semestrze?",
+    "b": "Chcę wybrać historię — podobno ten nauczyciel świetnie tłumaczy."
+   },
+   "en": {
+    "a": "Which course are you planning to take next semester?",
+    "b": "I want to take history — I hear that teacher explains things really well."
+   }
+  },
+  {
+   "a": "这条裙子太短了，有没有长一点儿的？",
+   "b": "有，这条长一点儿，您去那边试试吧。",
+   "pl": {
+    "a": "Ta spódnica jest za krótka, czy jest jakaś dłuższa?",
+    "b": "Jest, ta jest trochę dłuższa, proszę ją tam przymierzyć."
+   },
+   "en": {
+    "a": "This skirt is too short — do you have a longer one?",
+    "b": "Yes, this one's a bit longer — you can try it on over there."
+   }
+  },
+  {
+   "a": "这双鞋多少钱？",
+   "b": "三百二十块，今天买两双更便宜。",
+   "pl": {
+    "a": "Ile kosztują te buty?",
+    "b": "Trzysta dwadzieścia juanów, a dziś przy zakupie dwóch par jest taniej."
+   },
+   "en": {
+    "a": "How much are these shoes?",
+    "b": "Three hundred and twenty yuan — and today it's cheaper if you buy two pairs."
+   }
+  },
+  {
+   "a": "你的新衬衫是在哪儿买的？",
+   "b": "在学校附近的一条街上，那儿的衣服又好看又便宜。",
+   "pl": {
+    "a": "Gdzie kupiłeś tę nową koszulę?",
+    "b": "Na takiej ulicy niedaleko szkoły, tam ubrania są ładne i tanie."
+   },
+   "en": {
+    "a": "Where did you buy your new shirt?",
+    "b": "On a street near the school — the clothes there are nice and cheap."
+   }
+  },
+  {
+   "a": "这里可以刷信用卡吗？",
+   "b": "可以，请您把卡给我。",
+   "pl": {
+    "a": "Czy można tu zapłacić kartą kredytową?",
+    "b": "Można, proszę mi podać kartę."
+   },
+   "en": {
+    "a": "Can I pay by credit card here?",
+    "b": "Yes, please give me your card."
+   }
+  },
+  {
+   "a": "你的护照带了吗？",
+   "b": "放心吧，护照和机票都在我的包里。",
+   "pl": {
+    "a": "Wziąłeś paszport?",
+    "b": "Spokojnie, paszport i bilet mam w torbie."
+   },
+   "en": {
+    "a": "Have you got your passport with you?",
+    "b": "Don't worry — the passport and the ticket are both in my bag."
+   }
+  },
+  {
+   "a": "飞机为什么还不起飞？",
+   "b": "天气不好，听说差不多要晚点一个小时。",
+   "pl": {
+    "a": "Dlaczego samolot jeszcze nie startuje?",
+    "b": "Jest zła pogoda, podobno opóźnienie wyniesie mniej więcej godzinę."
+   },
+   "en": {
+    "a": "Why hasn't the plane taken off yet?",
+    "b": "The weather is bad — apparently it'll be delayed by about an hour."
+   }
+  },
+  {
+   "a": "去机场坐地铁方便吗？",
+   "b": "很方便，地铁最后一站就是机场。",
+   "pl": {
+    "a": "Czy na lotnisko wygodnie dojechać metrem?",
+    "b": "Bardzo, lotnisko to ostatnia stacja metra."
+   },
+   "en": {
+    "a": "Is it convenient to take the subway to the airport?",
+    "b": "Very — the airport is the last stop on the line."
+   }
+  },
+  {
+   "a": "这次去南方旅游，你最喜欢哪儿？",
+   "b": "我最喜欢那儿的海，又蓝又干净。",
+   "pl": {
+    "a": "Co ci się najbardziej podobało podczas tej podróży na południe?",
+    "b": "Najbardziej tamtejsze morze — takie błękitne i czyste."
+   },
+   "en": {
+    "a": "What did you like most on this trip to the south?",
+    "b": "The sea there — it was so blue and clean."
+   }
+  },
+  {
+   "a": "请问，去火车站怎么走？",
+   "b": "一直往前走，到第二个路口向右。",
+   "pl": {
+    "a": "Przepraszam, jak dojść na dworzec kolejowy?",
+    "b": "Proszę iść cały czas prosto, a na drugim skrzyżowaniu skręcić w prawo."
+   },
+   "en": {
+    "a": "Excuse me, how do I get to the train station?",
+    "b": "Go straight ahead and turn right at the second crossroads."
+   }
+  },
+  {
+   "a": "你们住的宾馆怎么样？",
+   "b": "服务员挺热情的，早饭也很好吃。",
+   "pl": {
+    "a": "Jak wam się podoba hotel, w którym mieszkacie?",
+    "b": "Obsługa jest bardzo miła, a śniadania są pyszne."
+   },
+   "en": {
+    "a": "What's your hotel like?",
+    "b": "The staff are very friendly, and the breakfast is delicious."
+   }
+  },
+  {
+   "a": "你的感冒好点儿了吗？",
+   "b": "好多了，吃了药以后就不发烧了。",
+   "pl": {
+    "a": "Czy z twoim przeziębieniem już lepiej?",
+    "b": "Dużo lepiej, po lekach gorączka minęła."
+   },
+   "en": {
+    "a": "Is your cold any better?",
+    "b": "Much better — after taking the medicine my fever went away."
+   }
+  },
+  {
+   "a": "你的腿怎么了？",
+   "b": "昨天爬山爬得太久了，现在走路都疼。",
+   "pl": {
+    "a": "Co ci się stało w nogę?",
+    "b": "Wczoraj za długo chodziłem po górach i teraz boli mnie nawet przy chodzeniu."
+   },
+   "en": {
+    "a": "What's wrong with your leg?",
+    "b": "I hiked in the mountains for too long yesterday, and now it even hurts to walk."
+   }
+  },
+  {
+   "a": "医生说你什么时候能出院？",
+   "b": "他说再检查一次，没问题就可以回家了。",
+   "pl": {
+    "a": "Kiedy według lekarza wyjdziesz ze szpitala?",
+    "b": "Powiedział, że po jeszcze jednym badaniu, jeśli wszystko będzie w porządku, mogę wracać do domu."
+   },
+   "en": {
+    "a": "When did the doctor say you can leave hospital?",
+    "b": "He said after one more check-up, if everything's fine, I can go home."
+   }
+  },
+  {
+   "a": "你的牙还疼吗？",
+   "b": "不疼了，以后我要少吃糖和冰激凌了。",
+   "pl": {
+    "a": "Czy ząb dalej cię boli?",
+    "b": "Już nie, od teraz będę jadł mniej słodyczy i lodów."
+   },
+   "en": {
+    "a": "Does your tooth still hurt?",
+    "b": "Not anymore — from now on I'll eat fewer sweets and less ice cream."
+   }
+  },
+  {
+   "a": "你每天都锻炼身体吗？",
+   "b": "对，我每天早上跑步，已经坚持三年了。",
+   "pl": {
+    "a": "Ćwiczysz codziennie?",
+    "b": "Tak, każdego ranka biegam i robię to już od trzech lat."
+   },
+   "en": {
+    "a": "Do you exercise every day?",
+    "b": "Yes, I run every morning — I've kept it up for three years."
+   }
+  },
+  {
+   "a": "明天天气怎么样？",
+   "b": "听说会刮大风，你多穿点儿衣服。",
+   "pl": {
+    "a": "Jaka będzie jutro pogoda?",
+    "b": "Podobno będzie mocno wiało, ubierz się cieplej."
+   },
+   "en": {
+    "a": "What will the weather be like tomorrow?",
+    "b": "I heard it'll be very windy — put on some extra clothes."
+   }
+  },
+  {
+   "a": "你最喜欢哪个季节？",
+   "b": "秋天，因为秋天不冷也不热。",
+   "pl": {
+    "a": "Którą porę roku lubisz najbardziej?",
+    "b": "Jesień, bo jesienią nie jest ani zimno, ani gorąco."
+   },
+   "en": {
+    "a": "Which season do you like best?",
+    "b": "Autumn, because it's neither cold nor hot."
+   }
+  },
+  {
+   "a": "你们那儿冬天冷不冷？",
+   "b": "非常冷，从十一月到三月常常下雪。",
+   "pl": {
+    "a": "Czy u was zimą jest zimno?",
+    "b": "Bardzo, od listopada do marca często pada śnieg."
+   },
+   "en": {
+    "a": "Is it cold where you live in winter?",
+    "b": "Very — it often snows from November to March."
+   }
+  },
+  {
+   "a": "你饿不饿？咱们去吃饭吧，今天我请客。",
+   "b": "饿了，我知道附近有一家饭馆很不错。",
+   "pl": {
+    "a": "Jesteś głodny? Chodźmy coś zjeść, dziś ja stawiam.",
+    "b": "Jestem, znam w okolicy całkiem dobrą restaurację."
+   },
+   "en": {
+    "a": "Are you hungry? Let's go and eat — my treat today.",
+    "b": "I am — I know a really good restaurant nearby."
+   }
+  },
+  {
+   "a": "这个西瓜甜不甜？",
+   "b": "特别甜，是我刚刚买的，很新鲜。",
+   "pl": {
+    "a": "Czy ten arbuz jest słodki?",
+    "b": "Bardzo słodki, dopiero co go kupiłem, jest bardzo świeży."
+   },
+   "en": {
+    "a": "Is this watermelon sweet?",
+    "b": "Very sweet — I've only just bought it, it's really fresh."
+   }
+  },
+  {
+   "a": "服务员，请给我们拿一下菜单。",
+   "b": "好的，请问你们一共几位？",
+   "pl": {
+    "a": "Przepraszam, czy możemy prosić o kartę dań?",
+    "b": "Oczywiście, ile osób państwa jest?"
+   },
+   "en": {
+    "a": "Waiter, could you bring us the menu, please?",
+    "b": "Of course — how many of you are there?"
+   }
+  },
+  {
+   "a": "晚饭我们叫外卖吧？",
+   "b": "别叫了，冰箱里还有很多菜，我来做。",
+   "pl": {
+    "a": "Może zamówimy jedzenie na kolację?",
+    "b": "Nie zamawiajmy, w lodówce jest jeszcze dużo jedzenia, ja coś ugotuję."
+   },
+   "en": {
+    "a": "Shall we order takeaway for dinner?",
+    "b": "Let's not — there's still lots of food in the fridge, I'll cook."
+   }
+  },
+  {
+   "a": "你渴不渴？要喝点儿什么？",
+   "b": "矿泉水就行，我开车，不能喝酒。",
+   "pl": {
+    "a": "Chce ci się pić? Czego się napijesz?",
+    "b": "Wystarczy woda mineralna, prowadzę, więc nie mogę pić alkoholu."
+   },
+   "en": {
+    "a": "Are you thirsty? What would you like to drink?",
+    "b": "Mineral water is fine — I'm driving, so I can't drink alcohol."
+   }
+  },
+  {
+   "a": "你爷爷今年多大了？",
+   "b": "八十多了，虽然有点儿瘦，但是身体很健康。",
+   "pl": {
+    "a": "Ile lat ma twój dziadek?",
+    "b": "Ponad osiemdziesiąt, jest trochę chudy, ale bardzo zdrowy."
+   },
+   "en": {
+    "a": "How old is your grandfather this year?",
+    "b": "Over eighty — he's a bit thin, but very healthy."
+   }
+  },
+  {
+   "a": "你姐姐结婚了吗？",
+   "b": "还没有，不过她明年春天就要结婚了。",
+   "pl": {
+    "a": "Czy twoja starsza siostra jest już mężatką?",
+    "b": "Jeszcze nie, ale przyszłej wiosny bierze ślub."
+   },
+   "en": {
+    "a": "Is your older sister married?",
+    "b": "Not yet, but she's getting married next spring."
+   }
+  },
+  {
+   "a": "周末你一般干什么？",
+   "b": "我常常带孩子去动物园看大熊猫。",
+   "pl": {
+    "a": "Co zwykle robisz w weekendy?",
+    "b": "Często zabieram dziecko do zoo, żeby pooglądać pandy."
+   },
+   "en": {
+    "a": "What do you usually do at weekends?",
+    "b": "I often take my child to the zoo to see the giant pandas."
+   }
+  },
+  {
+   "a": "你儿子上几年级了？",
+   "b": "他今年九岁，上三年级。",
+   "pl": {
+    "a": "Do której klasy chodzi twój syn?",
+    "b": "W tym roku skończył dziewięć lat, chodzi do trzeciej klasy."
+   },
+   "en": {
+    "a": "What grade is your son in?",
+    "b": "He's nine this year, in third grade."
+   }
+  },
+  {
+   "a": "今天晚上的足球比赛你看了吗？",
+   "b": "看了，最后五分钟才进了一个球，太好看了！",
+   "pl": {
+    "a": "Oglądałeś dzisiejszy wieczorny mecz piłki nożnej?",
+    "b": "Tak, gol padł dopiero w ostatnich pięciu minutach, świetny mecz!"
+   },
+   "en": {
+    "a": "Did you watch tonight's football match?",
+    "b": "Yes — the only goal came in the last five minutes, it was great!"
+   }
+  },
+  {
+   "a": "你会打羽毛球吗？",
+   "b": "会，我每个星期都和同事去体育馆打。",
+   "pl": {
+    "a": "Umiesz grać w badmintona?",
+    "b": "Umiem, co tydzień gram z kolegami z pracy w hali sportowej."
+   },
+   "en": {
+    "a": "Can you play badminton?",
+    "b": "Yes, I play every week with colleagues at the sports hall."
+   }
+  },
+  {
+   "a": "你游泳游得真快！",
+   "b": "我小时候天天在家旁边的河里游。",
+   "pl": {
+    "a": "Ale szybko pływasz!",
+    "b": "Jako dziecko codziennie pływałem w rzece obok domu."
+   },
+   "en": {
+    "a": "You swim really fast!",
+    "b": "When I was little I swam in the river next to our house every day."
+   }
+  },
+  {
+   "a": "你画的这张画儿真漂亮！",
+   "b": "谢谢，我已经学了五年画画儿了。",
+   "pl": {
+    "a": "Ten twój obraz jest naprawdę piękny!",
+    "b": "Dziękuję, uczę się malować już od pięciu lat."
+   },
+   "en": {
+    "a": "This picture you painted is really beautiful!",
+    "b": "Thanks — I've been learning to paint for five years now."
+   }
+  },
+  {
+   "a": "你平时喜欢听什么音乐？",
+   "b": "中国音乐和西方音乐我都喜欢听。",
+   "pl": {
+    "a": "Jakiej muzyki zwykle słuchasz?",
+    "b": "Lubię słuchać zarówno chińskiej, jak i zachodniej muzyki."
+   },
+   "en": {
+    "a": "What kind of music do you usually listen to?",
+    "b": "I like listening to both Chinese and Western music."
+   }
+  },
+  {
+   "a": "你养的那只猫多大了？",
+   "b": "两岁了，特别可爱，最喜欢在沙发上睡觉。",
+   "pl": {
+    "a": "Ile lat ma twój kot?",
+    "b": "Dwa lata, jest przeuroczy i najbardziej lubi spać na kanapie."
+   },
+   "en": {
+    "a": "How old is that cat of yours?",
+    "b": "Two — it's really cute and loves sleeping on the sofa."
+   }
+  },
+  {
+   "a": "你拍的照片真不错！",
+   "b": "这是用我的新相机拍的，比手机清楚多了。",
+   "pl": {
+    "a": "Świetne robisz zdjęcia!",
+    "b": "Zrobiłem je nowym aparatem, są dużo wyraźniejsze niż z telefonu."
+   },
+   "en": {
+    "a": "Your photos are really good!",
+    "b": "I took them with my new camera — they're much clearer than phone photos."
+   }
+  },
+  {
+   "a": "昨天给你打电话，你怎么没接？",
+   "b": "不好意思，我在开会，把手机关机了。",
+   "pl": {
+    "a": "Dlaczego wczoraj nie odebrałeś, kiedy dzwoniłem?",
+    "b": "Przepraszam, byłem na zebraniu i wyłączyłem telefon."
+   },
+   "en": {
+    "a": "Why didn't you answer when I called you yesterday?",
+    "b": "Sorry, I was in a meeting and had turned my phone off."
+   }
+  },
+  {
+   "a": "你的电脑怎么了？",
+   "b": "它太旧了，打开一个网站要等很久。",
+   "pl": {
+    "a": "Co się dzieje z twoim komputerem?",
+    "b": "Jest za stary, na otwarcie jednej strony trzeba długo czekać."
+   },
+   "en": {
+    "a": "What's wrong with your computer?",
+    "b": "It's too old — opening a single website takes ages."
+   }
+  },
+  {
+   "a": "你能把你的邮箱告诉我吗？",
+   "b": "可以，我写在这张纸上了，你拿着吧。",
+   "pl": {
+    "a": "Możesz mi podać swój adres e-mail?",
+    "b": "Jasne, zapisałem go na tej kartce, weź ją."
+   },
+   "en": {
+    "a": "Could you give me your email address?",
+    "b": "Sure, I've written it on this piece of paper — here you go."
+   }
+  },
+  {
+   "a": "这个游戏好玩儿吗？",
+   "b": "特别有意思，我玩了一个晚上。",
+   "pl": {
+    "a": "Czy ta gra jest fajna?",
+    "b": "Bardzo ciekawa, grałem w nią cały wieczór."
+   },
+   "en": {
+    "a": "Is this game fun?",
+    "b": "It's really interesting — I played it all evening."
+   }
+  },
+  {
+   "a": "你在网上买过东西吗？",
+   "b": "买过，又方便又便宜，第二天就能送到。",
+   "pl": {
+    "a": "Robiłeś kiedyś zakupy przez internet?",
+    "b": "Tak, to wygodne i tanie, a rzeczy przychodzą już następnego dnia."
+   },
+   "en": {
+    "a": "Have you ever bought things online?",
+    "b": "Yes — it's convenient and cheap, and things arrive the next day."
+   }
+  },
+  {
+   "a": "这个城市的变化大吗？",
+   "b": "非常大，这几年发展得很快，以前这里没有地铁。",
+   "pl": {
+    "a": "Czy to miasto bardzo się zmieniło?",
+    "b": "Ogromnie, w ostatnich latach bardzo szybko się rozwija, kiedyś nie było tu nawet metra."
+   },
+   "en": {
+    "a": "Has this city changed a lot?",
+    "b": "Enormously — it's developed fast in the last few years; there used to be no subway here."
+   }
+  },
+  {
+   "a": "你家附近有公园吗？",
+   "b": "有，走路五分钟就到，里面有很多花和树。",
+   "pl": {
+    "a": "Czy niedaleko twojego domu jest park?",
+    "b": "Jest, pięć minut pieszo, rośnie tam mnóstwo kwiatów i drzew."
+   },
+   "en": {
+    "a": "Is there a park near your home?",
+    "b": "Yes, it's a five-minute walk away, with lots of flowers and trees."
+   }
+  },
+  {
+   "a": "去图书馆坐几路公交车？",
+   "b": "坐十二路，在大学门口下车，图书馆就在旁边。",
+   "pl": {
+    "a": "Którym autobusem dojadę do biblioteki?",
+    "b": "Dwunastką, wysiądź przy bramie uniwersytetu, biblioteka jest tuż obok."
+   },
+   "en": {
+    "a": "Which bus goes to the library?",
+    "b": "Take the number 12 and get off at the university gate — the library is right next to it."
+   }
+  },
+  {
+   "a": "我找了半天也没找到钱包，怎么办？",
+   "b": "别着急，你再想想最后在哪儿用过它。",
+   "pl": {
+    "a": "Szukam portfela od dłuższego czasu i nie mogę go znaleźć, co robić?",
+    "b": "Nie denerwuj się, zastanów się, gdzie go ostatnio używałeś."
+   },
+   "en": {
+    "a": "I've been looking for my wallet for ages and can't find it — what should I do?",
+    "b": "Don't panic — think about where you last used it."
+   }
+  },
+  {
+   "a": "生日快乐！这是我送你的礼物。",
+   "b": "太谢谢你了！我可以现在打开看看吗？",
+   "pl": {
+    "a": "Wszystkiego najlepszego z okazji urodzin! To prezent ode mnie.",
+    "b": "Bardzo ci dziękuję! Mogę go od razu otworzyć?"
+   },
+   "en": {
+    "a": "Happy birthday! This is a present for you.",
+    "b": "Thank you so much! Can I open it now?"
+   }
+  },
+  {
+   "a": "好久不见！最近忙什么呢？",
+   "b": "忙着准备出国留学的事呢。",
+   "pl": {
+    "a": "Dawno się nie widzieliśmy! Czym się ostatnio zajmujesz?",
+    "b": "Przygotowuję się do wyjazdu na studia za granicę."
+   },
+   "en": {
+    "a": "Long time no see! What have you been up to lately?",
+    "b": "I've been busy getting ready to go and study abroad."
+   }
+  },
+  {
+   "a": "我的行李太多了，一个人拿不了。",
+   "b": "我来帮你拿箱子吧，电梯就在那边。",
+   "pl": {
+    "a": "Mam za dużo bagażu, sam nie dam rady wszystkiego zabrać.",
+    "b": "Pomogę ci z walizką, winda jest tam."
+   },
+   "en": {
+    "a": "I've got too much luggage to carry on my own.",
+    "b": "Let me take the suitcase for you — the lift is over there."
+   }
+  },
+  {
+   "a": "你那辆新自行车呢？",
+   "b": "前天在超市门口丢了，我很难过。",
+   "pl": {
+    "a": "Gdzie twój nowy rower?",
+    "b": "Przedwczoraj zginął mi spod supermarketu, strasznie mi go szkoda."
+   },
+   "en": {
+    "a": "Where's that new bike of yours?",
+    "b": "I lost it outside the supermarket the day before yesterday — I'm really upset."
+   }
+  },
+  {
+   "a": "我们周末去爬山，你跟我们一块儿去吗？",
+   "b": "太好了，我正想去山上拍照呢。",
+   "pl": {
+    "a": "W weekend idziemy w góry, idziesz z nami?",
+    "b": "Super, właśnie chciałem porobić zdjęcia w górach."
+   },
+   "en": {
+    "a": "We're going hiking in the mountains at the weekend — want to come?",
+    "b": "Great, I've been wanting to take photos up in the mountains."
+   }
+  },
+  {
+   "a": "你怎么又迟到了？",
+   "b": "对不起，今天地铁出了问题，我等了二十分钟。",
+   "pl": {
+    "a": "Czemu znowu się spóźniłeś?",
+    "b": "Przepraszam, dziś był problem z metrem i czekałem dwadzieścia minut."
+   },
+   "en": {
+    "a": "Why are you late again?",
+    "b": "Sorry, there was a problem with the subway today and I waited twenty minutes."
+   }
+  },
+  {
+   "a": "你搬家以后住得习惯吗？",
+   "b": "习惯了，小区里很安静，邻居也都很好。",
+   "pl": {
+    "a": "Przyzwyczaiłeś się już do nowego miejsca po przeprowadzce?",
+    "b": "Tak, na osiedlu jest cicho, a sąsiedzi są bardzo mili."
+   },
+   "en": {
+    "a": "Have you settled in since you moved?",
+    "b": "Yes, the neighbourhood is quiet and the neighbours are all nice."
+   }
+  },
+  {
+   "a": "放假的时候你打算去哪儿？",
+   "b": "我想带爸爸妈妈去海边住几天。",
+   "pl": {
+    "a": "Dokąd się wybierasz na wakacje?",
+    "b": "Chcę zabrać rodziców na kilka dni nad morze."
+   },
+   "en": {
+    "a": "Where are you planning to go during the holidays?",
+    "b": "I want to take my parents to the seaside for a few days."
+   }
+  },
+  {
+   "a": "这个句子是什么意思？",
+   "b": "你可以查一下词典，我也不太明白。",
+   "pl": {
+    "a": "Co znaczy to zdanie?",
+    "b": "Możesz sprawdzić w słowniku, ja też do końca nie rozumiem."
+   },
+   "en": {
+    "a": "What does this sentence mean?",
+    "b": "You could look it up in a dictionary — I don't really understand it either."
+   }
+  },
+  {
+   "a": "你的汉语说得真好！",
+   "b": "谢谢，我在中国住了三年，每天都跟中国人聊天儿。",
+   "pl": {
+    "a": "Świetnie mówisz po chińsku!",
+    "b": "Dziękuję, mieszkałem trzy lata w Chinach i codziennie rozmawiałem z Chińczykami."
+   },
+   "en": {
+    "a": "Your Chinese is really good!",
+    "b": "Thanks — I lived in China for three years and chatted with Chinese people every day."
+   }
+  },
+  {
+   "a": "这件衣服可以用洗衣机洗吗？",
+   "b": "不行，这件衣服只能用手洗。",
+   "pl": {
+    "a": "Czy to ubranie można prać w pralce?",
+    "b": "Nie, to ubranie można prać tylko ręcznie."
+   },
+   "en": {
+    "a": "Can this piece of clothing go in the washing machine?",
+    "b": "No — this one can only be washed by hand."
+   }
+  },
+  {
+   "a": "你们家谁做饭做得最好？",
+   "b": "当然是我妈妈，你下次来尝尝她做的鱼。",
+   "pl": {
+    "a": "Kto u was w domu najlepiej gotuje?",
+    "b": "Oczywiście moja mama — następnym razem musisz spróbować jej ryby."
+   },
+   "en": {
+    "a": "Who's the best cook in your family?",
+    "b": "My mum, of course — next time you come, you must try her fish."
+   }
+  },
+  {
+   "a": "这把伞是谁的？",
+   "b": "是小李的，他刚才忘记拿走了。",
+   "pl": {
+    "a": "Czyj to parasol?",
+    "b": "Xiao Li, przed chwilą zapomniał go zabrać."
+   },
+   "en": {
+    "a": "Whose umbrella is this?",
+    "b": "It's Xiao Li's — he forgot to take it with him just now."
+   }
+  },
+  {
+   "a": "你见过那位有名的画家吗？",
+   "b": "见过一次，他本人比照片上年轻。",
+   "pl": {
+    "a": "Widziałeś kiedyś tego słynnego malarza?",
+    "b": "Raz, na żywo wygląda młodziej niż na zdjęciach."
+   },
+   "en": {
+    "a": "Have you ever met that famous painter?",
+    "b": "Once — he looks younger in person than in photos."
+   }
+  },
+  {
+   "a": "公司离你家远吗？",
+   "b": "不远，我每天骑自行车上班，只要十分钟。",
+   "pl": {
+    "a": "Czy firma jest daleko od twojego domu?",
+    "b": "Nie, codziennie jeżdżę do pracy rowerem, zajmuje mi to tylko dziesięć minut."
+   },
+   "en": {
+    "a": "Is your company far from your home?",
+    "b": "No, I cycle to work every day — it only takes ten minutes."
+   }
+  },
+  {
+   "a": "你为什么不坐电梯？",
+   "b": "我只住在二层，走楼梯更快。",
+   "pl": {
+    "a": "Dlaczego nie jedziesz windą?",
+    "b": "Mieszkam tylko na drugim piętrze, schodami jest szybciej."
+   },
+   "en": {
+    "a": "Why don't you take the lift?",
+    "b": "I only live on the second floor — the stairs are quicker."
+   }
+  },
+  {
+   "a": "孩子们几点放学？",
+   "b": "下午四点半，然后他们还要去学游泳。",
+   "pl": {
+    "a": "O której dzieci kończą lekcje?",
+    "b": "O wpół do piątej, a potem idą jeszcze na naukę pływania."
+   },
+   "en": {
+    "a": "What time do the children finish school?",
+    "b": "At half past four — and after that they have swimming lessons."
+   }
+  },
+  {
+   "a": "你觉得这两件上衣哪件更好看？",
+   "b": "黄色的那件，你穿黄色更漂亮。",
+   "pl": {
+    "a": "Która z tych dwóch bluzek jest twoim zdaniem ładniejsza?",
+    "b": "Ta żółta, w żółtym wyglądasz ładniej."
+   },
+   "en": {
+    "a": "Which of these two tops do you think looks better?",
+    "b": "The yellow one — you look prettier in yellow."
+   }
+  },
+  {
+   "a": "你的车怎么这么脏？",
+   "b": "最近太忙了，已经一个月没洗了。",
+   "pl": {
+    "a": "Czemu twój samochód jest taki brudny?",
+    "b": "Ostatnio miałem strasznie dużo pracy, nie myłem go od miesiąca."
+   },
+   "en": {
+    "a": "Why is your car so dirty?",
+    "b": "I've been too busy lately — I haven't washed it for a month."
+   }
+  },
+  {
+   "a": "你今天怎么穿得这么漂亮？",
+   "b": "晚上要参加公司的新年晚会，我还要表演节目。",
+   "pl": {
+    "a": "Czemu jesteś dziś tak elegancko ubrana?",
+    "b": "Wieczorem idę na noworoczną imprezę firmową, a do tego mam występ."
+   },
+   "en": {
+    "a": "Why are you so dressed up today?",
+    "b": "I'm going to the company New Year party tonight, and I'm performing too."
+   }
+  },
+  {
+   "a": "你女儿长得真像你！",
+   "b": "大家都这么说，特别是她的眼睛和嘴。",
+   "pl": {
+    "a": "Twoja córka jest do ciebie bardzo podobna!",
+    "b": "Wszyscy tak mówią, zwłaszcza oczy i usta ma po mnie."
+   },
+   "en": {
+    "a": "Your daughter really looks like you!",
+    "b": "Everyone says so, especially her eyes and mouth."
+   }
+  },
+  {
+   "a": "我们还需要买什么？",
+   "b": "还要买些鸡蛋和牛奶，别的都有了。",
+   "pl": {
+    "a": "Co jeszcze musimy kupić?",
+    "b": "Jeszcze trochę jajek i mleka, resztę już mamy."
+   },
+   "en": {
+    "a": "What else do we need to buy?",
+    "b": "Some eggs and milk — we've got everything else."
+   }
+  },
+  {
+   "a": "房间里怎么这么热？",
+   "b": "空调好像坏了，我们去外面凉快一下吧。",
+   "pl": {
+    "a": "Czemu w pokoju jest tak gorąco?",
+    "b": "Chyba zepsuła się klimatyzacja, chodźmy się trochę ochłodzić na zewnątrz."
+   },
+   "en": {
+    "a": "Why is it so hot in the room?",
+    "b": "The air conditioner seems to be broken — let's go outside and cool off."
+   }
+  },
+  {
+   "a": "你昨天晚上几点睡的？",
+   "b": "十二点多，我在准备今天的考试。",
+   "pl": {
+    "a": "O której wczoraj poszedłeś spać?",
+    "b": "Po dwunastej, uczyłem się do dzisiejszego egzaminu."
+   },
+   "en": {
+    "a": "What time did you go to bed last night?",
+    "b": "After twelve — I was preparing for today's exam."
+   }
+  },
+  {
+   "a": "这些香蕉怎么卖？",
+   "b": "五块钱一斤，您要几斤？",
+   "pl": {
+    "a": "Po ile są te banany?",
+    "b": "Pięć juanów za pół kilo, ile podać?"
+   },
+   "en": {
+    "a": "How much are these bananas?",
+    "b": "Five yuan a jin — how many jin would you like?"
+   }
+  },
+  {
+   "a": "你叔叔是做什么工作的？",
+   "b": "他是一名司机，每天开出租车。",
+   "pl": {
+    "a": "Czym zajmuje się twój wujek?",
+    "b": "Jest kierowcą, codziennie jeździ taksówką."
+   },
+   "en": {
+    "a": "What does your uncle do?",
+    "b": "He's a driver — he drives a taxi every day."
+   }
+  },
+  {
+   "a": "我可以在这儿拍照吗？",
+   "b": "对不起，这里不能照相，外面可以。",
+   "pl": {
+    "a": "Czy mogę tu robić zdjęcia?",
+    "b": "Przykro mi, tutaj nie wolno robić zdjęć, ale na zewnątrz można."
+   },
+   "en": {
+    "a": "Can I take photos here?",
+    "b": "Sorry, no photos in here, but you can take them outside."
+   }
+  },
+  {
+   "a": "你上次去北京是什么时候？",
+   "b": "前年夏天，那时候我还在上大学。",
+   "pl": {
+    "a": "Kiedy ostatnio byłeś w Pekinie?",
+    "b": "Dwa lata temu latem, wtedy jeszcze studiowałem."
+   },
+   "en": {
+    "a": "When were you last in Beijing?",
+    "b": "The summer before last — I was still at university then."
+   }
+  },
+  {
+   "a": "你生病的事告诉妈妈了吗？",
+   "b": "还没有，我怕她担心。",
+   "pl": {
+    "a": "Powiedziałeś mamie, że jesteś chory?",
+    "b": "Jeszcze nie, boję się, że będzie się martwić."
+   },
+   "en": {
+    "a": "Have you told your mum you're ill?",
+    "b": "Not yet — I'm afraid she'll worry."
+   }
+  },
+  {
+   "a": "你的手机号码换了吗？",
+   "b": "换了，我一会儿把新号码发给你。",
+   "pl": {
+    "a": "Zmieniłeś numer telefonu?",
+    "b": "Tak, zaraz wyślę ci nowy numer."
+   },
+   "en": {
+    "a": "Did you change your phone number?",
+    "b": "Yes, I'll send you the new number in a moment."
+   }
+  },
+  {
+   "a": "这儿的环境真不错！",
+   "b": "是啊，到处都是花，我们在这儿多拍几张照片吧。",
+   "pl": {
+    "a": "Ale tu pięknie!",
+    "b": "Prawda? Wszędzie kwiaty — zróbmy sobie tu kilka zdjęć."
+   },
+   "en": {
+    "a": "The surroundings here are really lovely!",
+    "b": "Aren't they? Flowers everywhere — let's take a few photos here."
+   }
+  },
+  {
+   "a": "你哪天回国？",
+   "b": "后天，机票已经买好了。",
+   "pl": {
+    "a": "Kiedy wracasz do kraju?",
+    "b": "Pojutrze, bilet już kupiłem."
+   },
+   "en": {
+    "a": "When are you going back to your country?",
+    "b": "The day after tomorrow — I've already bought my plane ticket."
+   }
+  },
+  {
+   "a": "我们坐高铁去还是坐飞机去？",
+   "b": "坐高铁吧，火车站离我们家更近。",
+   "pl": {
+    "a": "Jedziemy szybką koleją czy lecimy samolotem?",
+    "b": "Pojedźmy pociągiem, dworzec jest bliżej naszego domu."
+   },
+   "en": {
+    "a": "Shall we take the high-speed train or fly?",
+    "b": "Let's take the train — the station is closer to our home."
+   }
+  },
+  {
+   "a": "你下午能来机场接我吗？",
+   "b": "没问题，你的飞机几点到？",
+   "pl": {
+    "a": "Możesz po południu odebrać mnie z lotniska?",
+    "b": "Jasne, o której ląduje twój samolot?"
+   },
+   "en": {
+    "a": "Could you pick me up at the airport this afternoon?",
+    "b": "No problem — what time does your plane land?"
+   }
+  },
+  {
+   "a": "你怎么不吃了？不好吃吗？",
+   "b": "很好吃，就是我已经吃饱了。",
+   "pl": {
+    "a": "Czemu przestałeś jeść? Nie smakuje ci?",
+    "b": "Bardzo smaczne, po prostu już się najadłem."
+   },
+   "en": {
+    "a": "Why have you stopped eating? Don't you like it?",
+    "b": "It's delicious — I'm just full."
+   }
+  },
+  {
+   "a": "教你们汉语的老师是哪儿人？",
+   "b": "她是在北京出生的，说话特别清楚。",
+   "pl": {
+    "a": "Skąd pochodzi wasza nauczycielka chińskiego?",
+    "b": "Urodziła się w Pekinie, mówi bardzo wyraźnie."
+   },
+   "en": {
+    "a": "Where is your Chinese teacher from?",
+    "b": "She was born in Beijing, and she speaks very clearly."
+   }
+  },
+  {
+   "a": "这个冰箱用了多久了？",
+   "b": "快十年了，我们打算换个新的。",
+   "pl": {
+    "a": "Od jak dawna macie tę lodówkę?",
+    "b": "Prawie dziesięć lat, zamierzamy kupić nową."
+   },
+   "en": {
+    "a": "How long have you had this fridge?",
+    "b": "Almost ten years — we're planning to get a new one."
+   }
+  }
+ ],
+ "passages": [
+  {
+   "zh": "我家附近新开了一家超市，东西又新鲜又便宜。每天下班以后，我都会去那儿买些水果和菜。周末那儿的人特别多，所以我一般不在周末去。",
+   "pl": "Niedaleko mojego domu otworzyli nowy supermarket, gdzie wszystko jest świeże i tanie. Codziennie po pracy chodzę tam kupić trochę owoców i warzyw. W weekendy jest tam strasznie dużo ludzi, więc zwykle wtedy tam nie chodzę.",
+   "en": "A new supermarket has opened near my home, and everything there is fresh and cheap. Every day after work I go there to buy some fruit and vegetables. At weekends it's extremely crowded, so I usually don't go then.",
+   "qs": [
+    {
+     "q": "★ 关于那家超市，可以知道：",
+     "opts": [
+      "周末人很多",
+      "离他家很远",
+      "东西有点儿贵"
+     ],
+     "answer": 0,
+     "pl": "★ Co wiadomo o tym supermarkecie?",
+     "en": "★ What do we learn about the supermarket?"
+    },
+    {
+     "q": "★ 他一般什么时候去超市？",
+     "opts": [
+      "周末上午",
+      "下班以后",
+      "早上上班前"
+     ],
+     "answer": 1,
+     "pl": "★ Kiedy zwykle chodzi do supermarketu?",
+     "en": "★ When does he usually go to the supermarket?"
+    }
+   ]
+  },
+  {
+   "zh": "小李上个星期感冒了，一直发烧，在家休息了三天。医生让她多喝水，少出门。现在她已经好多了，明天就能回公司上班了。",
+   "pl": "Xiao Li w zeszłym tygodniu się przeziębiła, cały czas miała gorączkę i przez trzy dni odpoczywała w domu. Lekarz kazał jej dużo pić i mało wychodzić. Teraz czuje się już dużo lepiej i jutro może wrócić do pracy.",
+   "en": "Xiao Li caught a cold last week, had a fever the whole time and rested at home for three days. The doctor told her to drink plenty of water and go out as little as possible. Now she's much better and can go back to work tomorrow.",
+   "qs": [
+    {
+     "q": "★ 关于小李，可以知道：",
+     "opts": [
+      "还在发烧",
+      "明天去上班",
+      "住院了"
+     ],
+     "answer": 1,
+     "pl": "★ Co wiadomo o Xiao Li?",
+     "en": "★ What do we know about Xiao Li?"
+    }
+   ]
+  },
+  {
+   "zh": "我妹妹从小就对动物很感兴趣，最喜欢听动物的故事。她养了两只猫和一只狗，每天都照顾得很认真。她说长大以后想做一名动物医生。",
+   "pl": "Moja młodsza siostra od dziecka interesuje się zwierzętami i najbardziej lubi słuchać opowieści o nich. Ma dwa koty i psa i codziennie bardzo starannie się nimi opiekuje. Mówi, że jak dorośnie, chce zostać weterynarzem.",
+   "en": "My younger sister has been interested in animals since she was little, and her favourite thing is listening to stories about them. She has two cats and a dog and looks after them very carefully every day. She says she wants to be a vet when she grows up.",
+   "qs": [
+    {
+     "q": "★ 妹妹以后想：",
+     "opts": [
+      "做动物医生",
+      "去动物园工作",
+      "养很多鸟"
+     ],
+     "answer": 0,
+     "pl": "★ W przyszłości siostra chce:",
+     "en": "★ In the future, the sister wants to:"
+    }
+   ]
+  },
+  {
+   "zh": "去年夏天我开始学游泳。刚开始的时候我很害怕，总是学不会。后来一位老师教了我一个好方法，我又练习了一个月，终于学会了。",
+   "pl": "Zeszłego lata zacząłem uczyć się pływać. Na początku bardzo się bałem i ciągle mi nie wychodziło. Potem pewien nauczyciel pokazał mi dobry sposób, poćwiczyłem jeszcze miesiąc i w końcu się nauczyłem.",
+   "en": "Last summer I started learning to swim. At first I was very scared and just couldn't get the hang of it. Later a teacher showed me a good method, I practised for another month, and finally I learned.",
+   "qs": [
+    {
+     "q": "★ 他刚开始学游泳的时候：",
+     "opts": [
+      "很快就学会了",
+      "觉得很容易",
+      "很害怕"
+     ],
+     "answer": 2,
+     "pl": "★ Kiedy dopiero zaczynał naukę pływania:",
+     "en": "★ When he had just started learning to swim:"
+    },
+    {
+     "q": "★ 他是什么时候开始学游泳的？",
+     "opts": [
+      "今年春天",
+      "上个月",
+      "去年夏天"
+     ],
+     "answer": 2,
+     "pl": "★ Kiedy zaczął uczyć się pływać?",
+     "en": "★ When did he start learning to swim?"
+    }
+   ]
+  },
+  {
+   "zh": "这家饭馆的菜很好吃，但是服务员太少了，客人多的时候要等很久。所以我们一般十一点就去，那时候人还不多。",
+   "pl": "W tej restauracji jedzenie jest bardzo smaczne, ale kelnerów jest za mało i kiedy jest dużo gości, trzeba długo czekać. Dlatego zwykle przychodzimy już o jedenastej, kiedy jeszcze nie ma wielu ludzi.",
+   "en": "The food at this restaurant is very good, but there are too few waiters, so when it's busy you have to wait a long time. That's why we usually go as early as eleven, when there aren't many people yet.",
+   "qs": [
+    {
+     "q": "★ 他们为什么十一点就去饭馆？",
+     "opts": [
+      "那时候人少",
+      "那时候菜更便宜",
+      "服务员很热情"
+     ],
+     "answer": 0,
+     "pl": "★ Dlaczego przychodzą do restauracji już o jedenastej?",
+     "en": "★ Why do they go to the restaurant as early as eleven?"
+    }
+   ]
+  },
+  {
+   "zh": "我的电脑用了快八年了，最近越来越慢，有时候还会突然关机。我想换一个新的，可是新电脑太贵了，所以打算先借朋友的用一下。",
+   "pl": "Mój komputer ma już prawie osiem lat, ostatnio działa coraz wolniej, a czasem nagle się wyłącza. Chciałbym kupić nowy, ale nowe komputery są za drogie, więc na razie zamierzam pożyczyć komputer od kolegi.",
+   "en": "I've been using my computer for almost eight years. Lately it's been getting slower and slower, and sometimes it suddenly shuts down. I'd like a new one, but new computers are too expensive, so for now I plan to borrow a friend's.",
+   "qs": [
+    {
+     "q": "★ 他的电脑怎么了？",
+     "opts": [
+      "被朋友借走了",
+      "是上个月买的",
+      "有时候会突然关机"
+     ],
+     "answer": 2,
+     "pl": "★ Co jest nie tak z jego komputerem?",
+     "en": "★ What's wrong with his computer?"
+    },
+    {
+     "q": "★ 他打算：",
+     "opts": [
+      "马上买一个新的",
+      "先借朋友的电脑",
+      "把电脑送给朋友"
+     ],
+     "answer": 1,
+     "pl": "★ Co zamierza zrobić?",
+     "en": "★ What does he plan to do?"
+    }
+   ]
+  },
+  {
+   "zh": "请大家注意：今天下午会议的地点换了，在五层的会议室，时间还是三点。会议大概五点结束，请大家带上笔记本，别迟到。",
+   "pl": "Proszę o uwagę: zmieniło się miejsce dzisiejszego popołudniowego zebrania — odbędzie się w sali konferencyjnej na piątym piętrze, godzina bez zmian, piętnasta. Zebranie skończy się około siedemnastej. Proszę zabrać notesy i się nie spóźnić.",
+   "en": "Attention, everyone: the venue of this afternoon's meeting has changed — it will be in the meeting room on the fifth floor, still at three o'clock. The meeting will end at about five. Please bring your notebooks and don't be late.",
+   "qs": [
+    {
+     "q": "★ 今天的会议：",
+     "opts": [
+      "在五层开",
+      "四点开始",
+      "要开三个小时"
+     ],
+     "answer": 0,
+     "pl": "★ Dzisiejsze zebranie:",
+     "en": "★ Today's meeting:"
+    }
+   ]
+  },
+  {
+   "zh": "我和丈夫结婚已经十年了。我们刚认识的时候都在银行工作，他是我的同事。现在他是一家公司的经理，我还在银行上班。",
+   "pl": "Jesteśmy z mężem małżeństwem już od dziesięciu lat. Kiedy się poznaliśmy, oboje pracowaliśmy w banku — był moim kolegą z pracy. Teraz on jest kierownikiem w pewnej firmie, a ja nadal pracuję w banku.",
+   "en": "My husband and I have been married for ten years. When we first met, we both worked at a bank — he was my colleague. Now he's a manager at a company, and I still work at the bank.",
+   "qs": [
+    {
+     "q": "★ 说话人和丈夫是怎么认识的？",
+     "opts": [
+      "在大学认识的",
+      "朋友介绍的",
+      "他们以前是同事"
+     ],
+     "answer": 2,
+     "pl": "★ Jak mówiąca poznała męża?",
+     "en": "★ How did the speaker meet her husband?"
+    },
+    {
+     "q": "★ 说话人现在：",
+     "opts": [
+      "是公司经理",
+      "刚结婚",
+      "在银行上班"
+     ],
+     "answer": 2,
+     "pl": "★ Mówiąca obecnie:",
+     "en": "★ The speaker now:"
+    }
+   ]
+  },
+  {
+   "zh": "北方和南方的冬天很不同。北方的冬天虽然很冷，但是房间里一点儿也不冷，穿一件衬衫就可以了。南方的冬天外面不太冷，但是房间里常常很冷。",
+   "pl": "Zima na północy i na południu bardzo się od siebie różni. Na północy jest wprawdzie bardzo mroźno, ale w mieszkaniach wcale nie jest zimno — wystarczy koszula. Zimą na południu na dworze nie jest zbyt zimno, za to w mieszkaniach często jest bardzo chłodno.",
+   "en": "Winter in the north is very different from winter in the south. Northern winters are very cold, but indoors it isn't cold at all — a shirt is enough. In the south it isn't very cold outside in winter, but indoors it's often quite cold.",
+   "qs": [
+    {
+     "q": "★ 根据这段话，北方的冬天：",
+     "opts": [
+      "外面不太冷",
+      "房间里不冷",
+      "常常下雨"
+     ],
+     "answer": 1,
+     "pl": "★ Według tego tekstu zimą na północy:",
+     "en": "★ According to the passage, in winter in the north:"
+    }
+   ]
+  },
+  {
+   "zh": "小王是我的大学同学，他特别喜欢旅游。上大学的时候，他每个假期都会去一个新的城市。现在他已经去过世界上三十多个城市了，还写了一本关于旅游的书。",
+   "pl": "Xiao Wang to mój kolega ze studiów, który uwielbia podróżować. Na studiach w każde wakacje jeździł do jakiegoś nowego miasta. Teraz był już w ponad trzydziestu miastach na całym świecie i napisał nawet książkę o podróżach.",
+   "en": "Xiao Wang was my university classmate, and he loves travelling. When we were at university, he went to a new city every holiday. Now he has been to more than thirty cities around the world and has even written a book about travel.",
+   "qs": [
+    {
+     "q": "★ 小王是说话人的：",
+     "opts": [
+      "同事",
+      "邻居",
+      "大学同学"
+     ],
+     "answer": 2,
+     "pl": "★ Kim jest Xiao Wang dla mówiącego?",
+     "en": "★ Who is Xiao Wang to the speaker?"
+    },
+    {
+     "q": "★ 关于小王，可以知道：",
+     "opts": [
+      "只去过三个城市",
+      "写过一本书",
+      "不喜欢放假"
+     ],
+     "answer": 1,
+     "pl": "★ Co wiadomo o Xiao Wangu?",
+     "en": "★ What do we know about Xiao Wang?"
+    }
+   ]
+  },
+  {
+   "zh": "很多人觉得早上锻炼身体最好，其实不一定。如果没睡好就去跑步，对身体也不好。最重要的是选一个对自己合适的时间，然后一直坚持下去。",
+   "pl": "Wiele osób uważa, że najlepiej ćwiczyć rano, ale to wcale nie jest takie pewne. Jeśli ktoś się nie wyspał i idzie biegać, to też nie jest dobre dla zdrowia. Najważniejsze, żeby wybrać porę, która nam odpowiada, i konsekwentnie się jej trzymać.",
+   "en": "Many people think morning is the best time to exercise, but that's not necessarily true. Going running when you haven't slept well isn't good for you either. The most important thing is to choose a time that suits you and then stick with it.",
+   "qs": [
+    {
+     "q": "★ 这段话主要告诉我们：",
+     "opts": [
+      "早上锻炼最好",
+      "锻炼要选合适的时间",
+      "每天要多睡觉"
+     ],
+     "answer": 1,
+     "pl": "★ Ten tekst głównie mówi nam, że:",
+     "en": "★ The main message of this passage is:"
+    }
+   ]
+  },
+  {
+   "zh": "我们小区旁边有一个很大的公园，里面有河，有山，还有一个小动物园。每到周末，很多大人都带着孩子来这儿玩儿，有的在草地上休息，有的在河边拍照。",
+   "pl": "Obok naszego osiedla jest bardzo duży park, w którym jest rzeka, wzgórze, a nawet małe zoo. W każdy weekend mnóstwo dorosłych przychodzi tu z dziećmi — jedni odpoczywają na trawie, inni robią zdjęcia nad rzeką.",
+   "en": "Next to our housing estate there's a big park with a river, a hill and even a small zoo. Every weekend lots of grown-ups bring their children here — some rest on the grass, others take photos by the river.",
+   "qs": [
+    {
+     "q": "★ 公园里没有什么？",
+     "opts": [
+      "河",
+      "动物园",
+      "体育馆"
+     ],
+     "answer": 2,
+     "pl": "★ Czego nie ma w parku?",
+     "en": "★ What is NOT in the park?"
+    },
+    {
+     "q": "★ 周末的时候，公园里：",
+     "opts": [
+      "有很多孩子",
+      "人很少",
+      "不能拍照"
+     ],
+     "answer": 0,
+     "pl": "★ W weekendy w parku:",
+     "en": "★ At weekends, in the park:"
+    }
+   ]
+  },
+  {
+   "zh": "我刚来中国的时候，不习惯用筷子，每次吃饭都很着急。邻居阿姨每天教我，一个月以后，我已经用得很好了。",
+   "pl": "Kiedy dopiero przyjechałem do Chin, nie byłem przyzwyczajony do pałeczek i przy każdym posiłku bardzo się denerwowałem. Sąsiadka codziennie mnie uczyła i po miesiącu radziłem sobie już świetnie.",
+   "en": "When I first came to China, I wasn't used to chopsticks and got stressed at every meal. The lady next door taught me every day, and after a month I could use them very well.",
+   "qs": [
+    {
+     "q": "★ 谁教他用筷子？",
+     "opts": [
+      "邻居阿姨",
+      "公司同事",
+      "饭馆服务员"
+     ],
+     "answer": 0,
+     "pl": "★ Kto nauczył go jeść pałeczkami?",
+     "en": "★ Who taught him to use chopsticks?"
+    }
+   ]
+  },
+  {
+   "zh": "下个星期三是妈妈的生日。我和哥哥打算给她买一个礼物，哥哥想买一件大衣，我觉得买一个新手机更好，因为她的手机太旧了。我们还没有决定。",
+   "pl": "W przyszłą środę są urodziny mamy. Razem z bratem chcemy kupić jej prezent: brat chce kupić płaszcz, a ja uważam, że lepszy będzie nowy telefon, bo jej telefon jest już bardzo stary. Jeszcze się nie zdecydowaliśmy.",
+   "en": "Next Wednesday is Mum's birthday. My brother and I plan to buy her a present: he wants to buy a coat, but I think a new phone would be better, because hers is too old. We haven't decided yet.",
+   "qs": [
+    {
+     "q": "★ 说话人想送妈妈：",
+     "opts": [
+      "大衣",
+      "蛋糕",
+      "手机"
+     ],
+     "answer": 2,
+     "pl": "★ Co mówiący chce podarować mamie?",
+     "en": "★ What does the speaker want to give Mum?"
+    },
+    {
+     "q": "★ 根据这段话，可以知道：",
+     "opts": [
+      "礼物还没决定",
+      "妈妈的生日是星期一",
+      "哥哥想买手机"
+     ],
+     "answer": 0,
+     "pl": "★ Z tego tekstu wiadomo, że:",
+     "en": "★ From the passage we know that:"
+    }
+   ]
+  },
+  {
+   "zh": "这个城市的地铁很方便，几乎每个地方都能坐地铁到。不过早上七点到九点人特别多，如果不着急的话，最好别在这个时候坐。",
+   "pl": "Metro w tym mieście jest bardzo wygodne, prawie wszędzie da się nim dojechać. Ale między siódmą a dziewiątą rano jest strasznie tłoczno, więc jeśli się nie spieszysz, lepiej wtedy nie jeździć.",
+   "en": "The subway in this city is very convenient — you can get almost anywhere by subway. But from seven to nine in the morning it's extremely crowded, so if you're not in a hurry, it's best not to ride it then.",
+   "qs": [
+    {
+     "q": "★ 说话人认为早上七点到九点：",
+     "opts": [
+      "坐地铁最快",
+      "最好别坐地铁",
+      "地铁票更便宜"
+     ],
+     "answer": 1,
+     "pl": "★ Mówiący uważa, że między siódmą a dziewiątą rano:",
+     "en": "★ The speaker thinks that between 7 and 9 a.m.:"
+    }
+   ]
+  },
+  {
+   "zh": "我叫李明，在这家公司工作三年了。工作虽然不太累，但是公司离家太远，每天来回要三个小时。所以我决定下个月换个工作。",
+   "pl": "Nazywam się Li Ming i pracuję w tej firmie od trzech lat. Praca nie jest zbyt męcząca, ale firma jest za daleko od domu — dojazdy w obie strony zajmują mi codziennie trzy godziny. Dlatego postanowiłem w przyszłym miesiącu zmienić pracę.",
+   "en": "My name is Li Ming and I've worked at this company for three years. The work isn't very tiring, but the company is too far from home — the round trip takes three hours every day. So I've decided to change jobs next month.",
+   "qs": [
+    {
+     "q": "★ 李明为什么要换工作？",
+     "opts": [
+      "工作太累",
+      "经理不好",
+      "公司离家太远"
+     ],
+     "answer": 2,
+     "pl": "★ Dlaczego Li Ming chce zmienić pracę?",
+     "en": "★ Why does Li Ming want to change jobs?"
+    },
+    {
+     "q": "★ 李明在这家公司工作多长时间了？",
+     "opts": [
+      "一年",
+      "三年",
+      "五年"
+     ],
+     "answer": 1,
+     "pl": "★ Jak długo Li Ming pracuje w tej firmie?",
+     "en": "★ How long has Li Ming worked at this company?"
+    }
+   ]
+  },
+  {
+   "zh": "图书馆工作日早上八点开门，晚上十点关门；周末只开到下午五点。借书的时候，请带上学生卡。",
+   "pl": "W dni robocze biblioteka jest czynna od ósmej rano do dziesiątej wieczorem, a w weekendy tylko do siedemnastej. Wypożyczając książki, proszę mieć przy sobie legitymację studencką.",
+   "en": "On weekdays the library opens at 8 a.m. and closes at 10 p.m.; at weekends it's only open until 5 p.m. Please bring your student card when borrowing books.",
+   "qs": [
+    {
+     "q": "★ 星期六去图书馆，应该：",
+     "opts": [
+      "晚上十点以前去",
+      "下午五点以前去",
+      "不用带学生卡"
+     ],
+     "answer": 1,
+     "pl": "★ Idąc do biblioteki w sobotę, trzeba:",
+     "en": "★ If you go to the library on Saturday, you should:"
+    }
+   ]
+  },
+  {
+   "zh": "我爷爷今年七十五岁了，身体很健康。他每天早上都去公园跟朋友们唱歌、跳舞，下午在家看报纸、画画儿。他说，老人也要有自己的爱好。",
+   "pl": "Mój dziadek ma w tym roku siedemdziesiąt pięć lat i jest bardzo zdrowy. Codziennie rano chodzi do parku śpiewać i tańczyć z przyjaciółmi, a po południu w domu czyta gazety i maluje. Mówi, że starsi ludzie też powinni mieć swoje pasje.",
+   "en": "My grandfather is seventy-five this year and very healthy. Every morning he goes to the park to sing and dance with his friends, and in the afternoon he reads the paper and paints at home. He says old people should have their own hobbies too.",
+   "qs": [
+    {
+     "q": "★ 爷爷每天早上：",
+     "opts": [
+      "在家看报纸",
+      "去医院检查身体",
+      "在公园唱歌跳舞"
+     ],
+     "answer": 2,
+     "pl": "★ Codziennie rano dziadek:",
+     "en": "★ Every morning, Grandpa:"
+    },
+    {
+     "q": "★ 爷爷认为老人应该：",
+     "opts": [
+      "有自己的爱好",
+      "多在家休息",
+      "少出门"
+     ],
+     "answer": 0,
+     "pl": "★ Dziadek uważa, że starsi ludzie powinni:",
+     "en": "★ Grandpa thinks old people should:"
+    }
+   ]
+  },
+  {
+   "zh": "这次考试我只得了六十分，我感到很难过。老师说，我的问题是平时学习不努力，考试以前才开始复习。以后我一定要每天复习。",
+   "pl": "Na tym egzaminie dostałem tylko sześćdziesiąt punktów i jest mi bardzo smutno. Nauczyciel powiedział, że mój problem polega na tym, że na co dzień za mało się uczę i zaczynam powtarzać materiał dopiero przed egzaminem. Od teraz na pewno będę powtarzać codziennie.",
+   "en": "I only got sixty points on this exam and I feel terrible. The teacher said my problem is that I don't work hard enough day to day and only start revising right before the exam. From now on I'll definitely revise every day.",
+   "qs": [
+    {
+     "q": "★ 老师认为他的问题是：",
+     "opts": [
+      "考试太难",
+      "复习得太多",
+      "平时学习不努力"
+     ],
+     "answer": 2,
+     "pl": "★ Nauczyciel uważa, że jego problem to:",
+     "en": "★ The teacher thinks his problem is:"
+    }
+   ]
+  },
+  {
+   "zh": "我的新邻居是一个外国留学生，在大学里学习历史。他的汉语说得很好，还常常请我去他家做客，给我做他们国家的菜。",
+   "pl": "Mój nowy sąsiad to zagraniczny student, który studiuje historię na uniwersytecie. Świetnie mówi po chińsku, często zaprasza mnie do siebie w gości i gotuje dla mnie dania ze swojego kraju.",
+   "en": "My new neighbour is an international student studying history at university. He speaks Chinese very well and often invites me over, cooking me dishes from his country.",
+   "qs": [
+    {
+     "q": "★ 新邻居在大学里学习：",
+     "opts": [
+      "历史",
+      "汉语",
+      "做菜"
+     ],
+     "answer": 0,
+     "pl": "★ Co studiuje nowy sąsiad?",
+     "en": "★ What does the new neighbour study at university?"
+    },
+    {
+     "q": "★ 关于新邻居，可以知道：",
+     "opts": [
+      "汉语不好",
+      "很热情",
+      "不会做菜"
+     ],
+     "answer": 1,
+     "pl": "★ Co wiadomo o nowym sąsiedzie?",
+     "en": "★ What do we know about the new neighbour?"
+    }
+   ]
+  },
+  {
+   "zh": "坐飞机出国的时候，最好在起飞前两个小时到机场，因为检查护照和行李都需要时间。",
+   "pl": "Lecąc za granicę, najlepiej być na lotnisku dwie godziny przed odlotem, bo sprawdzanie paszportu i bagażu zajmuje sporo czasu.",
+   "en": "When flying abroad, it's best to get to the airport two hours before take-off, because checking passports and luggage takes time.",
+   "qs": [
+    {
+     "q": "★ 为什么要早一点儿到机场？",
+     "opts": [
+      "飞机常常晚点",
+      "机场离城市很远",
+      "检查需要时间"
+     ],
+     "answer": 2,
+     "pl": "★ Dlaczego trzeba przyjechać na lotnisko wcześniej?",
+     "en": "★ Why should you get to the airport early?"
+    }
+   ]
+  },
+  {
+   "zh": "我们学校每年秋天都有一次运动会。今年我参加了跑步比赛，虽然只得了第三名，但是我很满意，因为去年我是最后一名。",
+   "pl": "W naszej szkole co roku jesienią odbywają się zawody sportowe. W tym roku wziąłem udział w biegu i chociaż zająłem dopiero trzecie miejsce, jestem bardzo zadowolony, bo w zeszłym roku byłem ostatni.",
+   "en": "Our school holds a sports meet every autumn. This year I took part in the running race, and although I only came third, I'm very happy, because last year I came last.",
+   "qs": [
+    {
+     "q": "★ 学校的运动会在什么季节？",
+     "opts": [
+      "秋天",
+      "春天",
+      "夏天"
+     ],
+     "answer": 0,
+     "pl": "★ W jakiej porze roku odbywają się szkolne zawody sportowe?",
+     "en": "★ In which season is the school sports meet held?"
+    },
+    {
+     "q": "★ 他对今年的成绩：",
+     "opts": [
+      "很满意",
+      "很生气",
+      "不太满意"
+     ],
+     "answer": 0,
+     "pl": "★ Jak ocenia swój tegoroczny wynik?",
+     "en": "★ How does he feel about this year's result?"
+    }
+   ]
+  },
+  {
+   "zh": "这个冰箱是我们上个月在网上买的，用了不到一个月就坏了。我给商店打电话，他们说明天会来人检查，如果解决不了，可以换一个新的。",
+   "pl": "Tę lodówkę kupiliśmy w zeszłym miesiącu przez internet i po niecałym miesiącu się zepsuła. Zadzwoniłem do sklepu, powiedzieli, że jutro ktoś przyjdzie ją sprawdzić, a jeśli nie da się tego naprawić, można ją wymienić na nową.",
+   "en": "We bought this fridge online last month, and it broke down in less than a month. I phoned the shop, and they said someone will come to check it tomorrow; if they can't fix the problem, we can exchange it for a new one.",
+   "qs": [
+    {
+     "q": "★ 商店说：",
+     "opts": [
+      "马上换一个新的",
+      "冰箱不能换",
+      "明天来人检查"
+     ],
+     "answer": 2,
+     "pl": "★ Sklep powiedział, że:",
+     "en": "★ The shop said that:"
+    }
+   ]
+  },
+  {
+   "zh": "小张每天早上六点起床，先跑半个小时步，然后洗澡、吃早饭。七点一刻他骑自行车去公司，八点开始工作。",
+   "pl": "Xiao Zhang codziennie wstaje o szóstej rano, najpierw biega przez pół godziny, potem bierze prysznic i je śniadanie. Kwadrans po siódmej jedzie rowerem do firmy, a o ósmej zaczyna pracę.",
+   "en": "Xiao Zhang gets up at six every morning, first goes for a half-hour run, then has a shower and breakfast. At a quarter past seven he cycles to the office and starts work at eight.",
+   "qs": [
+    {
+     "q": "★ 小张起床以后先：",
+     "opts": [
+      "跑步",
+      "洗澡",
+      "吃早饭"
+     ],
+     "answer": 0,
+     "pl": "★ Co Xiao Zhang robi najpierw po wstaniu?",
+     "en": "★ What does Xiao Zhang do first after getting up?"
+    },
+    {
+     "q": "★ 小张怎么去公司？",
+     "opts": [
+      "坐地铁",
+      "骑自行车",
+      "开车"
+     ],
+     "answer": 1,
+     "pl": "★ Jak Xiao Zhang dojeżdża do pracy?",
+     "en": "★ How does Xiao Zhang get to work?"
+    }
+   ]
+  },
+  {
+   "zh": "我们家有四口人：爸爸、妈妈、弟弟和我。爸爸是医生，妈妈是中学数学老师，弟弟还在上小学。我在一家银行工作。",
+   "pl": "W naszej rodzinie są cztery osoby: tata, mama, młodszy brat i ja. Tata jest lekarzem, mama uczy matematyki w szkole średniej, a brat chodzi jeszcze do podstawówki. Ja pracuję w banku.",
+   "en": "There are four people in my family: Dad, Mum, my younger brother and me. Dad is a doctor, Mum teaches maths at a secondary school, and my brother is still at primary school. I work at a bank.",
+   "qs": [
+    {
+     "q": "★ 妈妈是：",
+     "opts": [
+      "医生",
+      "司机",
+      "老师"
+     ],
+     "answer": 2,
+     "pl": "★ Mama jest:",
+     "en": "★ Mum is a:"
+    }
+   ]
+  },
+  {
+   "zh": "最近天气变化很大，昨天还很热，今天就刮风下雨了。很多同学都感冒了，所以我们班今天有六个人没来上课。老师让大家注意身体，多穿衣服。",
+   "pl": "Ostatnio pogoda bardzo się zmienia — wczoraj było jeszcze gorąco, a dziś wieje i pada. Wielu kolegów z klasy się przeziębiło, dlatego dziś sześć osób z naszej klasy nie przyszło na lekcje. Nauczyciel poprosił wszystkich, żeby dbali o zdrowie i cieplej się ubierali.",
+   "en": "The weather has been changing a lot lately — yesterday it was still hot, and today it's windy and raining. Lots of classmates have caught colds, so six people from our class didn't come to class today. The teacher told everyone to look after their health and wear more clothes.",
+   "qs": [
+    {
+     "q": "★ 很多同学为什么感冒了？",
+     "opts": [
+      "天气变化大",
+      "教室太冷",
+      "睡得太少"
+     ],
+     "answer": 0,
+     "pl": "★ Dlaczego wielu uczniów się przeziębiło?",
+     "en": "★ Why have many classmates caught colds?"
+    },
+    {
+     "q": "★ 老师让大家：",
+     "opts": [
+      "去医院检查",
+      "多穿衣服",
+      "在家休息"
+     ],
+     "answer": 1,
+     "pl": "★ Nauczyciel poprosił wszystkich, żeby:",
+     "en": "★ The teacher asked everyone to:"
+    }
+   ]
+  },
+  {
+   "zh": "你好，我是住在你楼下的邻居。昨天晚上你家很晚还在放音乐，声音太大了，我们都睡不着觉。希望你以后能注意一下。",
+   "pl": "Dzień dobry, jestem sąsiadem z dołu. Wczoraj do późna w nocy puszczaliście muzykę, było tak głośno, że nie mogliśmy zasnąć. Mam nadzieję, że w przyszłości będziecie bardziej uważać.",
+   "en": "Hello, I'm your neighbour from downstairs. Last night you were playing music very late, and it was so loud that none of us could sleep. I hope you can be more careful in future.",
+   "qs": [
+    {
+     "q": "★ 说话人为什么来找邻居？",
+     "opts": [
+      "想借东西",
+      "音乐声音太大",
+      "洗衣机坏了"
+     ],
+     "answer": 1,
+     "pl": "★ Dlaczego mówiący przyszedł do sąsiada?",
+     "en": "★ Why has the speaker come to see the neighbour?"
+    }
+   ]
+  },
+  {
+   "zh": "这是我第一次去南方旅游。那里的冬天一点儿也不冷，到处都是花和树。我最喜欢那里的水果，又便宜又新鲜，我每天都吃很多。",
+   "pl": "To moja pierwsza podróż na południe. Zima wcale nie jest tam zimna, wszędzie są kwiaty i drzewa. Najbardziej podobają mi się tamtejsze owoce — tanie i świeże, codziennie jem ich mnóstwo.",
+   "en": "This is my first trip to the south. Winter there isn't cold at all, and there are flowers and trees everywhere. What I like most is the fruit — cheap and fresh, and I eat loads of it every day.",
+   "qs": [
+    {
+     "q": "★ 那里的冬天：",
+     "opts": [
+      "常常下雪",
+      "没有花",
+      "不冷"
+     ],
+     "answer": 2,
+     "pl": "★ Zima w tamtym miejscu:",
+     "en": "★ Winter there:"
+    },
+    {
+     "q": "★ 他最喜欢那里的什么？",
+     "opts": [
+      "花",
+      "水果",
+      "海"
+     ],
+     "answer": 1,
+     "pl": "★ Co najbardziej mu się tam podoba?",
+     "en": "★ What does he like most there?"
+    }
+   ]
+  },
+  {
+   "zh": "如果你想提高汉语水平，除了上课以外，还应该多听多说，比如多跟中国人聊天儿，多看中文电视和电影。",
+   "pl": "Jeśli chcesz podnieść swój poziom chińskiego, oprócz chodzenia na zajęcia powinieneś też dużo słuchać i mówić, na przykład często rozmawiać z Chińczykami i oglądać chińską telewizję i filmy.",
+   "en": "If you want to improve your Chinese, besides going to class you should also listen and speak a lot — for example, chat with Chinese people often and watch plenty of Chinese TV and films.",
+   "qs": [
+    {
+     "q": "★ 这段话主要说的是：",
+     "opts": [
+      "怎样找中国朋友",
+      "怎样提高汉语水平",
+      "哪个电影好看"
+     ],
+     "answer": 1,
+     "pl": "★ O czym głównie jest ten tekst?",
+     "en": "★ What is this passage mainly about?"
+    }
+   ]
+  },
+  {
+   "zh": "我是去年九月来这个公司工作的。刚开始的时候，很多事情都不会做，同事们都很关心我，也很愿意帮助我。现在我不但习惯了这里的工作，而且认识了很多新朋友。",
+   "pl": "Zacząłem pracę w tej firmie we wrześniu zeszłego roku. Na początku wielu rzeczy nie umiałem, ale koledzy bardzo się o mnie troszczyli i chętnie mi pomagali. Teraz nie tylko przyzwyczaiłem się do tutejszej pracy, ale też poznałem wielu nowych przyjaciół.",
+   "en": "I started working at this company last September. At first there were lots of things I couldn't do, but my colleagues all cared about me and were happy to help. Now I've not only got used to the work here, but also made lots of new friends.",
+   "qs": [
+    {
+     "q": "★ 他刚来公司的时候：",
+     "opts": [
+      "不喜欢同事",
+      "觉得工作很简单",
+      "很多事不会做"
+     ],
+     "answer": 2,
+     "pl": "★ Kiedy dopiero przyszedł do firmy:",
+     "en": "★ When he first joined the company:"
+    },
+    {
+     "q": "★ 他现在：",
+     "opts": [
+      "想换工作",
+      "习惯了这里的工作",
+      "没有朋友"
+     ],
+     "answer": 1,
+     "pl": "★ Teraz on:",
+     "en": "★ Now he:"
+    }
+   ]
+  },
+  {
+   "zh": "这件衬衫是我上个星期买的，可是只洗了一次，我就发现它变小了。我回到商店，服务员看了以后，马上给我换了一件新的。",
+   "pl": "Kupiłem tę koszulę w zeszłym tygodniu, ale po pierwszym praniu zauważyłem, że się skurczyła. Wróciłem do sklepu, a sprzedawczyni obejrzała ją i od razu wymieniła mi ją na nową.",
+   "en": "I bought this shirt last week, but after just one wash I found it had shrunk. I went back to the shop, and after the assistant had a look, she exchanged it for a new one straight away.",
+   "qs": [
+    {
+     "q": "★ 那件衬衫：",
+     "opts": [
+      "洗了一次就变小了",
+      "颜色不好看",
+      "是昨天买的"
+     ],
+     "answer": 0,
+     "pl": "★ Ta koszula:",
+     "en": "★ The shirt:"
+    }
+   ]
+  },
+  {
+   "zh": "王老师在我们学校教了二十年历史，她讲课非常有意思，学生们都很喜欢她。明年她就要离开学校了，大家都很难过。",
+   "pl": "Pani Wang uczy historii w naszej szkole od dwudziestu lat. Prowadzi lekcje bardzo ciekawie i wszyscy uczniowie ją lubią. W przyszłym roku odchodzi ze szkoły i wszystkim jest bardzo smutno.",
+   "en": "Teacher Wang has taught history at our school for twenty years. Her lessons are really interesting and all the students like her. Next year she's leaving the school, and everyone is very sad.",
+   "qs": [
+    {
+     "q": "★ 王老师教什么？",
+     "opts": [
+      "历史",
+      "数学",
+      "音乐"
+     ],
+     "answer": 0,
+     "pl": "★ Czego uczy pani Wang?",
+     "en": "★ What does Teacher Wang teach?"
+    },
+    {
+     "q": "★ 学生们为什么很难过？",
+     "opts": [
+      "考试成绩不好",
+      "王老师要离开学校",
+      "历史课太难"
+     ],
+     "answer": 1,
+     "pl": "★ Dlaczego uczniom jest smutno?",
+     "en": "★ Why are the students sad?"
+    }
+   ]
+  },
+  {
+   "zh": "从我家到火车站，坐出租车要四十分钟，坐地铁只要二十五分钟，而且地铁比出租车便宜多了。",
+   "pl": "Z mojego domu na dworzec kolejowy taksówką jedzie się czterdzieści minut, a metrem tylko dwadzieścia pięć. Poza tym metro jest dużo tańsze niż taksówka.",
+   "en": "From my home to the train station it takes forty minutes by taxi but only twenty-five by subway — and the subway is much cheaper than a taxi.",
+   "qs": [
+    {
+     "q": "★ 根据这段话，坐地铁去火车站：",
+     "opts": [
+      "又快又便宜",
+      "要四十分钟",
+      "比出租车贵"
+     ],
+     "answer": 0,
+     "pl": "★ Według tekstu jazda metrem na dworzec jest:",
+     "en": "★ According to the passage, going to the station by subway is:"
+    }
+   ]
+  },
+  {
+   "zh": "我小时候住在一个小城市，那里没有高楼，也没有地铁，但是有很多河。夏天的时候，我常常和朋友们去河里游泳。现在那里变化很大，已经变成了一个大城市。",
+   "pl": "W dzieciństwie mieszkałem w małym mieście, gdzie nie było ani wysokich budynków, ani metra, za to było dużo rzek. Latem często chodziłem z przyjaciółmi pływać w rzece. Teraz to miejsce bardzo się zmieniło i stało się dużym miastem.",
+   "en": "As a child I lived in a small town with no tall buildings and no subway, but lots of rivers. In summer I often went swimming in the river with my friends. Now the place has changed a lot and has become a big city.",
+   "qs": [
+    {
+     "q": "★ 他小时候住的地方：",
+     "opts": [
+      "有地铁",
+      "有很多河",
+      "有很多高楼"
+     ],
+     "answer": 1,
+     "pl": "★ W miejscu, gdzie mieszkał jako dziecko:",
+     "en": "★ The place where he lived as a child:"
+    },
+    {
+     "q": "★ 现在那个地方：",
+     "opts": [
+      "没有河了",
+      "人越来越少",
+      "变化很大"
+     ],
+     "answer": 2,
+     "pl": "★ Teraz to miejsce:",
+     "en": "★ Now that place:"
+    }
+   ]
+  },
+  {
+   "zh": "很多年轻人喜欢晚上玩手机，常常到一两点才睡觉。这样不但对眼睛不好，而且会影响第二天的学习或者工作。",
+   "pl": "Wielu młodych ludzi lubi wieczorami siedzieć w telefonie i często kładzie się spać dopiero o pierwszej czy drugiej w nocy. To nie tylko szkodzi oczom, ale też źle wpływa na naukę albo pracę następnego dnia.",
+   "en": "Many young people like playing on their phones at night and often don't go to bed until one or two. This is not only bad for the eyes, but also affects their studies or work the next day.",
+   "qs": [
+    {
+     "q": "★ 晚上玩手机玩得太晚：",
+     "opts": [
+      "对眼睛不好",
+      "能提高成绩",
+      "对工作没有影响"
+     ],
+     "answer": 0,
+     "pl": "★ Siedzenie w telefonie do późna w nocy:",
+     "en": "★ Playing on your phone too late at night:"
+    }
+   ]
+  },
+  {
+   "zh": "这个周末我们公司要去山上玩两天，大家可以带家人一起去。星期六早上八点在公司门口坐车，星期天下午四点回来。想去的人请在星期四以前告诉小李。",
+   "pl": "W ten weekend nasza firma jedzie na dwa dni w góry i można zabrać ze sobą rodzinę. Wyjeżdżamy w sobotę o ósmej rano sprzed firmy, a wracamy w niedzielę o szesnastej. Chętnych proszę o zgłoszenie się do Xiao Li przed czwartkiem.",
+   "en": "This weekend our company is going to the mountains for two days, and everyone can bring their family. The bus leaves from outside the office at 8 a.m. on Saturday and comes back at 4 p.m. on Sunday. Anyone who wants to go, please tell Xiao Li before Thursday.",
+   "qs": [
+    {
+     "q": "★ 他们什么时候出发？",
+     "opts": [
+      "星期四下午",
+      "星期天早上",
+      "星期六早上"
+     ],
+     "answer": 2,
+     "pl": "★ Kiedy wyjeżdżają?",
+     "en": "★ When do they set off?"
+    },
+    {
+     "q": "★ 想去的人要：",
+     "opts": [
+      "告诉小李",
+      "自己开车去",
+      "一个人去"
+     ],
+     "answer": 0,
+     "pl": "★ Osoby, które chcą jechać, muszą:",
+     "en": "★ People who want to go need to:"
+    }
+   ]
+  },
+  {
+   "zh": "我的手机没电了，你能把你的借我用一下吗？我想给妈妈打个电话，告诉她我今天要晚一点儿回家。",
+   "pl": "Rozładował mi się telefon, możesz mi na chwilę pożyczyć swój? Chcę zadzwonić do mamy i powiedzieć jej, że dziś wrócę trochę później.",
+   "en": "My phone's battery is dead — could I borrow yours for a moment? I want to call my mum and tell her I'll be home a bit late today.",
+   "qs": [
+    {
+     "q": "★ 他为什么要借手机？",
+     "opts": [
+      "自己的手机丢了",
+      "自己的手机没电了",
+      "想上网看新闻"
+     ],
+     "answer": 1,
+     "pl": "★ Dlaczego chce pożyczyć telefon?",
+     "en": "★ Why does he want to borrow a phone?"
+    }
+   ]
+  },
+  {
+   "zh": "我对中国菜特别感兴趣，所以参加了一个学做中国菜的班。老师每个星期教我们做两个菜，现在我已经会做十几个菜了，家人都说很好吃。",
+   "pl": "Bardzo interesuje mnie kuchnia chińska, dlatego zapisałem się na kurs gotowania chińskich potraw. Nauczyciel co tydzień uczy nas dwóch dań, teraz umiem już ugotować kilkanaście potraw i rodzina mówi, że są pyszne.",
+   "en": "I'm really interested in Chinese food, so I joined a Chinese cooking class. The teacher teaches us two dishes every week; now I can already cook more than ten dishes, and my family says they're delicious.",
+   "qs": [
+    {
+     "q": "★ 他参加的班学什么？",
+     "opts": [
+      "做中国菜",
+      "说汉语",
+      "画画儿"
+     ],
+     "answer": 0,
+     "pl": "★ Czego uczą na kursie, na który chodzi?",
+     "en": "★ What does the class he joined teach?"
+    },
+    {
+     "q": "★ 他现在会做：",
+     "opts": [
+      "两个菜",
+      "一百多个菜",
+      "十几个菜"
+     ],
+     "answer": 2,
+     "pl": "★ Ile dań umie teraz ugotować?",
+     "en": "★ How many dishes can he cook now?"
+    }
+   ]
+  },
+  {
+   "zh": "这家宾馆离海很近，走路三分钟就到，所以夏天游客特别多。房间虽然不大，但是很干净，而且一个晚上只要两百块。",
+   "pl": "Ten hotel jest bardzo blisko morza, trzy minuty pieszo, dlatego latem jest tu mnóstwo turystów. Pokoje nie są duże, ale są bardzo czyste, a noc kosztuje tylko dwieście juanów.",
+   "en": "This hotel is very close to the sea — just a three-minute walk — so in summer it's full of tourists. The rooms aren't big, but they're very clean, and a night costs only two hundred yuan.",
+   "qs": [
+    {
+     "q": "★ 关于这家宾馆，可以知道：",
+     "opts": [
+      "离海很近",
+      "房间很大",
+      "一个晚上五百块"
+     ],
+     "answer": 0,
+     "pl": "★ Co wiadomo o tym hotelu?",
+     "en": "★ What do we know about this hotel?"
+    }
+   ]
+  },
+  {
+   "zh": "我丈夫特别喜欢看足球比赛，只要有比赛，他就一定会看，常常看到很晚才睡觉。我对足球一点儿兴趣也没有，所以他看比赛的时候，我就在房间里看书。",
+   "pl": "Mój mąż uwielbia oglądać mecze piłki nożnej — jeśli tylko jest jakiś mecz, na pewno go obejrzy i często siedzi do późna. Mnie piłka nożna zupełnie nie interesuje, więc kiedy on ogląda mecz, ja czytam w pokoju książkę.",
+   "en": "My husband loves watching football — whenever there's a match, he'll definitely watch it, often staying up very late. I have no interest in football at all, so while he watches, I read in the bedroom.",
+   "qs": [
+    {
+     "q": "★ 丈夫看比赛的时候，说话人在做什么？",
+     "opts": [
+      "也看比赛",
+      "看书",
+      "睡觉"
+     ],
+     "answer": 1,
+     "pl": "★ Co robi mówiąca, kiedy mąż ogląda mecz?",
+     "en": "★ What does the speaker do while her husband watches a match?"
+    },
+    {
+     "q": "★ 关于说话人，可以知道：",
+     "opts": [
+      "对足球不感兴趣",
+      "常常踢足球",
+      "很晚才睡觉"
+     ],
+     "answer": 0,
+     "pl": "★ Co wiadomo o mówiącej?",
+     "en": "★ What do we know about the speaker?"
+    }
+   ]
+  },
+  {
+   "zh": "小明今年上初中了。他很聪明，数学很好，体育也不错，就是外语成绩一般，所以爸爸给他找了一位外语老师。",
+   "pl": "Xiao Ming w tym roku poszedł do gimnazjum. Jest bardzo zdolny, świetnie radzi sobie z matematyką i całkiem nieźle z WF-em, tylko z języka obcego ma przeciętne oceny, dlatego tata znalazł mu korepetytora.",
+   "en": "Xiao Ming started junior high this year. He's very clever, very good at maths and pretty good at PE, but his foreign-language grades are only average, so his dad found him a language tutor.",
+   "qs": [
+    {
+     "q": "★ 爸爸为什么给小明找老师？",
+     "opts": [
+      "数学不好",
+      "不喜欢体育",
+      "外语成绩一般"
+     ],
+     "answer": 2,
+     "pl": "★ Dlaczego tata znalazł Xiao Mingowi nauczyciela?",
+     "en": "★ Why did Dad find a tutor for Xiao Ming?"
+    }
+   ]
+  },
+  {
+   "zh": "明天是星期天，我打算上午去银行办一张银行卡，下午去书店买几本书。晚上朋友请我去他家吃饭，我得带个小礼物去。",
+   "pl": "Jutro jest niedziela. Rano zamierzam pójść do banku wyrobić kartę, a po południu do księgarni kupić kilka książek. Wieczorem kolega zaprosił mnie do siebie na kolację, muszę zabrać jakiś mały prezent.",
+   "en": "Tomorrow is Sunday. In the morning I plan to go to the bank to get a bank card, and in the afternoon to the bookshop to buy a few books. In the evening a friend has invited me to his place for dinner, so I need to bring a small gift.",
+   "qs": [
+    {
+     "q": "★ 他明天上午要去哪儿？",
+     "opts": [
+      "银行",
+      "书店",
+      "朋友家"
+     ],
+     "answer": 0,
+     "pl": "★ Dokąd idzie jutro rano?",
+     "en": "★ Where is he going tomorrow morning?"
+    },
+    {
+     "q": "★ 明天晚上他要：",
+     "opts": [
+      "在家做饭",
+      "去朋友家吃饭",
+      "请朋友吃饭"
+     ],
+     "answer": 1,
+     "pl": "★ Co będzie robił jutro wieczorem?",
+     "en": "★ What will he do tomorrow evening?"
+    }
+   ]
+  },
+  {
+   "zh": "现在很多人都在手机上看新闻、看电子书，所以看报纸的人越来越少了。不过我爸爸还是习惯每天早上一边喝茶一边看报纸。",
+   "pl": "Teraz wiele osób czyta wiadomości i e-booki w telefonie, więc gazety czyta coraz mniej ludzi. Ale mój tata nadal ma zwyczaj czytać codziennie rano gazetę przy herbacie.",
+   "en": "Nowadays many people read the news and e-books on their phones, so fewer and fewer people read newspapers. But my dad is still used to reading the paper over a cup of tea every morning.",
+   "qs": [
+    {
+     "q": "★ 根据这段话，现在：",
+     "opts": [
+      "大家都不用手机",
+      "报纸越来越贵",
+      "看报纸的人少了"
+     ],
+     "answer": 2,
+     "pl": "★ Według tego tekstu obecnie:",
+     "en": "★ According to the passage, nowadays:"
+    }
+   ]
+  },
+  {
+   "zh": "下个月我要搬家了。新房子离公司很近，走路只要十分钟，以后我早上不用起得那么早了。只是新房子比现在的小一点儿，很多东西都放不下。",
+   "pl": "W przyszłym miesiącu się przeprowadzam. Nowe mieszkanie jest blisko firmy, tylko dziesięć minut pieszo, więc nie będę już musiał tak wcześnie wstawać. Tylko że jest trochę mniejsze od obecnego i wiele rzeczy się w nim nie zmieści.",
+   "en": "I'm moving next month. The new place is close to work — only a ten-minute walk — so I won't have to get up so early any more. The only thing is that it's a bit smaller than my current home, and lots of things won't fit.",
+   "qs": [
+    {
+     "q": "★ 新房子：",
+     "opts": [
+      "比现在的大",
+      "在公司里面",
+      "离公司很近"
+     ],
+     "answer": 2,
+     "pl": "★ Nowe mieszkanie:",
+     "en": "★ The new home:"
+    },
+    {
+     "q": "★ 新房子有什么问题？",
+     "opts": [
+      "东西放不下",
+      "离公司太远",
+      "邻居不好"
+     ],
+     "answer": 0,
+     "pl": "★ Jaki problem ma nowe mieszkanie?",
+     "en": "★ What's the problem with the new home?"
+    }
+   ]
+  },
+  {
+   "zh": "李阿姨每天吃完晚饭都会去楼下走一走。她说，饭后走一走对身体好，还能和邻居们聊聊天儿。",
+   "pl": "Pani Li codziennie po kolacji wychodzi na krótki spacer przed blok. Mówi, że spacer po jedzeniu jest dobry dla zdrowia, a przy okazji można pogadać z sąsiadami.",
+   "en": "Every day after dinner, Auntie Li goes downstairs for a little walk. She says a walk after a meal is good for your health, and she can chat with the neighbours too.",
+   "qs": [
+    {
+     "q": "★ 李阿姨晚饭以后：",
+     "opts": [
+      "在家看电视",
+      "去楼下走走",
+      "去公园跑步"
+     ],
+     "answer": 1,
+     "pl": "★ Po kolacji pani Li:",
+     "en": "★ After dinner, Auntie Li:"
+    }
+   ]
+  }
+ ]
+}

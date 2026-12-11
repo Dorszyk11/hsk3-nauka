@@ -1,0 +1,9119 @@
+[
+ {
+  "id": 1,
+  "hanzi": "爱",
+  "pinyin": "ài",
+  "en": "to love; to be fond of; to like; affection",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 2,
+  "hanzi": "八",
+  "pinyin": "bā",
+  "en": "eight",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 3,
+  "hanzi": "爸爸",
+  "pinyin": "bàba",
+  "en": "father; dad",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 4,
+  "hanzi": "吧",
+  "pinyin": "ba",
+  "en": "particle for suggestions: let us; shall we?",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 5,
+  "hanzi": "白天",
+  "pinyin": "báitiān",
+  "en": "daytime; during the day",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 6,
+  "hanzi": "百",
+  "pinyin": "bǎi",
+  "en": "hundred; numerous",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 7,
+  "hanzi": "半",
+  "pinyin": "bàn",
+  "en": "half; semi-",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 8,
+  "hanzi": "包子",
+  "pinyin": "bāozi",
+  "en": "steamed stuffed bun",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 9,
+  "hanzi": "杯子",
+  "pinyin": "bēizi",
+  "en": "cup; glass",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 10,
+  "hanzi": "本",
+  "pinyin": "běn",
+  "en": "classifier for books",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 11,
+  "hanzi": "边",
+  "pinyin": "biān",
+  "en": "side; edge",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 12,
+  "hanzi": "病",
+  "pinyin": "bìng",
+  "en": "illness; disease",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 13,
+  "hanzi": "不",
+  "pinyin": "bù",
+  "en": "not; no",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 14,
+  "hanzi": "不客气",
+  "pinyin": "bú kèqi",
+  "en": "you're welcome; don't mention it",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 15,
+  "hanzi": "不要",
+  "pinyin": "búyào",
+  "en": "don't!; must not",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 16,
+  "hanzi": "菜",
+  "pinyin": "cài",
+  "en": "vegetable; greens; dish",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 17,
+  "hanzi": "茶",
+  "pinyin": "chá",
+  "en": "tea; tea plant",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 18,
+  "hanzi": "唱",
+  "pinyin": "chàng",
+  "en": "to sing; to call loudly",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 19,
+  "hanzi": "超市",
+  "pinyin": "chāoshì",
+  "en": "supermarket",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 20,
+  "hanzi": "车",
+  "pinyin": "chē",
+  "en": "car; vehicle",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 21,
+  "hanzi": "吃",
+  "pinyin": "chī",
+  "en": "to eat; to consume; to eat at",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 22,
+  "hanzi": "出租车",
+  "pinyin": "chūzūchē",
+  "en": "taxi; rental car",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 23,
+  "hanzi": "穿",
+  "pinyin": "chuān",
+  "en": "to wear; to put on",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 24,
+  "hanzi": "打电话",
+  "pinyin": "dǎ diànhuà",
+  "en": "to make a telephone call",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 25,
+  "hanzi": "大",
+  "pinyin": "dà",
+  "en": "big; large; great; older",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 26,
+  "hanzi": "大家",
+  "pinyin": "dàjiā",
+  "en": "everyone",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 27,
+  "hanzi": "大学",
+  "pinyin": "dàxué",
+  "en": "university; college",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 28,
+  "hanzi": "大学生",
+  "pinyin": "dàxuéshēng",
+  "en": "university student; college student",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 29,
+  "hanzi": "到",
+  "pinyin": "dào",
+  "en": "to reach; to arrive; to leave for; to go to",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 30,
+  "hanzi": "的",
+  "pinyin": "de",
+  "en": "possessive and attributive particle",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 31,
+  "hanzi": "第",
+  "pinyin": "dì",
+  "en": "prefix for ordinal numbers",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 32,
+  "hanzi": "弟弟",
+  "pinyin": "dìdi",
+  "en": "younger brother",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 33,
+  "hanzi": "点",
+  "pinyin": "diǎn",
+  "en": "o'clock; point; a little",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 34,
+  "hanzi": "店",
+  "pinyin": "diàn",
+  "en": "shop; store",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 35,
+  "hanzi": "电话",
+  "pinyin": "diànhuà",
+  "en": "telephone; phone call",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 36,
+  "hanzi": "电脑",
+  "pinyin": "diànnǎo",
+  "en": "computer",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 37,
+  "hanzi": "电视",
+  "pinyin": "diànshì",
+  "en": "television; TV",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 38,
+  "hanzi": "电影",
+  "pinyin": "diànyǐng",
+  "en": "movie; film",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 39,
+  "hanzi": "电影院",
+  "pinyin": "diànyǐngyuàn",
+  "en": "cinema; movie theater",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 40,
+  "hanzi": "东西",
+  "pinyin": "dōngxi",
+  "en": "thing; stuff",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 41,
+  "hanzi": "都",
+  "pinyin": "dōu",
+  "en": "all; both; entirely; even",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 42,
+  "hanzi": "读",
+  "pinyin": "dú",
+  "en": "to read out; to read aloud; to read",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 43,
+  "hanzi": "读书",
+  "pinyin": "dúshū",
+  "en": "to read a book; to study",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 44,
+  "hanzi": "对",
+  "pinyin": "duì",
+  "en": "right; correct; towards; at; for",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 45,
+  "hanzi": "对不起",
+  "pinyin": "duìbuqǐ",
+  "en": "I'm sorry; excuse me; I beg your pardon; to let down; to disappoint",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 46,
+  "hanzi": "多",
+  "pinyin": "duō",
+  "en": "many; much; more; a lot of; too many; in excess",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 47,
+  "hanzi": "多少",
+  "pinyin": "duōshao",
+  "en": "how much?; how many?; what number?",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 48,
+  "hanzi": "儿子",
+  "pinyin": "érzi",
+  "en": "son",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 49,
+  "hanzi": "二",
+  "pinyin": "èr",
+  "en": "two; 2",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 50,
+  "hanzi": "饭",
+  "pinyin": "fàn",
+  "en": "cooked rice; meal",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 51,
+  "hanzi": "饭店",
+  "pinyin": "fàndiàn",
+  "en": "restaurant; hotel",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 52,
+  "hanzi": "房间",
+  "pinyin": "fángjiān",
+  "en": "room",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 53,
+  "hanzi": "非常",
+  "pinyin": "fēicháng",
+  "en": "very; really; unusual; extraordinary",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 54,
+  "hanzi": "飞机",
+  "pinyin": "fēijī",
+  "en": "airplane",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 55,
+  "hanzi": "分",
+  "pinyin": "fēn",
+  "en": "minute; point; cent",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 56,
+  "hanzi": "分钟",
+  "pinyin": "fēnzhōng",
+  "en": "minute",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 57,
+  "hanzi": "高兴",
+  "pinyin": "gāoxìng",
+  "en": "happy; glad",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 58,
+  "hanzi": "歌",
+  "pinyin": "gē",
+  "en": "song; to sing",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 59,
+  "hanzi": "哥哥",
+  "pinyin": "gēge",
+  "en": "older brother",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 60,
+  "hanzi": "个",
+  "pinyin": "gè",
+  "en": "general classifier",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 61,
+  "hanzi": "给",
+  "pinyin": "gěi",
+  "en": "to give; to; for",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 62,
+  "hanzi": "公司",
+  "pinyin": "gōngsī",
+  "en": "company; firm; corporation",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 63,
+  "hanzi": "工作",
+  "pinyin": "gōngzuò",
+  "en": "to work; job",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 64,
+  "hanzi": "狗",
+  "pinyin": "gǒu",
+  "en": "dog",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 65,
+  "hanzi": "贵",
+  "pinyin": "guì",
+  "en": "expensive",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 66,
+  "hanzi": "国",
+  "pinyin": "guó",
+  "en": "country; nation; state; national",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 67,
+  "hanzi": "还",
+  "pinyin": "hái",
+  "en": "still; still in progress",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 68,
+  "hanzi": "孩子",
+  "pinyin": "háizi",
+  "en": "child",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 69,
+  "hanzi": "汉语",
+  "pinyin": "Hànyǔ",
+  "en": "Chinese language",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 70,
+  "hanzi": "汉字",
+  "pinyin": "Hànzì",
+  "en": "Chinese character",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 71,
+  "hanzi": "好",
+  "pinyin": "hǎo",
+  "en": "good; appropriate; proper",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 72,
+  "hanzi": "好吃",
+  "pinyin": "hǎochī",
+  "en": "tasty; delicious",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 73,
+  "hanzi": "好看",
+  "pinyin": "hǎokàn",
+  "en": "good-looking; nice-looking; good",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 74,
+  "hanzi": "好听",
+  "pinyin": "hǎotīng",
+  "en": "pleasant to hear",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 75,
+  "hanzi": "好玩儿",
+  "pinyin": "hǎowánr",
+  "en": "fun; enjoyable",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 76,
+  "hanzi": "号",
+  "pinyin": "hào",
+  "en": "number; date",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 77,
+  "hanzi": "喝",
+  "pinyin": "hē",
+  "en": "to drink",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 78,
+  "hanzi": "和",
+  "pinyin": "hé",
+  "en": "and; together with; with; sum",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 79,
+  "hanzi": "很",
+  "pinyin": "hěn",
+  "en": "very; quite",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 80,
+  "hanzi": "后",
+  "pinyin": "hòu",
+  "en": "after; behind",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 81,
+  "hanzi": "回",
+  "pinyin": "huí",
+  "en": "to return; time (of an action)",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 82,
+  "hanzi": "会",
+  "pinyin": "huì",
+  "en": "can; to have the skill; to know how to; to be likely to; to be sure to",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 83,
+  "hanzi": "火车",
+  "pinyin": "huǒchē",
+  "en": "train",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 84,
+  "hanzi": "鸡蛋",
+  "pinyin": "jīdàn",
+  "en": "egg; hen's egg",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 85,
+  "hanzi": "几",
+  "pinyin": "jǐ",
+  "en": "how many; how much; several; a few",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 86,
+  "hanzi": "家",
+  "pinyin": "jiā",
+  "en": "home; family",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 87,
+  "hanzi": "家人",
+  "pinyin": "jiārén",
+  "en": "family member; servant",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 88,
+  "hanzi": "见",
+  "pinyin": "jiàn",
+  "en": "to see; to meet",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 89,
+  "hanzi": "件",
+  "pinyin": "jiàn",
+  "en": "classifier for clothes and matters",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 90,
+  "hanzi": "饺子",
+  "pinyin": "jiǎozi",
+  "en": "dumpling; pot-sticker",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 91,
+  "hanzi": "叫",
+  "pinyin": "jiào",
+  "en": "to be called; to call",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 92,
+  "hanzi": "姐姐",
+  "pinyin": "jiějie",
+  "en": "older sister",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 93,
+  "hanzi": "今年",
+  "pinyin": "jīnnián",
+  "en": "this year",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 94,
+  "hanzi": "今天",
+  "pinyin": "jīntiān",
+  "en": "today; the present time; now",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 95,
+  "hanzi": "九",
+  "pinyin": "jiǔ",
+  "en": "nine; 9",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 96,
+  "hanzi": "觉得",
+  "pinyin": "juéde",
+  "en": "to think that ...; to feel that ...; to feel",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 97,
+  "hanzi": "开",
+  "pinyin": "kāi",
+  "en": "to open; to start",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 98,
+  "hanzi": "开车",
+  "pinyin": "kāichē",
+  "en": "to drive",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 99,
+  "hanzi": "看",
+  "pinyin": "kàn",
+  "en": "to see; to look at; to read",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 100,
+  "hanzi": "看病",
+  "pinyin": "kànbìng",
+  "en": "to visit a doctor; to see a patient",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 101,
+  "hanzi": "看见",
+  "pinyin": "kànjiàn",
+  "en": "to see; to catch sight of",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 102,
+  "hanzi": "可以",
+  "pinyin": "kěyǐ",
+  "en": "can; may",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 103,
+  "hanzi": "课",
+  "pinyin": "kè",
+  "en": "subject; course",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 104,
+  "hanzi": "口",
+  "pinyin": "kǒu",
+  "en": "mouth; classifier for things with mouths",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 105,
+  "hanzi": "块",
+  "pinyin": "kuài",
+  "en": "lump; chunk; piece; classifier for pieces of cloth, cake, soap etc",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 106,
+  "hanzi": "来",
+  "pinyin": "lái",
+  "en": "to come; hither",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 107,
+  "hanzi": "老师",
+  "pinyin": "lǎoshī",
+  "en": "teacher",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 108,
+  "hanzi": "了",
+  "pinyin": "le",
+  "en": "particle for completion or a new situation",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 109,
+  "hanzi": "冷",
+  "pinyin": "lěng",
+  "en": "cold",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 110,
+  "hanzi": "里",
+  "pinyin": "lǐ",
+  "en": "inside",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 111,
+  "hanzi": "两",
+  "pinyin": "liǎng",
+  "en": "two; both",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 112,
+  "hanzi": "零",
+  "pinyin": "líng",
+  "en": "zero; nought",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 113,
+  "hanzi": "六",
+  "pinyin": "liù",
+  "en": "six; 6",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 114,
+  "hanzi": "妈妈",
+  "pinyin": "māma",
+  "en": "mama; mommy",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 115,
+  "hanzi": "吗",
+  "pinyin": "ma",
+  "en": "yes-no question particle",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 116,
+  "hanzi": "买",
+  "pinyin": "mǎi",
+  "en": "to buy; to purchase",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 117,
+  "hanzi": "卖",
+  "pinyin": "mài",
+  "en": "to sell; to betray",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 118,
+  "hanzi": "忙",
+  "pinyin": "máng",
+  "en": "busy; hurriedly",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 119,
+  "hanzi": "猫",
+  "pinyin": "māo",
+  "en": "cat; to hide oneself",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 120,
+  "hanzi": "没关系",
+  "pinyin": "méi guānxi",
+  "en": "it doesn't matter",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 121,
+  "hanzi": "没事",
+  "pinyin": "méishì",
+  "en": "it's not important; it's nothing",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 122,
+  "hanzi": "没有",
+  "pinyin": "méiyǒu",
+  "en": "not have; there is not",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 123,
+  "hanzi": "妹妹",
+  "pinyin": "mèimei",
+  "en": "younger sister; young woman",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 124,
+  "hanzi": "们",
+  "pinyin": "men",
+  "en": "plural marker for pronouns, and nouns referring to individuals",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 125,
+  "hanzi": "米饭",
+  "pinyin": "mǐfàn",
+  "en": "rice",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 126,
+  "hanzi": "面包",
+  "pinyin": "miànbāo",
+  "en": "bread",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 127,
+  "hanzi": "面条儿",
+  "pinyin": "miàntiáor",
+  "en": "noodles",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 128,
+  "hanzi": "明年",
+  "pinyin": "míngnián",
+  "en": "next year",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 129,
+  "hanzi": "明天",
+  "pinyin": "míngtiān",
+  "en": "tomorrow",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 130,
+  "hanzi": "名字",
+  "pinyin": "míngzi",
+  "en": "name",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 131,
+  "hanzi": "哪",
+  "pinyin": "nǎ",
+  "en": "which",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 132,
+  "hanzi": "哪个",
+  "pinyin": "nǎge",
+  "en": "which; who",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 133,
+  "hanzi": "哪里",
+  "pinyin": "nǎlǐ",
+  "en": "where?; somewhere",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 134,
+  "hanzi": "哪儿",
+  "pinyin": "nǎr",
+  "en": "where?; wherever; anywhere; somewhere",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 135,
+  "hanzi": "哪些",
+  "pinyin": "nǎxiē",
+  "en": "which ones?; who?",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 136,
+  "hanzi": "那",
+  "pinyin": "nà",
+  "en": "that; the; those; that",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 137,
+  "hanzi": "那边",
+  "pinyin": "nàbiān",
+  "en": "over there; yonder",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 138,
+  "hanzi": "那个",
+  "pinyin": "nàge",
+  "en": "that one; that thing",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 139,
+  "hanzi": "那里",
+  "pinyin": "nàlǐ",
+  "en": "there; that place",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 140,
+  "hanzi": "那儿",
+  "pinyin": "nàr",
+  "en": "there",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 141,
+  "hanzi": "那些",
+  "pinyin": "nàxiē",
+  "en": "those",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 142,
+  "hanzi": "男",
+  "pinyin": "nán",
+  "en": "male",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 143,
+  "hanzi": "男朋友",
+  "pinyin": "nánpéngyou",
+  "en": "boyfriend",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 144,
+  "hanzi": "呢",
+  "pinyin": "ne",
+  "en": "particle: what about ...?; ongoing situation",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 145,
+  "hanzi": "能",
+  "pinyin": "néng",
+  "en": "can; to be able to",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 146,
+  "hanzi": "你",
+  "pinyin": "nǐ",
+  "en": "you",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 147,
+  "hanzi": "你好",
+  "pinyin": "nǐ hǎo",
+  "en": "hello; hi",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 148,
+  "hanzi": "你们",
+  "pinyin": "nǐmen",
+  "en": "you (plural)",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 149,
+  "hanzi": "年",
+  "pinyin": "nián",
+  "en": "year",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 150,
+  "hanzi": "您",
+  "pinyin": "nín",
+  "en": "you (polite)",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 151,
+  "hanzi": "牛奶",
+  "pinyin": "niúnǎi",
+  "en": "cow's milk",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 152,
+  "hanzi": "女",
+  "pinyin": "nǚ",
+  "en": "female; woman",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 153,
+  "hanzi": "女儿",
+  "pinyin": "nǚ’ér",
+  "en": "daughter",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 154,
+  "hanzi": "女朋友",
+  "pinyin": "nǚpéngyou",
+  "en": "girlfriend",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 155,
+  "hanzi": "女士",
+  "pinyin": "nǚshì",
+  "en": "lady; madam",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 156,
+  "hanzi": "朋友",
+  "pinyin": "péngyou",
+  "en": "friend",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 157,
+  "hanzi": "便宜",
+  "pinyin": "piányi",
+  "en": "cheap; inexpensive",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 158,
+  "hanzi": "漂亮",
+  "pinyin": "piàoliang",
+  "en": "pretty; beautiful",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 159,
+  "hanzi": "苹果",
+  "pinyin": "píngguǒ",
+  "en": "apple",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 160,
+  "hanzi": "七",
+  "pinyin": "qī",
+  "en": "seven; 7",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 161,
+  "hanzi": "起床",
+  "pinyin": "qǐchuáng",
+  "en": "to get out of bed; to get up",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 162,
+  "hanzi": "千",
+  "pinyin": "qiān",
+  "en": "thousand",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 163,
+  "hanzi": "前",
+  "pinyin": "qián",
+  "en": "front; forward",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 164,
+  "hanzi": "钱",
+  "pinyin": "qián",
+  "en": "coin; money",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 165,
+  "hanzi": "请",
+  "pinyin": "qǐng",
+  "en": "please; to invite",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 166,
+  "hanzi": "请问",
+  "pinyin": "qǐngwèn",
+  "en": "Excuse me, may I ask...?",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 167,
+  "hanzi": "去",
+  "pinyin": "qù",
+  "en": "to go; to go to",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 168,
+  "hanzi": "去年",
+  "pinyin": "qùnián",
+  "en": "last year",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 169,
+  "hanzi": "热",
+  "pinyin": "rè",
+  "en": "hot",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 170,
+  "hanzi": "人",
+  "pinyin": "rén",
+  "en": "person; people",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 171,
+  "hanzi": "认识",
+  "pinyin": "rènshi",
+  "en": "to know; to recognize",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 172,
+  "hanzi": "日",
+  "pinyin": "rì",
+  "en": "sun; day",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 173,
+  "hanzi": "三",
+  "pinyin": "sān",
+  "en": "three; 3",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 174,
+  "hanzi": "商店",
+  "pinyin": "shāngdiàn",
+  "en": "store; shop",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 175,
+  "hanzi": "上",
+  "pinyin": "shàng",
+  "en": "up; upper; above; previous; first",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 176,
+  "hanzi": "上班",
+  "pinyin": "shàngbān",
+  "en": "to go to work; to be on duty",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 177,
+  "hanzi": "上课",
+  "pinyin": "shàngkè",
+  "en": "to go to class; to attend class",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 178,
+  "hanzi": "上午",
+  "pinyin": "shàngwǔ",
+  "en": "morning",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 179,
+  "hanzi": "上学",
+  "pinyin": "shàngxué",
+  "en": "to go to school; to attend school",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 180,
+  "hanzi": "少",
+  "pinyin": "shǎo",
+  "en": "few; less",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 181,
+  "hanzi": "谁",
+  "pinyin": "shéi/shuí",
+  "en": "who",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 182,
+  "hanzi": "什么",
+  "pinyin": "shénme",
+  "en": "what?; something; anything",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 183,
+  "hanzi": "生病",
+  "pinyin": "shēngbìng",
+  "en": "to fall ill",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 184,
+  "hanzi": "十",
+  "pinyin": "shí",
+  "en": "ten; 10",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 185,
+  "hanzi": "时候",
+  "pinyin": "shíhou",
+  "en": "time; length of time",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 186,
+  "hanzi": "时间",
+  "pinyin": "shíjiān",
+  "en": "time; duration",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 187,
+  "hanzi": "事",
+  "pinyin": "shì",
+  "en": "matter; thing",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 188,
+  "hanzi": "是",
+  "pinyin": "shì",
+  "en": "to be; correct; right; true",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 189,
+  "hanzi": "手机",
+  "pinyin": "shǒujī",
+  "en": "cell phone; mobile phone",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 190,
+  "hanzi": "书",
+  "pinyin": "shū",
+  "en": "book",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 191,
+  "hanzi": "书店",
+  "pinyin": "shūdiàn",
+  "en": "bookstore",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 192,
+  "hanzi": "水",
+  "pinyin": "shuǐ",
+  "en": "water",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 193,
+  "hanzi": "水果",
+  "pinyin": "shuǐguǒ",
+  "en": "fruit",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 194,
+  "hanzi": "睡",
+  "pinyin": "shuì",
+  "en": "to sleep; to lie down",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 195,
+  "hanzi": "睡觉",
+  "pinyin": "shuìjiào",
+  "en": "to go to bed; to sleep",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 196,
+  "hanzi": "说",
+  "pinyin": "shuō",
+  "en": "to speak; to talk; to say; to explain; to comment",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 197,
+  "hanzi": "说话",
+  "pinyin": "shuōhuà",
+  "en": "to speak; to say",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 198,
+  "hanzi": "四",
+  "pinyin": "sì",
+  "en": "four; 4",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 199,
+  "hanzi": "岁",
+  "pinyin": "suì",
+  "en": "classifier for years; year",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 200,
+  "hanzi": "他",
+  "pinyin": "tā",
+  "en": "he; him",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 201,
+  "hanzi": "它",
+  "pinyin": "tā",
+  "en": "it",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 202,
+  "hanzi": "她",
+  "pinyin": "tā",
+  "en": "she",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 203,
+  "hanzi": "他们",
+  "pinyin": "tāmen",
+  "en": "they; them",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 204,
+  "hanzi": "它们",
+  "pinyin": "tāmen",
+  "en": "they; them",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 205,
+  "hanzi": "她们",
+  "pinyin": "tāmen",
+  "en": "they; them",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 206,
+  "hanzi": "太",
+  "pinyin": "tài",
+  "en": "too; very",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 207,
+  "hanzi": "天",
+  "pinyin": "tiān",
+  "en": "day; sky",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 208,
+  "hanzi": "天气",
+  "pinyin": "tiānqì",
+  "en": "weather",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 209,
+  "hanzi": "听",
+  "pinyin": "tīng",
+  "en": "to listen to; to hear; to heed; to obey",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 210,
+  "hanzi": "听见",
+  "pinyin": "tīngjiàn",
+  "en": "to hear",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 211,
+  "hanzi": "同学",
+  "pinyin": "tóngxué",
+  "en": "classmate",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 212,
+  "hanzi": "外",
+  "pinyin": "wài",
+  "en": "outside; in addition",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 213,
+  "hanzi": "外边",
+  "pinyin": "wàibian",
+  "en": "outside; outer surface",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 214,
+  "hanzi": "玩",
+  "pinyin": "wán",
+  "en": "to play; to have fun",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 215,
+  "hanzi": "晚",
+  "pinyin": "wǎn",
+  "en": "evening; night",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 216,
+  "hanzi": "晚饭",
+  "pinyin": "wǎnfàn",
+  "en": "evening meal; dinner",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 217,
+  "hanzi": "晚上",
+  "pinyin": "wǎnshang",
+  "en": "evening; night",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 218,
+  "hanzi": "喂",
+  "pinyin": "wèi",
+  "en": "hello (on the phone)",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 219,
+  "hanzi": "问",
+  "pinyin": "wèn",
+  "en": "to ask; to inquire",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 220,
+  "hanzi": "问题",
+  "pinyin": "wèntí",
+  "en": "question; problem",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 221,
+  "hanzi": "我",
+  "pinyin": "wǒ",
+  "en": "I; me; my",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 222,
+  "hanzi": "我们",
+  "pinyin": "wǒmen",
+  "en": "we; us; ourselves",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 223,
+  "hanzi": "五",
+  "pinyin": "wǔ",
+  "en": "five; 5",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 224,
+  "hanzi": "午饭",
+  "pinyin": "wǔfàn",
+  "en": "lunch",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 225,
+  "hanzi": "喜欢",
+  "pinyin": "xǐhuan",
+  "en": "to like; to be fond of; to be happy; to be pleased",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 226,
+  "hanzi": "下",
+  "pinyin": "xià",
+  "en": "down; downwards",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 227,
+  "hanzi": "下雨",
+  "pinyin": "xià yǔ",
+  "en": "to rain",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 228,
+  "hanzi": "下班",
+  "pinyin": "xiàbān",
+  "en": "to finish work; to get off work; next service",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 229,
+  "hanzi": "下课",
+  "pinyin": "xiàkè",
+  "en": "to finish class; to get out of class",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 230,
+  "hanzi": "下午",
+  "pinyin": "xiàwǔ",
+  "en": "afternoon; p.m.",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 231,
+  "hanzi": "先生",
+  "pinyin": "xiānsheng",
+  "en": "Mr.; sir; husband",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 232,
+  "hanzi": "现在",
+  "pinyin": "xiànzài",
+  "en": "now; at present; currently",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 233,
+  "hanzi": "想",
+  "pinyin": "xiǎng",
+  "en": "to want; to think; to miss",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 234,
+  "hanzi": "小",
+  "pinyin": "xiǎo",
+  "en": "small; tiny",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 235,
+  "hanzi": "小朋友",
+  "pinyin": "xiǎopéngyǒu",
+  "en": "child; kid",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 236,
+  "hanzi": "小时",
+  "pinyin": "xiǎoshí",
+  "en": "hour",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 237,
+  "hanzi": "小学",
+  "pinyin": "xiǎoxué",
+  "en": "elementary school; primary school",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 238,
+  "hanzi": "小学生",
+  "pinyin": "xiǎoxuéshēng",
+  "en": "primary school student; schoolchild",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 239,
+  "hanzi": "些",
+  "pinyin": "xiē",
+  "en": "some; a few",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 240,
+  "hanzi": "写",
+  "pinyin": "xiě",
+  "en": "to write",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 241,
+  "hanzi": "谢谢",
+  "pinyin": "xièxie",
+  "en": "to thank; thanks",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 242,
+  "hanzi": "新",
+  "pinyin": "xīn",
+  "en": "new; newly",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 243,
+  "hanzi": "星期",
+  "pinyin": "xīngqī",
+  "en": "week; day of the week",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 244,
+  "hanzi": "星期日",
+  "pinyin": "xīngqīrì",
+  "en": "Sunday",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 245,
+  "hanzi": "星期天",
+  "pinyin": "xīngqītiān",
+  "en": "Sunday",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 246,
+  "hanzi": "休息",
+  "pinyin": "xiūxi",
+  "en": "rest; to rest",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 247,
+  "hanzi": "学",
+  "pinyin": "xué",
+  "en": "to learn; to study",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 248,
+  "hanzi": "学生",
+  "pinyin": "xuéshēng",
+  "en": "student; schoolchild",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 249,
+  "hanzi": "学习",
+  "pinyin": "xuéxí",
+  "en": "to learn; to study",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 250,
+  "hanzi": "学校",
+  "pinyin": "xuéxiào",
+  "en": "school",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 251,
+  "hanzi": "雪",
+  "pinyin": "xuě",
+  "en": "snow",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 252,
+  "hanzi": "要",
+  "pinyin": "yào",
+  "en": "to want; to need; to ask for; will; shall; about to",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 253,
+  "hanzi": "也",
+  "pinyin": "yě",
+  "en": "also; too; as well; either; even",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 254,
+  "hanzi": "一",
+  "pinyin": "yī",
+  "en": "one; single",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 255,
+  "hanzi": "衣服",
+  "pinyin": "yīfu",
+  "en": "clothes",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 256,
+  "hanzi": "医生",
+  "pinyin": "yīshēng",
+  "en": "doctor; medical practitioner",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 257,
+  "hanzi": "医院",
+  "pinyin": "yīyuàn",
+  "en": "hospital",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 258,
+  "hanzi": "一半",
+  "pinyin": "yíbàn",
+  "en": "half",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 259,
+  "hanzi": "一下",
+  "pinyin": "yíxià",
+  "en": "a bit; a little; all at once; suddenly",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 260,
+  "hanzi": "椅子",
+  "pinyin": "yǐzi",
+  "en": "chair",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 261,
+  "hanzi": "一点儿",
+  "pinyin": "yìdiǎnr",
+  "en": "a little; a bit",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 262,
+  "hanzi": "一些",
+  "pinyin": "yìxiē",
+  "en": "some; a few; a little; slightly ...er",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 263,
+  "hanzi": "有",
+  "pinyin": "yǒu",
+  "en": "to have; there is; having; with; -ful; -ed; -al",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 264,
+  "hanzi": "有的",
+  "pinyin": "yǒude",
+  "en": "some (of them)",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 265,
+  "hanzi": "有点儿",
+  "pinyin": "yǒudiǎnr",
+  "en": "slightly; a little",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 266,
+  "hanzi": "有些",
+  "pinyin": "yǒuxiē",
+  "en": "some; somewhat; rather; a bit",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 267,
+  "hanzi": "雨",
+  "pinyin": "yǔ",
+  "en": "rain",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 268,
+  "hanzi": "元",
+  "pinyin": "yuán",
+  "en": "yuan (currency unit)",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 269,
+  "hanzi": "月",
+  "pinyin": "yuè",
+  "en": "moon; month",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 270,
+  "hanzi": "再",
+  "pinyin": "zài",
+  "en": "again; once more; re-; further; beyond this point of time",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 271,
+  "hanzi": "在",
+  "pinyin": "zài",
+  "en": "at; in; to be doing",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 272,
+  "hanzi": "再见",
+  "pinyin": "zàijiàn",
+  "en": "goodbye",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 273,
+  "hanzi": "早",
+  "pinyin": "zǎo",
+  "en": "early; morning",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 274,
+  "hanzi": "早饭",
+  "pinyin": "zǎofàn",
+  "en": "breakfast",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 275,
+  "hanzi": "早上",
+  "pinyin": "zǎoshang",
+  "en": "early morning",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 276,
+  "hanzi": "怎么",
+  "pinyin": "zěnme",
+  "en": "how?; what?",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 277,
+  "hanzi": "怎么样",
+  "pinyin": "zěnmeyàng",
+  "en": "how?; how about?",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 278,
+  "hanzi": "找",
+  "pinyin": "zhǎo",
+  "en": "to try to find; to look for",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 279,
+  "hanzi": "这",
+  "pinyin": "zhè",
+  "en": "this; these; this; the",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 280,
+  "hanzi": "这边",
+  "pinyin": "zhèbiān",
+  "en": "this side; here",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 281,
+  "hanzi": "这个",
+  "pinyin": "zhège",
+  "en": "this; this",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 282,
+  "hanzi": "这里",
+  "pinyin": "zhèlǐ",
+  "en": "here",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 283,
+  "hanzi": "这儿",
+  "pinyin": "zhèr",
+  "en": "here",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 284,
+  "hanzi": "这些",
+  "pinyin": "zhèxiē",
+  "en": "these",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 285,
+  "hanzi": "真",
+  "pinyin": "zhēn",
+  "en": "really; truly",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 286,
+  "hanzi": "正在",
+  "pinyin": "zhèngzài",
+  "en": "to be in the process of; to be currently ...-ing",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 287,
+  "hanzi": "只",
+  "pinyin": "zhī",
+  "en": "classifier for animals and certain objects",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 288,
+  "hanzi": "知道",
+  "pinyin": "zhīdào",
+  "en": "to know; to become aware of; also pr.",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 289,
+  "hanzi": "中国",
+  "pinyin": "Zhōngguó",
+  "en": "China",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 290,
+  "hanzi": "中文",
+  "pinyin": "Zhōngwén",
+  "en": "Chinese language",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 291,
+  "hanzi": "中午",
+  "pinyin": "zhōngwǔ",
+  "en": "noon; midday",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 292,
+  "hanzi": "中学",
+  "pinyin": "zhōngxué",
+  "en": "middle school",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 293,
+  "hanzi": "中学生",
+  "pinyin": "zhōngxuéshēng",
+  "en": "middle-school student; high school student",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 294,
+  "hanzi": "住",
+  "pinyin": "zhù",
+  "en": "to live; to reside; to stay; to stop; to cease",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 295,
+  "hanzi": "桌子",
+  "pinyin": "zhuōzi",
+  "en": "table; desk",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 296,
+  "hanzi": "字",
+  "pinyin": "zì",
+  "en": "Chinese character; word",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 297,
+  "hanzi": "昨天",
+  "pinyin": "zuótiān",
+  "en": "yesterday",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 298,
+  "hanzi": "坐",
+  "pinyin": "zuò",
+  "en": "to sit; to travel by",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 299,
+  "hanzi": "做",
+  "pinyin": "zuò",
+  "en": "to do; to make",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 300,
+  "hanzi": "做饭",
+  "pinyin": "zuò fàn",
+  "en": "to prepare a meal; to cook",
+  "level": 1,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 301,
+  "hanzi": "啊",
+  "pinyin": "a",
+  "en": "modal particle ending sentence, showing affirmation, approval, or consent",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 302,
+  "hanzi": "爱好",
+  "pinyin": "àihào",
+  "en": "to like; to be fond of; to take pleasure in; to be keen on; interest; hobby",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 303,
+  "hanzi": "白色",
+  "pinyin": "báisè",
+  "en": "white",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 304,
+  "hanzi": "班",
+  "pinyin": "bān",
+  "en": "team; class; grade; squad",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 305,
+  "hanzi": "帮",
+  "pinyin": "bāng",
+  "en": "to help; to assist",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 306,
+  "hanzi": "帮忙",
+  "pinyin": "bāngmáng",
+  "en": "to help; to lend a hand",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 307,
+  "hanzi": "包",
+  "pinyin": "bāo",
+  "en": "to cover; to wrap",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 308,
+  "hanzi": "本子",
+  "pinyin": "běnzi",
+  "en": "notebook",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 309,
+  "hanzi": "比",
+  "pinyin": "bǐ",
+  "en": "to compare; more {adj.} than {noun}",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 310,
+  "hanzi": "笔",
+  "pinyin": "bǐ",
+  "en": "writing brush; writing implement; brushstroke; stroke",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 311,
+  "hanzi": "别",
+  "pinyin": "bié",
+  "en": "do not",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 312,
+  "hanzi": "不错",
+  "pinyin": "búcuò",
+  "en": "not bad; correct",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 313,
+  "hanzi": "不好意思",
+  "pinyin": "bù hǎoyìsi",
+  "en": "sorry; embarrassed",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 314,
+  "hanzi": "长",
+  "pinyin": "cháng",
+  "en": "long; length",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 315,
+  "hanzi": "车站",
+  "pinyin": "chēzhàn",
+  "en": "rail station; bus stop",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 316,
+  "hanzi": "出",
+  "pinyin": "chū",
+  "en": "to go out; to come out; to arise; to occur",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 317,
+  "hanzi": "出国",
+  "pinyin": "chūguó",
+  "en": "to go abroad; to leave the country",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 318,
+  "hanzi": "出来",
+  "pinyin": "chūlái",
+  "en": "to come out; to appear",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 319,
+  "hanzi": "出门",
+  "pinyin": "chūmén",
+  "en": "to go out; to leave home",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 320,
+  "hanzi": "出去",
+  "pinyin": "chūqù",
+  "en": "to go out",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 321,
+  "hanzi": "床",
+  "pinyin": "chuáng",
+  "en": "bed; couch; bed; bottom",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 322,
+  "hanzi": "词",
+  "pinyin": "cí",
+  "en": "word; statement; speech; lyrics",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 323,
+  "hanzi": "次",
+  "pinyin": "cì",
+  "en": "time (occurrence)",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 324,
+  "hanzi": "从",
+  "pinyin": "cóng",
+  "en": "from; through; via; to follow",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 325,
+  "hanzi": "从小",
+  "pinyin": "cóngxiǎo",
+  "en": "from childhood; from a young age",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 326,
+  "hanzi": "错",
+  "pinyin": "cuò",
+  "en": "mistake; wrong",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 327,
+  "hanzi": "打",
+  "pinyin": "dǎ",
+  "en": "to hit; to strike; to fight",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 328,
+  "hanzi": "打车",
+  "pinyin": "dǎchē",
+  "en": "to take a taxi; to hitch a lift",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 329,
+  "hanzi": "打开",
+  "pinyin": "dǎkāi",
+  "en": "to open; to show",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 330,
+  "hanzi": "但",
+  "pinyin": "dàn",
+  "en": "but; yet; however; still; merely; only; just",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 331,
+  "hanzi": "但是",
+  "pinyin": "dànshì",
+  "en": "but; however",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 332,
+  "hanzi": "得",
+  "pinyin": "de",
+  "en": "particle introducing a complement",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 333,
+  "hanzi": "地",
+  "pinyin": "de",
+  "en": "particle linking an adverbial to a verb",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 334,
+  "hanzi": "等",
+  "pinyin": "děng",
+  "en": "to wait for; to await; by the time; when; till",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 335,
+  "hanzi": "地铁",
+  "pinyin": "dìtiě",
+  "en": "underground railway; subway; subway train",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 336,
+  "hanzi": "点",
+  "pinyin": "diǎn",
+  "en": "to order; to select",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 337,
+  "hanzi": "懂",
+  "pinyin": "dǒng",
+  "en": "to understand; to comprehend",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 338,
+  "hanzi": "动",
+  "pinyin": "dòng",
+  "en": "to move; to set in movement",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 339,
+  "hanzi": "饭馆",
+  "pinyin": "fànguǎn",
+  "en": "restaurant",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 340,
+  "hanzi": "飞",
+  "pinyin": "fēi",
+  "en": "to fly",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 341,
+  "hanzi": "高",
+  "pinyin": "gāo",
+  "en": "high; tall",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 342,
+  "hanzi": "高中",
+  "pinyin": "gāozhōng",
+  "en": "senior high school",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 343,
+  "hanzi": "告诉",
+  "pinyin": "gàosu",
+  "en": "to tell; to inform; to let know",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 344,
+  "hanzi": "个子",
+  "pinyin": "gèzi",
+  "en": "stature; height; size; bundle of cereal stalks tied together",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 345,
+  "hanzi": "跟",
+  "pinyin": "gēn",
+  "en": "with; to follow",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 346,
+  "hanzi": "公交车",
+  "pinyin": "gōngjiāochē",
+  "en": "public transport vehicle; town bus",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 347,
+  "hanzi": "过",
+  "pinyin": "guò",
+  "en": "to pass; to cross; to spend (time)",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 348,
+  "hanzi": "过来",
+  "pinyin": "guòlái",
+  "en": "to come over; to manage",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 349,
+  "hanzi": "过年",
+  "pinyin": "guònián",
+  "en": "to celebrate the Chinese New Year",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 350,
+  "hanzi": "过去",
+  "pinyin": "guòqù",
+  "en": "to go over; to go past",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 351,
+  "hanzi": "过",
+  "pinyin": "guo",
+  "en": "particle for past experience",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 352,
+  "hanzi": "还是",
+  "pinyin": "háishi",
+  "en": "or (in questions); still",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 353,
+  "hanzi": "黑色",
+  "pinyin": "hēisè",
+  "en": "black",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 354,
+  "hanzi": "红茶",
+  "pinyin": "hóngchá",
+  "en": "black tea",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 355,
+  "hanzi": "红色",
+  "pinyin": "hóngsè",
+  "en": "red; revolutionary",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 356,
+  "hanzi": "后面",
+  "pinyin": "hòumiàn",
+  "en": "the back; the rear; the last bit; behind; near the end; at the back",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 357,
+  "hanzi": "花",
+  "pinyin": "huā",
+  "en": "flower; blossom",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 358,
+  "hanzi": "花",
+  "pinyin": "huā",
+  "en": "to spend (money or time)",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 359,
+  "hanzi": "画",
+  "pinyin": "huà",
+  "en": "to draw; to paint; picture; painting",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 360,
+  "hanzi": "坏",
+  "pinyin": "huài",
+  "en": "bad; spoiled",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 361,
+  "hanzi": "回来",
+  "pinyin": "huílái",
+  "en": "to return; to come back",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 362,
+  "hanzi": "回去",
+  "pinyin": "huíqù",
+  "en": "to return; to go back",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 363,
+  "hanzi": "机场",
+  "pinyin": "jīchǎng",
+  "en": "airport",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 364,
+  "hanzi": "机票",
+  "pinyin": "jīpiào",
+  "en": "plane ticket; airline ticket",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 365,
+  "hanzi": "记得",
+  "pinyin": "jìde",
+  "en": "to remember",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 366,
+  "hanzi": "间",
+  "pinyin": "jiān",
+  "en": "classifier for rooms",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 367,
+  "hanzi": "教",
+  "pinyin": "jiāo",
+  "en": "to teach; to instruct",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 368,
+  "hanzi": "教室",
+  "pinyin": "jiàoshì",
+  "en": "classroom",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 369,
+  "hanzi": "介绍",
+  "pinyin": "jièshào",
+  "en": "to introduce; to give a presentation",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 370,
+  "hanzi": "进",
+  "pinyin": "jìn",
+  "en": "to enter",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 371,
+  "hanzi": "近",
+  "pinyin": "jìn",
+  "en": "near; close to",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 372,
+  "hanzi": "进来",
+  "pinyin": "jìnlái",
+  "en": "to come in",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 373,
+  "hanzi": "进去",
+  "pinyin": "jìnqù",
+  "en": "to go in",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 374,
+  "hanzi": "经常",
+  "pinyin": "jīngcháng",
+  "en": "frequently; constantly; regularly; often; day-to-day; everyday; daily",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 375,
+  "hanzi": "酒店",
+  "pinyin": "jiǔdiàn",
+  "en": "hotel",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 376,
+  "hanzi": "就",
+  "pinyin": "jiù",
+  "en": "in that case; then; as soon as; immediately after",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 377,
+  "hanzi": "咖啡",
+  "pinyin": "kāfēi",
+  "en": "coffee",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 378,
+  "hanzi": "开始",
+  "pinyin": "kāishǐ",
+  "en": "to begin; to start; beginning; start",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 379,
+  "hanzi": "开学",
+  "pinyin": "kāixué",
+  "en": "to start school; to begin",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 380,
+  "hanzi": "考",
+  "pinyin": "kǎo",
+  "en": "to test; to take an exam",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 381,
+  "hanzi": "考试",
+  "pinyin": "kǎoshì",
+  "en": "to take an exam; exam",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 382,
+  "hanzi": "可能",
+  "pinyin": "kěnéng",
+  "en": "might; possible",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 383,
+  "hanzi": "裤子",
+  "pinyin": "kùzi",
+  "en": "trousers; pants",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 384,
+  "hanzi": "快",
+  "pinyin": "kuài",
+  "en": "rapid; quick",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 385,
+  "hanzi": "快乐",
+  "pinyin": "kuàilè",
+  "en": "happy; joyful",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 386,
+  "hanzi": "快要",
+  "pinyin": "kuàiyào",
+  "en": "nearly at the point of; about to",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 387,
+  "hanzi": "篮球",
+  "pinyin": "lánqiú",
+  "en": "basketball",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 388,
+  "hanzi": "累",
+  "pinyin": "lèi",
+  "en": "tired; weary",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 389,
+  "hanzi": "离",
+  "pinyin": "lí",
+  "en": "away from; distance from",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 390,
+  "hanzi": "里面",
+  "pinyin": "lǐmiàn",
+  "en": "inside; interior",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 391,
+  "hanzi": "楼",
+  "pinyin": "lóu",
+  "en": "building; floor",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 392,
+  "hanzi": "路",
+  "pinyin": "lù",
+  "en": "road; journey",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 393,
+  "hanzi": "路上",
+  "pinyin": "lùshang",
+  "en": "on the road; on the way; en route",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 394,
+  "hanzi": "旅游",
+  "pinyin": "lǚyóu",
+  "en": "to travel; tourism",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 395,
+  "hanzi": "绿茶",
+  "pinyin": "lǜchá",
+  "en": "green tea",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 396,
+  "hanzi": "绿色",
+  "pinyin": "lǜsè",
+  "en": "green",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 397,
+  "hanzi": "慢",
+  "pinyin": "màn",
+  "en": "slow",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 398,
+  "hanzi": "没意思",
+  "pinyin": "méi yìsi",
+  "en": "boring; of no interest",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 399,
+  "hanzi": "每",
+  "pinyin": "měi",
+  "en": "each; every",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 400,
+  "hanzi": "门",
+  "pinyin": "mén",
+  "en": "gate; door; doorway; gateway; opening; valve; switch; other door-like or gate-like structure",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 401,
+  "hanzi": "门口",
+  "pinyin": "ménkǒu",
+  "en": "doorway; gate",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 402,
+  "hanzi": "门票",
+  "pinyin": "ménpiào",
+  "en": "ticket",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 403,
+  "hanzi": "面",
+  "pinyin": "miàn",
+  "en": "face; surface; side",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 404,
+  "hanzi": "名",
+  "pinyin": "míng",
+  "en": "name; classifier for people",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 405,
+  "hanzi": "拿",
+  "pinyin": "ná",
+  "en": "to hold; to seize",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 406,
+  "hanzi": "那么",
+  "pinyin": "nàme",
+  "en": "like that; in that way; to that extent; ... or so; about ...",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 407,
+  "hanzi": "那样",
+  "pinyin": "nàyàng",
+  "en": "that kind; that sort",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 408,
+  "hanzi": "奶茶",
+  "pinyin": "nǎichá",
+  "en": "milk tea",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 409,
+  "hanzi": "奶奶",
+  "pinyin": "nǎinai",
+  "en": "paternal grandmother",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 410,
+  "hanzi": "男孩儿",
+  "pinyin": "nánháir",
+  "en": "boy",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 411,
+  "hanzi": "鸟",
+  "pinyin": "niǎo",
+  "en": "bird; \"bird\" radical in Chinese characters",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 412,
+  "hanzi": "女孩儿",
+  "pinyin": "nǚháir",
+  "en": "girl",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 413,
+  "hanzi": "旁边",
+  "pinyin": "pángbiān",
+  "en": "side; adjacent place",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 414,
+  "hanzi": "跑",
+  "pinyin": "pǎo",
+  "en": "to run; to run away",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 415,
+  "hanzi": "跑步",
+  "pinyin": "pǎobù",
+  "en": "to run; to jog",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 416,
+  "hanzi": "票",
+  "pinyin": "piào",
+  "en": "ticket; ballot",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 417,
+  "hanzi": "妻子",
+  "pinyin": "qīzi",
+  "en": "wife",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 418,
+  "hanzi": "起来",
+  "pinyin": "qǐlái",
+  "en": "to stand up; to get up; also pr.",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 419,
+  "hanzi": "前面",
+  "pinyin": "qiánmiàn",
+  "en": "ahead; in front",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 420,
+  "hanzi": "晴",
+  "pinyin": "qíng",
+  "en": "clear; fine",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 421,
+  "hanzi": "球",
+  "pinyin": "qiú",
+  "en": "ball; sphere",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 422,
+  "hanzi": "让",
+  "pinyin": "ràng",
+  "en": "to let; to ask someone to",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 423,
+  "hanzi": "肉",
+  "pinyin": "ròu",
+  "en": "meat; flesh",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 424,
+  "hanzi": "商场",
+  "pinyin": "shāngchǎng",
+  "en": "shopping mall; shopping center",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 425,
+  "hanzi": "上来",
+  "pinyin": "shànglái",
+  "en": "to come up; to approach",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 426,
+  "hanzi": "上面",
+  "pinyin": "shàngmiàn",
+  "en": "on top of; above-mentioned",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 427,
+  "hanzi": "上去",
+  "pinyin": "shàngqù",
+  "en": "to go up",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 428,
+  "hanzi": "上网",
+  "pinyin": "shàngwǎng",
+  "en": "to go online; to connect to the Internet",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 429,
+  "hanzi": "身体",
+  "pinyin": "shēntǐ",
+  "en": "the body; one's health",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 430,
+  "hanzi": "生日",
+  "pinyin": "shēngrì",
+  "en": "birthday",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 431,
+  "hanzi": "时",
+  "pinyin": "shí",
+  "en": "o'clock; time",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 432,
+  "hanzi": "事情",
+  "pinyin": "shìqing",
+  "en": "affair; matter; thing; business",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 433,
+  "hanzi": "手",
+  "pinyin": "shǒu",
+  "en": "hand; to hold",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 434,
+  "hanzi": "手表",
+  "pinyin": "shǒubiǎo",
+  "en": "wristwatch",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 435,
+  "hanzi": "书包",
+  "pinyin": "shūbāo",
+  "en": "schoolbag; satchel",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 436,
+  "hanzi": "舒服",
+  "pinyin": "shūfu",
+  "en": "comfortable; feeling well",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 437,
+  "hanzi": "送",
+  "pinyin": "sòng",
+  "en": "to send; to deliver; to transmit; to give",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 438,
+  "hanzi": "虽然",
+  "pinyin": "suīrán",
+  "en": "although; even though",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 439,
+  "hanzi": "所以",
+  "pinyin": "suǒyǐ",
+  "en": "therefore; as a result",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 440,
+  "hanzi": "疼",
+  "pinyin": "téng",
+  "en": "hurts; sore; to love dearly",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 441,
+  "hanzi": "踢",
+  "pinyin": "tī",
+  "en": "to kick; to play",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 442,
+  "hanzi": "题",
+  "pinyin": "tí",
+  "en": "topic; problem for discussion",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 443,
+  "hanzi": "条",
+  "pinyin": "tiáo",
+  "en": "classifier for long, thin objects",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 444,
+  "hanzi": "跳舞",
+  "pinyin": "tiàowǔ",
+  "en": "to dance",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 445,
+  "hanzi": "头",
+  "pinyin": "tóu",
+  "en": "head; hair style",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 446,
+  "hanzi": "外国",
+  "pinyin": "wàiguó",
+  "en": "foreign country",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 447,
+  "hanzi": "外面",
+  "pinyin": "wàimiàn",
+  "en": "outside; surface",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 448,
+  "hanzi": "完",
+  "pinyin": "wán",
+  "en": "to finish; to be over",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 449,
+  "hanzi": "万",
+  "pinyin": "wàn",
+  "en": "ten thousand; a great number",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 450,
+  "hanzi": "往",
+  "pinyin": "wǎng",
+  "en": "to go; to",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 451,
+  "hanzi": "网上",
+  "pinyin": "wǎngshang",
+  "en": "online",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 452,
+  "hanzi": "忘",
+  "pinyin": "wàng",
+  "en": "to forget; to overlook",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 453,
+  "hanzi": "位",
+  "pinyin": "wèi",
+  "en": "polite classifier for people",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 454,
+  "hanzi": "为什么",
+  "pinyin": "wèi shénme",
+  "en": "why?; for what reason?",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 455,
+  "hanzi": "希望",
+  "pinyin": "xīwàng",
+  "en": "to hope; a hope; a wish",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 456,
+  "hanzi": "洗",
+  "pinyin": "xǐ",
+  "en": "to wash; to bathe; to develop",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 457,
+  "hanzi": "洗手间",
+  "pinyin": "xǐshǒujiān",
+  "en": "toilet; lavatory",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 458,
+  "hanzi": "下来",
+  "pinyin": "xiàlái",
+  "en": "to come down; to be harvested",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 459,
+  "hanzi": "下面",
+  "pinyin": "xiàmiàn",
+  "en": "below; underneath",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 460,
+  "hanzi": "下去",
+  "pinyin": "xiàqù",
+  "en": "to go down; to descend",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 461,
+  "hanzi": "小孩儿",
+  "pinyin": "xiǎoháir",
+  "en": "child",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 462,
+  "hanzi": "小时候",
+  "pinyin": "xiǎoshíhou",
+  "en": "in one's childhood",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 463,
+  "hanzi": "笑",
+  "pinyin": "xiào",
+  "en": "to laugh; to smile; to laugh at",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 464,
+  "hanzi": "姓",
+  "pinyin": "xìng",
+  "en": "family name; surname; to be surnamed ...",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 465,
+  "hanzi": "姓名",
+  "pinyin": "xìngmíng",
+  "en": "surname and given name; full name",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 466,
+  "hanzi": "颜色",
+  "pinyin": "yánsè",
+  "en": "color; countenance",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 467,
+  "hanzi": "眼睛",
+  "pinyin": "yǎnjing",
+  "en": "eye",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 468,
+  "hanzi": "药",
+  "pinyin": "yào",
+  "en": "medicine; drug",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 469,
+  "hanzi": "药店",
+  "pinyin": "yàodiàn",
+  "en": "pharmacy; drugstore",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 470,
+  "hanzi": "爷爷",
+  "pinyin": "yéye",
+  "en": "paternal grandfather; grandpa",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 471,
+  "hanzi": "一会儿",
+  "pinyin": "yíhuìr",
+  "en": "a moment; a while",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 472,
+  "hanzi": "已经",
+  "pinyin": "yǐjīng",
+  "en": "already",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 473,
+  "hanzi": "一起",
+  "pinyin": "yìqǐ",
+  "en": "the same place; together; in company",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 474,
+  "hanzi": "意思",
+  "pinyin": "yìsi",
+  "en": "meaning; idea",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 475,
+  "hanzi": "阴",
+  "pinyin": "yīn",
+  "en": "overcast; cloudy",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 476,
+  "hanzi": "因为",
+  "pinyin": "yīnwèi",
+  "en": "because; owing to; on account of",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 477,
+  "hanzi": "游",
+  "pinyin": "yóu",
+  "en": "to swim",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 478,
+  "hanzi": "游泳",
+  "pinyin": "yóuyǒng",
+  "en": "swimming; to swim",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 479,
+  "hanzi": "有意思",
+  "pinyin": "yǒu yìsi",
+  "en": "interesting; meaningful",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 480,
+  "hanzi": "有时",
+  "pinyin": "yǒushí",
+  "en": "sometimes; now and then",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 481,
+  "hanzi": "右",
+  "pinyin": "yòu",
+  "en": "right; right-hand side; right of center",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 482,
+  "hanzi": "右边",
+  "pinyin": "yòubian",
+  "en": "right side; right, to the right",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 483,
+  "hanzi": "鱼",
+  "pinyin": "yú",
+  "en": "fish; used in the names of various aquatic animals that are not fish",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 484,
+  "hanzi": "远",
+  "pinyin": "yuǎn",
+  "en": "far; distant",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 485,
+  "hanzi": "运动",
+  "pinyin": "yùndòng",
+  "en": "exercise; sport",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 486,
+  "hanzi": "站",
+  "pinyin": "zhàn",
+  "en": "to stand",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 487,
+  "hanzi": "丈夫",
+  "pinyin": "zhàngfu",
+  "en": "husband",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 488,
+  "hanzi": "这么",
+  "pinyin": "zhème",
+  "en": "so much; this much",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 489,
+  "hanzi": "这样",
+  "pinyin": "zhèyàng",
+  "en": "this way; like this; so; this kind of; such",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 490,
+  "hanzi": "着",
+  "pinyin": "zhe",
+  "en": "aspect particle indicating action in progress or ongoing state",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 491,
+  "hanzi": "正",
+  "pinyin": "zhèng",
+  "en": "just; exactly; in the process of",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 492,
+  "hanzi": "周",
+  "pinyin": "zhōu",
+  "en": "week",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 493,
+  "hanzi": "准备",
+  "pinyin": "zhǔnbèi",
+  "en": "preparation; to prepare",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 494,
+  "hanzi": "自己",
+  "pinyin": "zìjǐ",
+  "en": "oneself; one's own",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 495,
+  "hanzi": "走",
+  "pinyin": "zǒu",
+  "en": "to walk; to go",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 496,
+  "hanzi": "走路",
+  "pinyin": "zǒulù",
+  "en": "to walk; to go on foot; to leave; to depart",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 497,
+  "hanzi": "足球",
+  "pinyin": "zúqiú",
+  "en": "soccer; football; a soccer ball; a football",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 498,
+  "hanzi": "最",
+  "pinyin": "zuì",
+  "en": "to the highest degree; most ...; -est; best or most extreme example",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 499,
+  "hanzi": "左",
+  "pinyin": "zuǒ",
+  "en": "left",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 500,
+  "hanzi": "左边",
+  "pinyin": "zuǒbian",
+  "en": "left; the left side",
+  "level": 2,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 501,
+  "hanzi": "阿姨",
+  "pinyin": "āyí",
+  "en": "aunt; respectful address for an older woman",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 502,
+  "hanzi": "矮",
+  "pinyin": "ǎi",
+  "en": "short; low",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 503,
+  "hanzi": "爱人",
+  "pinyin": "àiren",
+  "en": "spouse",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 504,
+  "hanzi": "安静",
+  "pinyin": "ānjìng",
+  "en": "quiet; peaceful",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 505,
+  "hanzi": "安全",
+  "pinyin": "ānquán",
+  "en": "safe; secure; safety; security",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 506,
+  "hanzi": "把",
+  "pinyin": "bǎ",
+  "en": "object-marking preposition; classifier for handled objects",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 507,
+  "hanzi": "搬",
+  "pinyin": "bān",
+  "en": "to move; to carry",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 508,
+  "hanzi": "班级",
+  "pinyin": "bānjí",
+  "en": "class; grade",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 509,
+  "hanzi": "搬家",
+  "pinyin": "bānjiā",
+  "en": "to move house",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 510,
+  "hanzi": "办",
+  "pinyin": "bàn",
+  "en": "to handle; to arrange",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 511,
+  "hanzi": "办法",
+  "pinyin": "bànfǎ",
+  "en": "method; solution",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 512,
+  "hanzi": "办公室",
+  "pinyin": "bàngōngshì",
+  "en": "office; business premises",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 513,
+  "hanzi": "半天",
+  "pinyin": "bàntiān",
+  "en": "half of the day; a long time",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 514,
+  "hanzi": "帮助",
+  "pinyin": "bāngzhù",
+  "en": "assistance; aid; to help; to assist",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 515,
+  "hanzi": "饱",
+  "pinyin": "bǎo",
+  "en": "full (after eating)",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 516,
+  "hanzi": "报纸",
+  "pinyin": "bàozhǐ",
+  "en": "newspaper; newsprint",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 517,
+  "hanzi": "北",
+  "pinyin": "běi",
+  "en": "north",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 518,
+  "hanzi": "北方",
+  "pinyin": "běifāng",
+  "en": "the north; northern region",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 519,
+  "hanzi": "被",
+  "pinyin": "bèi",
+  "en": "passive marker",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 520,
+  "hanzi": "笔记",
+  "pinyin": "bǐjì",
+  "en": "to take down; notes",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 521,
+  "hanzi": "比较",
+  "pinyin": "bǐjiào",
+  "en": "relatively; rather; to compare",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 522,
+  "hanzi": "笔记本",
+  "pinyin": "bǐjìběn",
+  "en": "notebook; laptop",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 523,
+  "hanzi": "比如",
+  "pinyin": "bǐrú",
+  "en": "for example",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 524,
+  "hanzi": "比赛",
+  "pinyin": "bǐsài",
+  "en": "competition; match",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 525,
+  "hanzi": "必须",
+  "pinyin": "bìxū",
+  "en": "must; to have to",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 526,
+  "hanzi": "变",
+  "pinyin": "biàn",
+  "en": "to change; to become different",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 527,
+  "hanzi": "遍",
+  "pinyin": "biàn",
+  "en": "classifier for complete repetitions",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 528,
+  "hanzi": "变成",
+  "pinyin": "biànchéng",
+  "en": "to change into; to turn into",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 529,
+  "hanzi": "变化",
+  "pinyin": "biànhuà",
+  "en": "to change; to vary; change; variation",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 530,
+  "hanzi": "表演",
+  "pinyin": "biǎoyǎn",
+  "en": "to perform; performance",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 531,
+  "hanzi": "别的",
+  "pinyin": "biéde",
+  "en": "else; other",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 532,
+  "hanzi": "别人",
+  "pinyin": "biérén",
+  "en": "other people; others; other person",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 533,
+  "hanzi": "宾馆",
+  "pinyin": "bīnguǎn",
+  "en": "hotel; guesthouse",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 534,
+  "hanzi": "冰",
+  "pinyin": "bīng",
+  "en": "ice; to chill sth",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 535,
+  "hanzi": "冰激凌",
+  "pinyin": "bīngjīlíng",
+  "en": "ice cream",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 536,
+  "hanzi": "冰箱",
+  "pinyin": "bīngxiāng",
+  "en": "refrigerator; icebox",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 537,
+  "hanzi": "病人",
+  "pinyin": "bìngrén",
+  "en": "sick person; patient",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 538,
+  "hanzi": "不但",
+  "pinyin": "búdàn",
+  "en": "not only",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 539,
+  "hanzi": "不见",
+  "pinyin": "bújiàn",
+  "en": "not to see; not to meet",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 540,
+  "hanzi": "不用",
+  "pinyin": "búyòng",
+  "en": "need not",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 541,
+  "hanzi": "不同",
+  "pinyin": "bù tóng",
+  "en": "different; distinct",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 542,
+  "hanzi": "不久",
+  "pinyin": "bùjiǔ",
+  "en": "not long; before too long",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 543,
+  "hanzi": "不行",
+  "pinyin": "bùxíng",
+  "en": "won't do; be out of the question",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 544,
+  "hanzi": "才",
+  "pinyin": "cái",
+  "en": "only; not until; just",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 545,
+  "hanzi": "菜单",
+  "pinyin": "càidān",
+  "en": "menu",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 546,
+  "hanzi": "参加",
+  "pinyin": "cānjiā",
+  "en": "to participate; to take part; to join",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 547,
+  "hanzi": "草",
+  "pinyin": "cǎo",
+  "en": "grass; straw",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 548,
+  "hanzi": "草地",
+  "pinyin": "cǎodì",
+  "en": "lawn; meadow",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 549,
+  "hanzi": "层",
+  "pinyin": "céng",
+  "en": "floor; layer",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 550,
+  "hanzi": "查",
+  "pinyin": "chá",
+  "en": "to research; to check",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 551,
+  "hanzi": "差",
+  "pinyin": "chà",
+  "en": "poor; short of; difference",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 552,
+  "hanzi": "差不多",
+  "pinyin": "chàbuduō",
+  "en": "almost; nearly",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 553,
+  "hanzi": "尝",
+  "pinyin": "cháng",
+  "en": "to taste; to try; to experience",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 554,
+  "hanzi": "常",
+  "pinyin": "cháng",
+  "en": "often",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 555,
+  "hanzi": "常见",
+  "pinyin": "cháng jiàn",
+  "en": "commonly seen; common",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 556,
+  "hanzi": "常用",
+  "pinyin": "cháng yòng",
+  "en": "in common usage",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 557,
+  "hanzi": "常常",
+  "pinyin": "chángcháng",
+  "en": "frequently; often",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 558,
+  "hanzi": "衬衫",
+  "pinyin": "chènshān",
+  "en": "shirt; blouse",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 559,
+  "hanzi": "成绩",
+  "pinyin": "chéngjì",
+  "en": "grade; result; achievement",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 560,
+  "hanzi": "城市",
+  "pinyin": "chéngshì",
+  "en": "city; town",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 561,
+  "hanzi": "迟到",
+  "pinyin": "chídào",
+  "en": "to arrive late",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 562,
+  "hanzi": "出发",
+  "pinyin": "chūfā",
+  "en": "to set off; to start; to proceed from",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 563,
+  "hanzi": "出生",
+  "pinyin": "chūshēng",
+  "en": "to be born",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 564,
+  "hanzi": "出院",
+  "pinyin": "chūyuàn",
+  "en": "to leave hospital; to be discharged from hospital",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 565,
+  "hanzi": "初中",
+  "pinyin": "chūzhōng",
+  "en": "junior high school",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 566,
+  "hanzi": "除了",
+  "pinyin": "chúle",
+  "en": "apart from; besides; in addition to",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 567,
+  "hanzi": "船",
+  "pinyin": "chuán",
+  "en": "boat; vessel",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 568,
+  "hanzi": "春天",
+  "pinyin": "chūntiān",
+  "en": "spring",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 569,
+  "hanzi": "词典",
+  "pinyin": "cídiǎn",
+  "en": "dictionary",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 570,
+  "hanzi": "聪明",
+  "pinyin": "cōngmíng",
+  "en": "clever; intelligent",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 571,
+  "hanzi": "打扫",
+  "pinyin": "dǎsǎo",
+  "en": "to clean; to sweep",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 572,
+  "hanzi": "打算",
+  "pinyin": "dǎsuàn",
+  "en": "to plan; to intend",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 573,
+  "hanzi": "大概",
+  "pinyin": "dàgài",
+  "en": "roughly; probably",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 574,
+  "hanzi": "大人",
+  "pinyin": "dàren",
+  "en": "adult; grownup",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 575,
+  "hanzi": "大小",
+  "pinyin": "dàxiǎo",
+  "en": "large and small; size",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 576,
+  "hanzi": "大熊猫",
+  "pinyin": "dàxióngmāo",
+  "en": "giant panda",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 577,
+  "hanzi": "大衣",
+  "pinyin": "dàyī",
+  "en": "overcoat; topcoat",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 578,
+  "hanzi": "带",
+  "pinyin": "dài",
+  "en": "to bring; to take; belt",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 579,
+  "hanzi": "担心",
+  "pinyin": "dānxīn",
+  "en": "anxious; worried",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 580,
+  "hanzi": "蛋糕",
+  "pinyin": "dàngāo",
+  "en": "cake",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 581,
+  "hanzi": "当然",
+  "pinyin": "dāngrán",
+  "en": "of course",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 582,
+  "hanzi": "到处",
+  "pinyin": "dàochù",
+  "en": "everywhere",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 583,
+  "hanzi": "得",
+  "pinyin": "dé",
+  "en": "to obtain; to get",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 584,
+  "hanzi": "得到",
+  "pinyin": "dédào",
+  "en": "to get; to obtain; to receive",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 585,
+  "hanzi": "得分",
+  "pinyin": "défēn",
+  "en": "to score a point; score; rating; grade",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 586,
+  "hanzi": "的话",
+  "pinyin": "dehuà",
+  "en": "if",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 587,
+  "hanzi": "得",
+  "pinyin": "děi",
+  "en": "to have to; must",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 588,
+  "hanzi": "灯",
+  "pinyin": "dēng",
+  "en": "lamp; light",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 589,
+  "hanzi": "地",
+  "pinyin": "dì",
+  "en": "ground; land",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 590,
+  "hanzi": "地点",
+  "pinyin": "dìdiǎn",
+  "en": "place; site",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 591,
+  "hanzi": "地方",
+  "pinyin": "dìfang",
+  "en": "place; location; area; space; territory; aspect; part",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 592,
+  "hanzi": "地图",
+  "pinyin": "dìtú",
+  "en": "map",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 593,
+  "hanzi": "电",
+  "pinyin": "diàn",
+  "en": "electricity",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 594,
+  "hanzi": "电梯",
+  "pinyin": "diàntī",
+  "en": "elevator; escalator",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 595,
+  "hanzi": "电子书",
+  "pinyin": "diànzǐshū",
+  "en": "electronic book; e-book",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 596,
+  "hanzi": "丢",
+  "pinyin": "diū",
+  "en": "to lose; to put aside",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 597,
+  "hanzi": "东",
+  "pinyin": "dōng",
+  "en": "east; host",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 598,
+  "hanzi": "东北",
+  "pinyin": "dōngběi",
+  "en": "northeast",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 599,
+  "hanzi": "东方",
+  "pinyin": "dōngfāng",
+  "en": "east",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 600,
+  "hanzi": "东南",
+  "pinyin": "dōngnán",
+  "en": "southeast",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 601,
+  "hanzi": "冬天",
+  "pinyin": "dōngtiān",
+  "en": "winter",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 602,
+  "hanzi": "懂得",
+  "pinyin": "dǒngde",
+  "en": "to understand; to know; to comprehend",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 603,
+  "hanzi": "动物",
+  "pinyin": "dòngwù",
+  "en": "animal",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 604,
+  "hanzi": "动物园",
+  "pinyin": "dòngwùyuán",
+  "en": "zoo",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 605,
+  "hanzi": "短",
+  "pinyin": "duǎn",
+  "en": "short; brief",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 606,
+  "hanzi": "短裤",
+  "pinyin": "duǎnkù",
+  "en": "short pants; shorts",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 607,
+  "hanzi": "段",
+  "pinyin": "duàn",
+  "en": "paragraph; section",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 608,
+  "hanzi": "锻炼",
+  "pinyin": "duànliàn",
+  "en": "to exercise; to train",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 609,
+  "hanzi": "对话",
+  "pinyin": "duìhuà",
+  "en": "to talk; dialogue; conversation",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 610,
+  "hanzi": "饿",
+  "pinyin": "è",
+  "en": "hungry; to starve",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 611,
+  "hanzi": "而且",
+  "pinyin": "érqiě",
+  "en": "but also; moreover; in addition; furthermore",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 612,
+  "hanzi": "耳朵",
+  "pinyin": "ěrduo",
+  "en": "ear; handle",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 613,
+  "hanzi": "耳机",
+  "pinyin": "ěrjī",
+  "en": "headphones; earphones",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 614,
+  "hanzi": "发",
+  "pinyin": "fā",
+  "en": "to send; to issue",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 615,
+  "hanzi": "发烧",
+  "pinyin": "fāshāo",
+  "en": "to have a fever",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 616,
+  "hanzi": "发生",
+  "pinyin": "fāshēng",
+  "en": "to happen; to occur; to take place; to arise",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 617,
+  "hanzi": "发现",
+  "pinyin": "fāxiàn",
+  "en": "to notice; to become aware of; to discover; to find; to detect",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 618,
+  "hanzi": "发展",
+  "pinyin": "fāzhǎn",
+  "en": "development; growth",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 619,
+  "hanzi": "方便",
+  "pinyin": "fāngbiàn",
+  "en": "convenient; suitable; to facilitate; to make things easy",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 620,
+  "hanzi": "方便面",
+  "pinyin": "fāngbiànmiàn",
+  "en": "instant noodles",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 621,
+  "hanzi": "方法",
+  "pinyin": "fāngfǎ",
+  "en": "method; way; technique; procedure",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 622,
+  "hanzi": "方向",
+  "pinyin": "fāngxiàng",
+  "en": "direction; orientation",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 623,
+  "hanzi": "房子",
+  "pinyin": "fángzi",
+  "en": "house; building",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 624,
+  "hanzi": "放",
+  "pinyin": "fàng",
+  "en": "to put; to place",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 625,
+  "hanzi": "放假",
+  "pinyin": "fàngjià",
+  "en": "to have a holiday or vacation",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 626,
+  "hanzi": "放心",
+  "pinyin": "fàngxīn",
+  "en": "to feel relieved; to feel reassured",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 627,
+  "hanzi": "放学",
+  "pinyin": "fàngxué",
+  "en": "to dismiss students at the end of the school day",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 628,
+  "hanzi": "分开",
+  "pinyin": "fēnkāi",
+  "en": "to separate; to part",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 629,
+  "hanzi": "风",
+  "pinyin": "fēng",
+  "en": "wind; news",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 630,
+  "hanzi": "封",
+  "pinyin": "fēng",
+  "en": "classifier for letters",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 631,
+  "hanzi": "夫妻",
+  "pinyin": "fūqī",
+  "en": "husband and wife; married couple",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 632,
+  "hanzi": "服务",
+  "pinyin": "fúwù",
+  "en": "to serve; service",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 633,
+  "hanzi": "附近",
+  "pinyin": "fùjìn",
+  "en": "nearby; neighboring; vicinity; neighborhood",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 634,
+  "hanzi": "复习",
+  "pinyin": "fùxí",
+  "en": "to review; revision",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 635,
+  "hanzi": "该",
+  "pinyin": "gāi",
+  "en": "should; ought to",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 636,
+  "hanzi": "干净",
+  "pinyin": "gānjìng",
+  "en": "clean; neat",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 637,
+  "hanzi": "感兴趣",
+  "pinyin": "gǎn xìngqù",
+  "en": "to be interested",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 638,
+  "hanzi": "感到",
+  "pinyin": "gǎndào",
+  "en": "to feel; to sense; to perceive",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 639,
+  "hanzi": "感冒",
+  "pinyin": "gǎnmào",
+  "en": "to catch cold; cold",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 640,
+  "hanzi": "干",
+  "pinyin": "gàn",
+  "en": "to do; to work",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 641,
+  "hanzi": "刚",
+  "pinyin": "gāng",
+  "en": "just; just now",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 642,
+  "hanzi": "刚才",
+  "pinyin": "gāngcái",
+  "en": "just now; a moment ago",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 643,
+  "hanzi": "刚刚",
+  "pinyin": "gānggāng",
+  "en": "just recently; just a moment ago",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 644,
+  "hanzi": "高铁",
+  "pinyin": "gāotiě",
+  "en": "high speed rail",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 645,
+  "hanzi": "根据",
+  "pinyin": "gēnjù",
+  "en": "according to; based on",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 646,
+  "hanzi": "更",
+  "pinyin": "gèng",
+  "en": "more; even more",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 647,
+  "hanzi": "公斤",
+  "pinyin": "gōngjīn",
+  "en": "kilogram",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 648,
+  "hanzi": "公园",
+  "pinyin": "gōngyuán",
+  "en": "park",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 649,
+  "hanzi": "工作日",
+  "pinyin": "gōngzuòrì",
+  "en": "workday; working day",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 650,
+  "hanzi": "故事",
+  "pinyin": "gùshi",
+  "en": "narrative; story; tale",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 651,
+  "hanzi": "刮",
+  "pinyin": "guā",
+  "en": "to blow",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 652,
+  "hanzi": "关",
+  "pinyin": "guān",
+  "en": "to close; to turn off",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 653,
+  "hanzi": "关机",
+  "pinyin": "guānjī",
+  "en": "to switch off a device",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 654,
+  "hanzi": "关系",
+  "pinyin": "guānxì",
+  "en": "relation; relationship; connection; to concern; to involve; to affect",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 655,
+  "hanzi": "关心",
+  "pinyin": "guānxīn",
+  "en": "to be concerned about; to care about",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 656,
+  "hanzi": "关于",
+  "pinyin": "guānyú",
+  "en": "pertaining to; concerning",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 657,
+  "hanzi": "关注",
+  "pinyin": "guānzhù",
+  "en": "to pay attention to; to follow sth closely; to follow; concern; interest; attention",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 658,
+  "hanzi": "国家",
+  "pinyin": "guójiā",
+  "en": "country; nation; state",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 659,
+  "hanzi": "过节",
+  "pinyin": "guòjié",
+  "en": "to celebrate a festival",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 660,
+  "hanzi": "过去",
+  "pinyin": "guòqù",
+  "en": "the past; previously",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 661,
+  "hanzi": "海",
+  "pinyin": "hǎi",
+  "en": "ocean; sea",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 662,
+  "hanzi": "害怕",
+  "pinyin": "hàipà",
+  "en": "to be afraid; to be scared",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 663,
+  "hanzi": "好多",
+  "pinyin": "hǎoduō",
+  "en": "many; quite a lot",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 664,
+  "hanzi": "好久",
+  "pinyin": "hǎojiǔ",
+  "en": "a long time",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 665,
+  "hanzi": "好像",
+  "pinyin": "hǎoxiàng",
+  "en": "as if; to seem like",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 666,
+  "hanzi": "号码",
+  "pinyin": "hàomǎ",
+  "en": "number",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 667,
+  "hanzi": "河",
+  "pinyin": "hé",
+  "en": "river",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 668,
+  "hanzi": "合适",
+  "pinyin": "héshì",
+  "en": "suitable; fitting; appropriate",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 669,
+  "hanzi": "黑板",
+  "pinyin": "hēibǎn",
+  "en": "blackboard",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 670,
+  "hanzi": "红绿灯",
+  "pinyin": "hóng-lǜdēng",
+  "en": "traffic light; traffic signal",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 671,
+  "hanzi": "后来",
+  "pinyin": "hòulái",
+  "en": "afterwards; later; newly arrived",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 672,
+  "hanzi": "后年",
+  "pinyin": "hòunián",
+  "en": "the year after next",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 673,
+  "hanzi": "后天",
+  "pinyin": "hòutiān",
+  "en": "the day after tomorrow",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 674,
+  "hanzi": "护照",
+  "pinyin": "hùzhào",
+  "en": "passport",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 675,
+  "hanzi": "花园",
+  "pinyin": "huāyuán",
+  "en": "garden; park; yard with decorative plants",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 676,
+  "hanzi": "画家",
+  "pinyin": "huàjiā",
+  "en": "painter",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 677,
+  "hanzi": "欢迎",
+  "pinyin": "huānyíng",
+  "en": "to welcome; welcome",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 678,
+  "hanzi": "还",
+  "pinyin": "huán",
+  "en": "to pay back; to return",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 679,
+  "hanzi": "环境",
+  "pinyin": "huánjìng",
+  "en": "environment; circumstances",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 680,
+  "hanzi": "换",
+  "pinyin": "huàn",
+  "en": "to exchange; to change",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 681,
+  "hanzi": "黄色",
+  "pinyin": "huángsè",
+  "en": "yellow",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 682,
+  "hanzi": "回答",
+  "pinyin": "huídá",
+  "en": "to reply; to answer; reply; answer",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 683,
+  "hanzi": "会",
+  "pinyin": "huì",
+  "en": "meeting; gathering",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 684,
+  "hanzi": "会议",
+  "pinyin": "huìyì",
+  "en": "meeting; conference",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 685,
+  "hanzi": "或",
+  "pinyin": "huò",
+  "en": "or",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 686,
+  "hanzi": "或者",
+  "pinyin": "huòzhě",
+  "en": "or; possibly; maybe; perhaps",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 687,
+  "hanzi": "鸡",
+  "pinyin": "jī",
+  "en": "fowl; chicken",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 688,
+  "hanzi": "几乎",
+  "pinyin": "jīhū",
+  "en": "almost; nearly; practically",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 689,
+  "hanzi": "机会",
+  "pinyin": "jīhuì",
+  "en": "opportunity; chance",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 690,
+  "hanzi": "极",
+  "pinyin": "jí",
+  "en": "extremely; pole",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 691,
+  "hanzi": "急",
+  "pinyin": "jí",
+  "en": "urgent; pressing",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 692,
+  "hanzi": "记",
+  "pinyin": "jì",
+  "en": "to remember; to record",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 693,
+  "hanzi": "季",
+  "pinyin": "jì",
+  "en": "season; the last month of a season",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 694,
+  "hanzi": "季节",
+  "pinyin": "jìjié",
+  "en": "season",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 695,
+  "hanzi": "加",
+  "pinyin": "jiā",
+  "en": "to add; plus",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 696,
+  "hanzi": "假期",
+  "pinyin": "jiàqī",
+  "en": "holiday period; vacation",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 697,
+  "hanzi": "坚持",
+  "pinyin": "jiānchí",
+  "en": "to persevere with; to persist in",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 698,
+  "hanzi": "检查",
+  "pinyin": "jiǎnchá",
+  "en": "inspection; to examine",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 699,
+  "hanzi": "简单",
+  "pinyin": "jiǎndān",
+  "en": "simple; not complicated",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 700,
+  "hanzi": "检票",
+  "pinyin": "jiǎnpiào",
+  "en": "to check tickets",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 701,
+  "hanzi": "健康",
+  "pinyin": "jiànkāng",
+  "en": "health; healthy",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 702,
+  "hanzi": "见面",
+  "pinyin": "jiànmiàn",
+  "en": "to meet; to see each other",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 703,
+  "hanzi": "讲",
+  "pinyin": "jiǎng",
+  "en": "to speak; to explain",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 704,
+  "hanzi": "角",
+  "pinyin": "jiǎo",
+  "en": "corner; jiao (0.1 yuan)",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 705,
+  "hanzi": "脚",
+  "pinyin": "jiǎo",
+  "en": "foot; leg",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 706,
+  "hanzi": "接",
+  "pinyin": "jiē",
+  "en": "to receive; to answer",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 707,
+  "hanzi": "街",
+  "pinyin": "jiē",
+  "en": "street",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 708,
+  "hanzi": "节",
+  "pinyin": "jié",
+  "en": "festival; section; classifier for lessons",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 709,
+  "hanzi": "结婚",
+  "pinyin": "jiéhūn",
+  "en": "to marry; to get married",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 710,
+  "hanzi": "节目",
+  "pinyin": "jiémù",
+  "en": "program; show; item; act; segment; number",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 711,
+  "hanzi": "节日",
+  "pinyin": "jiérì",
+  "en": "holiday; festival",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 712,
+  "hanzi": "结束",
+  "pinyin": "jiéshù",
+  "en": "to end; to finish; to conclude",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 713,
+  "hanzi": "解决",
+  "pinyin": "jiějué",
+  "en": "to solve; to resolve",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 714,
+  "hanzi": "姐妹",
+  "pinyin": "jiěmèi",
+  "en": "sisters; siblings",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 715,
+  "hanzi": "借",
+  "pinyin": "jiè",
+  "en": "to borrow; to lend",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 716,
+  "hanzi": "斤",
+  "pinyin": "jīn",
+  "en": "catty; weight equal to 500 g",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 717,
+  "hanzi": "经过",
+  "pinyin": "jīngguò",
+  "en": "to pass; to go through",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 718,
+  "hanzi": "经理",
+  "pinyin": "jīnglǐ",
+  "en": "manager; director",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 719,
+  "hanzi": "久",
+  "pinyin": "jiǔ",
+  "en": "long",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 720,
+  "hanzi": "酒",
+  "pinyin": "jiǔ",
+  "en": "wine; liquor",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 721,
+  "hanzi": "旧",
+  "pinyin": "jiù",
+  "en": "old; opposite: new",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 722,
+  "hanzi": "句",
+  "pinyin": "jù",
+  "en": "sentence; clause",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 723,
+  "hanzi": "句子",
+  "pinyin": "jùzi",
+  "en": "sentence",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 724,
+  "hanzi": "决定",
+  "pinyin": "juédìng",
+  "en": "to decide; to determine; to make up one's mind; decision",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 725,
+  "hanzi": "卡",
+  "pinyin": "kǎ",
+  "en": "card",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 726,
+  "hanzi": "开花",
+  "pinyin": "kāihuā",
+  "en": "to bloom; to blossom; to flower; to burst; to split open",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 727,
+  "hanzi": "开会",
+  "pinyin": "kāihuì",
+  "en": "to hold or attend a meeting",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 728,
+  "hanzi": "开机",
+  "pinyin": "kāijī",
+  "en": "to start an engine; to boot up",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 729,
+  "hanzi": "开心",
+  "pinyin": "kāixīn",
+  "en": "to feel happy; to rejoice",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 730,
+  "hanzi": "看来",
+  "pinyin": "kànlái",
+  "en": "apparently; it seems that",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 731,
+  "hanzi": "可",
+  "pinyin": "kě",
+  "en": "can; may; indeed (for emphasis)",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 732,
+  "hanzi": "渴",
+  "pinyin": "kě",
+  "en": "thirsty",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 733,
+  "hanzi": "可爱",
+  "pinyin": "kě’ài",
+  "en": "adorable; cute",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 734,
+  "hanzi": "可是",
+  "pinyin": "kěshì",
+  "en": "but; however; indeed",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 735,
+  "hanzi": "刻",
+  "pinyin": "kè",
+  "en": "quarter of an hour; to carve",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 736,
+  "hanzi": "课本",
+  "pinyin": "kèběn",
+  "en": "textbook",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 737,
+  "hanzi": "客人",
+  "pinyin": "kèrén",
+  "en": "visitor; guest; customer",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 738,
+  "hanzi": "课文",
+  "pinyin": "kèwén",
+  "en": "text",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 739,
+  "hanzi": "空调",
+  "pinyin": "kōngtiáo",
+  "en": "air conditioning; air conditioner",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 740,
+  "hanzi": "哭",
+  "pinyin": "kū",
+  "en": "to cry; to weep",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 741,
+  "hanzi": "筷子",
+  "pinyin": "kuàizi",
+  "en": "chopsticks",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 742,
+  "hanzi": "矿泉水",
+  "pinyin": "kuàngquánshuǐ",
+  "en": "mineral water",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 743,
+  "hanzi": "来自",
+  "pinyin": "láizì",
+  "en": "to come from",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 744,
+  "hanzi": "蓝",
+  "pinyin": "lán",
+  "en": "blue",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 745,
+  "hanzi": "老",
+  "pinyin": "lǎo",
+  "en": "old",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 746,
+  "hanzi": "老人",
+  "pinyin": "lǎorén",
+  "en": "old man or woman; the elderly",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 747,
+  "hanzi": "离开",
+  "pinyin": "líkāi",
+  "en": "to depart; to leave",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 748,
+  "hanzi": "礼物",
+  "pinyin": "lǐwù",
+  "en": "gift; present",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 749,
+  "hanzi": "历史",
+  "pinyin": "lìshǐ",
+  "en": "history",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 750,
+  "hanzi": "脸",
+  "pinyin": "liǎn",
+  "en": "face",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 751,
+  "hanzi": "练",
+  "pinyin": "liàn",
+  "en": "to practice; to train",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 752,
+  "hanzi": "练习",
+  "pinyin": "liànxí",
+  "en": "to practice; exercise",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 753,
+  "hanzi": "凉快",
+  "pinyin": "liángkuai",
+  "en": "pleasantly cool; to cool oneself; to cool off",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 754,
+  "hanzi": "辆",
+  "pinyin": "liàng",
+  "en": "classifier for vehicles",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 755,
+  "hanzi": "聊",
+  "pinyin": "liáo",
+  "en": "to chat",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 756,
+  "hanzi": "聊天儿",
+  "pinyin": "liáotiānr",
+  "en": "to chat",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 757,
+  "hanzi": "了解",
+  "pinyin": "liǎojiě",
+  "en": "to understand; to know about; to learn about; to find out",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 758,
+  "hanzi": "邻居",
+  "pinyin": "línjū",
+  "en": "neighbor",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 759,
+  "hanzi": "留学",
+  "pinyin": "liúxué",
+  "en": "to study abroad",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 760,
+  "hanzi": "留学生",
+  "pinyin": "liúxuéshēng",
+  "en": "student studying abroad; returned student; foreign student; international student",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 761,
+  "hanzi": "楼梯",
+  "pinyin": "lóutī",
+  "en": "stair; staircase",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 762,
+  "hanzi": "路边",
+  "pinyin": "lùbiān",
+  "en": "curb; roadside; wayside",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 763,
+  "hanzi": "路口",
+  "pinyin": "lùkǒu",
+  "en": "crossing; intersection",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 764,
+  "hanzi": "马",
+  "pinyin": "mǎ",
+  "en": "horse",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 765,
+  "hanzi": "马路",
+  "pinyin": "mǎlù",
+  "en": "street; road",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 766,
+  "hanzi": "马上",
+  "pinyin": "mǎshàng",
+  "en": "at once; right away",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 767,
+  "hanzi": "满意",
+  "pinyin": "mǎnyì",
+  "en": "satisfied; pleased",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 768,
+  "hanzi": "毛",
+  "pinyin": "máo",
+  "en": "mao (0.1 yuan); hair",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 769,
+  "hanzi": "米",
+  "pinyin": "mǐ",
+  "en": "metre; uncooked rice",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 770,
+  "hanzi": "面前",
+  "pinyin": "miànqián",
+  "en": "in front of; facing",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 771,
+  "hanzi": "明白",
+  "pinyin": "míngbai",
+  "en": "to understand; clear",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 772,
+  "hanzi": "名单",
+  "pinyin": "míngdān",
+  "en": "list of names",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 773,
+  "hanzi": "名人",
+  "pinyin": "míngrén",
+  "en": "personage; celebrity",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 774,
+  "hanzi": "南",
+  "pinyin": "nán",
+  "en": "south",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 775,
+  "hanzi": "难",
+  "pinyin": "nán",
+  "en": "difficult; problem",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 776,
+  "hanzi": "南方",
+  "pinyin": "nánfāng",
+  "en": "the south; southern region",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 777,
+  "hanzi": "难过",
+  "pinyin": "nánguò",
+  "en": "to feel sad; to feel unwell",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 778,
+  "hanzi": "难看",
+  "pinyin": "nánkàn",
+  "en": "ugly; unsightly",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 779,
+  "hanzi": "男人",
+  "pinyin": "nánrén",
+  "en": "a man; a male",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 780,
+  "hanzi": "男生",
+  "pinyin": "nánshēng",
+  "en": "schoolboy; male student",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 781,
+  "hanzi": "难题",
+  "pinyin": "nántí",
+  "en": "difficult problem",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 782,
+  "hanzi": "难听",
+  "pinyin": "nántīng",
+  "en": "unpleasant to hear; coarse",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 783,
+  "hanzi": "年级",
+  "pinyin": "niánjí",
+  "en": "grade; year",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 784,
+  "hanzi": "年轻",
+  "pinyin": "niánqīng",
+  "en": "young",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 785,
+  "hanzi": "牛",
+  "pinyin": "niú",
+  "en": "cow; ox",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 786,
+  "hanzi": "努力",
+  "pinyin": "nǔlì",
+  "en": "to make an effort; to try hard; to strive; hard-working; conscientious",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 787,
+  "hanzi": "女人",
+  "pinyin": "nǚrén",
+  "en": "woman",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 788,
+  "hanzi": "女生",
+  "pinyin": "nǚshēng",
+  "en": "schoolgirl; female student",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 789,
+  "hanzi": "爬",
+  "pinyin": "pá",
+  "en": "to crawl; to climb",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 790,
+  "hanzi": "怕",
+  "pinyin": "pà",
+  "en": "to be afraid; to fear",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 791,
+  "hanzi": "拍照",
+  "pinyin": "pāizhào",
+  "en": "to take a picture",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 792,
+  "hanzi": "盘子",
+  "pinyin": "pánzi",
+  "en": "tray; plate",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 793,
+  "hanzi": "胖",
+  "pinyin": "pàng",
+  "en": "fat; plump",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 794,
+  "hanzi": "啤酒",
+  "pinyin": "píjiǔ",
+  "en": "beer",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 795,
+  "hanzi": "平时",
+  "pinyin": "píngshí",
+  "en": "ordinarily; in normal times",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 796,
+  "hanzi": "瓶子",
+  "pinyin": "píngzi",
+  "en": "bottle",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 797,
+  "hanzi": "骑",
+  "pinyin": "qí",
+  "en": "to ride (a bike or horse)",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 798,
+  "hanzi": "奇怪",
+  "pinyin": "qíguài",
+  "en": "strange; odd",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 799,
+  "hanzi": "其实",
+  "pinyin": "qíshí",
+  "en": "actually; in fact; really",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 800,
+  "hanzi": "其他",
+  "pinyin": "qítā",
+  "en": "other; else",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 801,
+  "hanzi": "起",
+  "pinyin": "qǐ",
+  "en": "to rise; to raise",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 802,
+  "hanzi": "起飞",
+  "pinyin": "qǐfēi",
+  "en": "to take off; to lift off; to start to develop rapidly",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 803,
+  "hanzi": "汽车",
+  "pinyin": "qìchē",
+  "en": "car; automobile",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 804,
+  "hanzi": "铅笔",
+  "pinyin": "qiānbǐ",
+  "en": "pencil",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 805,
+  "hanzi": "前年",
+  "pinyin": "qiánnián",
+  "en": "the year before last",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 806,
+  "hanzi": "前天",
+  "pinyin": "qiántiān",
+  "en": "the day before yesterday",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 807,
+  "hanzi": "清楚",
+  "pinyin": "qīngchu",
+  "en": "clear; to understand clearly",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 808,
+  "hanzi": "请假",
+  "pinyin": "qǐngjià",
+  "en": "to request leave of absence",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 809,
+  "hanzi": "请客",
+  "pinyin": "qǐngkè",
+  "en": "to give a dinner party; to entertain guests",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 810,
+  "hanzi": "秋天",
+  "pinyin": "qiūtiān",
+  "en": "autumn",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 811,
+  "hanzi": "球场",
+  "pinyin": "qiúchǎng",
+  "en": "sports field; court",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 812,
+  "hanzi": "裙子",
+  "pinyin": "qúnzi",
+  "en": "skirt",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 813,
+  "hanzi": "然后",
+  "pinyin": "ránhòu",
+  "en": "then; after that; afterwards",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 814,
+  "hanzi": "热情",
+  "pinyin": "rèqíng",
+  "en": "cordial; enthusiastic",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 815,
+  "hanzi": "认得",
+  "pinyin": "rènde",
+  "en": "to recognize; to remember sth on seeing it",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 816,
+  "hanzi": "认为",
+  "pinyin": "rènwéi",
+  "en": "to believe; to think; to consider; to feel",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 817,
+  "hanzi": "认真",
+  "pinyin": "rènzhēn",
+  "en": "conscientious; earnest",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 818,
+  "hanzi": "容易",
+  "pinyin": "róngyì",
+  "en": "easy; straightforward; likely; liable to; apt to",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 819,
+  "hanzi": "如果",
+  "pinyin": "rúguǒ",
+  "en": "if; in case; in the event that",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 820,
+  "hanzi": "伞",
+  "pinyin": "sǎn",
+  "en": "umbrella; parasol",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 821,
+  "hanzi": "扫",
+  "pinyin": "sǎo",
+  "en": "to sweep; to sweep away; to wipe out; to get rid of",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 822,
+  "hanzi": "沙发",
+  "pinyin": "shāfā",
+  "en": "sofa",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 823,
+  "hanzi": "山",
+  "pinyin": "shān",
+  "en": "mountain; hill",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 824,
+  "hanzi": "上衣",
+  "pinyin": "shàngyī",
+  "en": "jacket; upper outer garment",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 825,
+  "hanzi": "勺子",
+  "pinyin": "sháozi",
+  "en": "spoon; ladle",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 826,
+  "hanzi": "身边",
+  "pinyin": "shēnbiān",
+  "en": "at one's side; on hand",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 827,
+  "hanzi": "身高",
+  "pinyin": "shēngāo",
+  "en": "height",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 828,
+  "hanzi": "声",
+  "pinyin": "shēng",
+  "en": "sound; voice",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 829,
+  "hanzi": "生活",
+  "pinyin": "shēnghuó",
+  "en": "to live; life",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 830,
+  "hanzi": "生气",
+  "pinyin": "shēngqì",
+  "en": "to get angry; to be furious; vitality; liveliness",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 831,
+  "hanzi": "声音",
+  "pinyin": "shēngyīn",
+  "en": "sound; voice",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 832,
+  "hanzi": "市",
+  "pinyin": "shì",
+  "en": "city; market",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 833,
+  "hanzi": "试",
+  "pinyin": "shì",
+  "en": "to test; to try",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 834,
+  "hanzi": "室",
+  "pinyin": "shì",
+  "en": "room",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 835,
+  "hanzi": "世界",
+  "pinyin": "shìjiè",
+  "en": "world",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 836,
+  "hanzi": "收",
+  "pinyin": "shōu",
+  "en": "to receive; to accept",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 837,
+  "hanzi": "收到",
+  "pinyin": "shōudào",
+  "en": "to receive",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 838,
+  "hanzi": "受",
+  "pinyin": "shòu",
+  "en": "to receive; to accept",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 839,
+  "hanzi": "瘦",
+  "pinyin": "shòu",
+  "en": "thin; to lose weight",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 840,
+  "hanzi": "受到",
+  "pinyin": "shòudào",
+  "en": "to receive; to be affected by",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 841,
+  "hanzi": "叔叔",
+  "pinyin": "shūshu",
+  "en": "uncle",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 842,
+  "hanzi": "树",
+  "pinyin": "shù",
+  "en": "tree",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 843,
+  "hanzi": "数学",
+  "pinyin": "shùxué",
+  "en": "mathematics",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 844,
+  "hanzi": "刷",
+  "pinyin": "shuā",
+  "en": "to brush; to swipe",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 845,
+  "hanzi": "双",
+  "pinyin": "shuāng",
+  "en": "pair; double",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 846,
+  "hanzi": "水平",
+  "pinyin": "shuǐpíng",
+  "en": "level; standard",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 847,
+  "hanzi": "司机",
+  "pinyin": "sījī",
+  "en": "chauffeur; driver",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 848,
+  "hanzi": "四季",
+  "pinyin": "sìjì",
+  "en": "the four seasons",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 849,
+  "hanzi": "太阳",
+  "pinyin": "tàiyáng",
+  "en": "sun; sunlight; sunshine",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 850,
+  "hanzi": "糖",
+  "pinyin": "táng",
+  "en": "sugar; sweets",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 851,
+  "hanzi": "特别",
+  "pinyin": "tèbié",
+  "en": "unusual; special; very; especially; particularly",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 852,
+  "hanzi": "提高",
+  "pinyin": "tígāo",
+  "en": "to improve; to raise",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 853,
+  "hanzi": "体育",
+  "pinyin": "tǐyù",
+  "en": "sports; physical education",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 854,
+  "hanzi": "体育馆",
+  "pinyin": "tǐyùguǎn",
+  "en": "gym; gymnasium",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 855,
+  "hanzi": "甜",
+  "pinyin": "tián",
+  "en": "sweet; pleasant; endearing; lovely",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 856,
+  "hanzi": "跳",
+  "pinyin": "tiào",
+  "en": "to jump; to hop",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 857,
+  "hanzi": "听说",
+  "pinyin": "tīngshuō",
+  "en": "to hear; one hears",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 858,
+  "hanzi": "挺",
+  "pinyin": "tǐng",
+  "en": "quite; rather",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 859,
+  "hanzi": "同事",
+  "pinyin": "tóngshì",
+  "en": "colleague; co-worker",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 860,
+  "hanzi": "同意",
+  "pinyin": "tóngyì",
+  "en": "to agree; to consent",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 861,
+  "hanzi": "头发",
+  "pinyin": "tóufa",
+  "en": "hair",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 862,
+  "hanzi": "突然",
+  "pinyin": "tūrán",
+  "en": "sudden; abrupt; unexpected",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 863,
+  "hanzi": "图书馆",
+  "pinyin": "túshūguǎn",
+  "en": "library",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 864,
+  "hanzi": "腿",
+  "pinyin": "tuǐ",
+  "en": "leg",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 865,
+  "hanzi": "外地",
+  "pinyin": "wàidì",
+  "en": "parts of the country other than where one is",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 866,
+  "hanzi": "外卖",
+  "pinyin": "wàimài",
+  "en": "to provide a takeout or home delivery meal; takeout",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 867,
+  "hanzi": "外语",
+  "pinyin": "wàiyǔ",
+  "en": "foreign language",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 868,
+  "hanzi": "完成",
+  "pinyin": "wánchéng",
+  "en": "to complete; to accomplish",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 869,
+  "hanzi": "碗",
+  "pinyin": "wǎn",
+  "en": "bowl",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 870,
+  "hanzi": "晚点",
+  "pinyin": "wǎndiǎn",
+  "en": "late; delayed",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 871,
+  "hanzi": "晚会",
+  "pinyin": "wǎnhuì",
+  "en": "evening party",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 872,
+  "hanzi": "网球",
+  "pinyin": "wǎngqiú",
+  "en": "tennis; tennis ball",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 873,
+  "hanzi": "网站",
+  "pinyin": "wǎngzhàn",
+  "en": "website",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 874,
+  "hanzi": "忘记",
+  "pinyin": "wàngjì",
+  "en": "to forget",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 875,
+  "hanzi": "为",
+  "pinyin": "wèi",
+  "en": "because of; for",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 876,
+  "hanzi": "为了",
+  "pinyin": "wèile",
+  "en": "for; for the purpose of; in order to",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 877,
+  "hanzi": "卫生间",
+  "pinyin": "wèishēngjiān",
+  "en": "bathroom; toilet",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 878,
+  "hanzi": "文化",
+  "pinyin": "wénhuà",
+  "en": "culture; civilization",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 879,
+  "hanzi": "屋子",
+  "pinyin": "wūzi",
+  "en": "house; room",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 880,
+  "hanzi": "西",
+  "pinyin": "xī",
+  "en": "west",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 881,
+  "hanzi": "西北",
+  "pinyin": "xīběi",
+  "en": "northwest",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 882,
+  "hanzi": "西方",
+  "pinyin": "xīfāng",
+  "en": "west; Western countries",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 883,
+  "hanzi": "西瓜",
+  "pinyin": "xīguā",
+  "en": "watermelon",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 884,
+  "hanzi": "西南",
+  "pinyin": "xīnán",
+  "en": "southwest",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 885,
+  "hanzi": "习惯",
+  "pinyin": "xíguàn",
+  "en": "habit; to be used to",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 886,
+  "hanzi": "喜爱",
+  "pinyin": "xǐ’ài",
+  "en": "to like; to love",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 887,
+  "hanzi": "洗衣机",
+  "pinyin": "xǐyījī",
+  "en": "washing machine; washer",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 888,
+  "hanzi": "洗澡",
+  "pinyin": "xǐzǎo",
+  "en": "to bathe; to take a shower",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 889,
+  "hanzi": "夏天",
+  "pinyin": "xiàtiān",
+  "en": "summer",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 890,
+  "hanzi": "先",
+  "pinyin": "xiān",
+  "en": "beforehand; first; earlier; at first; originally",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 891,
+  "hanzi": "香蕉",
+  "pinyin": "xiāngjiāo",
+  "en": "banana",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 892,
+  "hanzi": "相信",
+  "pinyin": "xiāngxìn",
+  "en": "to believe; to be convinced; to accept as true",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 893,
+  "hanzi": "箱子",
+  "pinyin": "xiāngzi",
+  "en": "box; suitcase",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 894,
+  "hanzi": "向",
+  "pinyin": "xiàng",
+  "en": "towards; to face",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 895,
+  "hanzi": "像",
+  "pinyin": "xiàng",
+  "en": "to resemble; to be like",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 896,
+  "hanzi": "相机",
+  "pinyin": "xiàngjī",
+  "en": "camera",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 897,
+  "hanzi": "小区",
+  "pinyin": "xiǎoqū",
+  "en": "residential community",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 898,
+  "hanzi": "小心",
+  "pinyin": "xiǎoxīn",
+  "en": "to be careful; to take care",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 899,
+  "hanzi": "校园",
+  "pinyin": "xiàoyuán",
+  "en": "campus",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 900,
+  "hanzi": "校长",
+  "pinyin": "xiàozhǎng",
+  "en": "president; headmaster",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 901,
+  "hanzi": "鞋",
+  "pinyin": "xié",
+  "en": "shoe",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 902,
+  "hanzi": "心里",
+  "pinyin": "xīnlǐ",
+  "en": "in one's mind; in one's heart",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 903,
+  "hanzi": "新年",
+  "pinyin": "xīnnián",
+  "en": "New Year",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 904,
+  "hanzi": "新闻",
+  "pinyin": "xīnwén",
+  "en": "news",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 905,
+  "hanzi": "新鲜",
+  "pinyin": "xīnxiān",
+  "en": "fresh; new",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 906,
+  "hanzi": "信",
+  "pinyin": "xìn",
+  "en": "letter; to trust",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 907,
+  "hanzi": "信用卡",
+  "pinyin": "xìnyòngkǎ",
+  "en": "credit card",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 908,
+  "hanzi": "行",
+  "pinyin": "xíng",
+  "en": "OK; to be acceptable",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 909,
+  "hanzi": "行李",
+  "pinyin": "xíngli",
+  "en": "luggage",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 910,
+  "hanzi": "兴趣",
+  "pinyin": "xìngqù",
+  "en": "interest; hobby",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 911,
+  "hanzi": "休假",
+  "pinyin": "xiūjià",
+  "en": "to go on vacation; to have a holiday; to take leave",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 912,
+  "hanzi": "需要",
+  "pinyin": "xūyào",
+  "en": "to need; to want; to demand; to require; needs",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 913,
+  "hanzi": "选",
+  "pinyin": "xuǎn",
+  "en": "to choose; to pick",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 914,
+  "hanzi": "选择",
+  "pinyin": "xuǎnzé",
+  "en": "to select; to pick; choice; option; alternative",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 915,
+  "hanzi": "学期",
+  "pinyin": "xuéqī",
+  "en": "term; semester",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 916,
+  "hanzi": "牙",
+  "pinyin": "yá",
+  "en": "tooth",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 917,
+  "hanzi": "牙刷",
+  "pinyin": "yáshuā",
+  "en": "toothbrush",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 918,
+  "hanzi": "羊",
+  "pinyin": "yáng",
+  "en": "sheep; goat",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 919,
+  "hanzi": "养",
+  "pinyin": "yǎng",
+  "en": "to raise; to bring up",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 920,
+  "hanzi": "要求",
+  "pinyin": "yāoqiú",
+  "en": "to request; to require",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 921,
+  "hanzi": "页",
+  "pinyin": "yè",
+  "en": "page; leaf",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 922,
+  "hanzi": "一定",
+  "pinyin": "yídìng",
+  "en": "surely; certainly; definitely; fixed; settled",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 923,
+  "hanzi": "一共",
+  "pinyin": "yígòng",
+  "en": "in total; altogether",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 924,
+  "hanzi": "一块儿",
+  "pinyin": "yíkuàir",
+  "en": "together",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 925,
+  "hanzi": "一样",
+  "pinyin": "yíyàng",
+  "en": "same; like",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 926,
+  "hanzi": "以后",
+  "pinyin": "yǐhòu",
+  "en": "after; later",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 927,
+  "hanzi": "以前",
+  "pinyin": "yǐqián",
+  "en": "before; formerly",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 928,
+  "hanzi": "以上",
+  "pinyin": "yǐshàng",
+  "en": "that level or higher; that amount or more; the above-mentioned",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 929,
+  "hanzi": "以外",
+  "pinyin": "yǐwài",
+  "en": "apart from; other than",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 930,
+  "hanzi": "以为",
+  "pinyin": "yǐwéi",
+  "en": "to think (often mistakenly)",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 931,
+  "hanzi": "以下",
+  "pinyin": "yǐxià",
+  "en": "that level or lower; that amount or less",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 932,
+  "hanzi": "一般",
+  "pinyin": "yìbān",
+  "en": "ordinary; generally",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 933,
+  "hanzi": "一边",
+  "pinyin": "yìbiān",
+  "en": "while; on one side",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 934,
+  "hanzi": "一直",
+  "pinyin": "yìzhí",
+  "en": "straight; continuously; always; all the way through",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 935,
+  "hanzi": "音乐",
+  "pinyin": "yīnyuè",
+  "en": "music",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 936,
+  "hanzi": "银行",
+  "pinyin": "yínháng",
+  "en": "bank",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 937,
+  "hanzi": "银行卡",
+  "pinyin": "yínhángkǎ",
+  "en": "bank card",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 938,
+  "hanzi": "饮料",
+  "pinyin": "yǐnliào",
+  "en": "drink; beverage",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 939,
+  "hanzi": "应该",
+  "pinyin": "yīnggāi",
+  "en": "ought to; should; must",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 940,
+  "hanzi": "影响",
+  "pinyin": "yǐngxiǎng",
+  "en": "to influence; influence",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 941,
+  "hanzi": "用",
+  "pinyin": "yòng",
+  "en": "to use; to make use of; to employ; with; using",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 942,
+  "hanzi": "邮件",
+  "pinyin": "yóujiàn",
+  "en": "email; mail",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 943,
+  "hanzi": "游客",
+  "pinyin": "yóukè",
+  "en": "tourist",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 944,
+  "hanzi": "游戏",
+  "pinyin": "yóuxì",
+  "en": "game; to play",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 945,
+  "hanzi": "邮箱",
+  "pinyin": "yóuxiāng",
+  "en": "email inbox; mailbox",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 946,
+  "hanzi": "有关",
+  "pinyin": "yǒuguān",
+  "en": "to have sth to do with; to relate to",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 947,
+  "hanzi": "有名",
+  "pinyin": "yǒumíng",
+  "en": "famous; well-known",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 948,
+  "hanzi": "有用",
+  "pinyin": "yǒuyòng",
+  "en": "useful",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 949,
+  "hanzi": "又",
+  "pinyin": "yòu",
+  "en": "again; also",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 950,
+  "hanzi": "羽毛球",
+  "pinyin": "yǔmáoqiú",
+  "en": "badminton; shuttlecock",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 951,
+  "hanzi": "语言",
+  "pinyin": "yǔyán",
+  "en": "language",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 952,
+  "hanzi": "雨衣",
+  "pinyin": "yǔyī",
+  "en": "raincoat",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 953,
+  "hanzi": "遇到",
+  "pinyin": "yùdào",
+  "en": "to meet; to run into; to come across",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 954,
+  "hanzi": "遇见",
+  "pinyin": "yùjiàn",
+  "en": "to meet",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 955,
+  "hanzi": "园",
+  "pinyin": "yuán",
+  "en": "garden; park",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 956,
+  "hanzi": "员",
+  "pinyin": "yuán",
+  "en": "person engaged in a certain field of activity; member",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 957,
+  "hanzi": "愿意",
+  "pinyin": "yuànyì",
+  "en": "to be willing; to want",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 958,
+  "hanzi": "越",
+  "pinyin": "yuè",
+  "en": "more and more; to exceed",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 959,
+  "hanzi": "月亮",
+  "pinyin": "yuèliang",
+  "en": "the moon",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 960,
+  "hanzi": "运动会",
+  "pinyin": "yùndònghuì",
+  "en": "sports competition",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 961,
+  "hanzi": "运动员",
+  "pinyin": "yùndòngyuán",
+  "en": "athlete",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 962,
+  "hanzi": "咱们",
+  "pinyin": "zánmen",
+  "en": "we; us (including the listener)",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 963,
+  "hanzi": "脏",
+  "pinyin": "zāng",
+  "en": "dirty; filthy",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 964,
+  "hanzi": "怎么办",
+  "pinyin": "zěnme bàn",
+  "en": "what's to be done",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 965,
+  "hanzi": "怎样",
+  "pinyin": "zěnyàng",
+  "en": "how; what kind",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 966,
+  "hanzi": "站",
+  "pinyin": "zhàn",
+  "en": "station; stop",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 967,
+  "hanzi": "张",
+  "pinyin": "zhāng",
+  "en": "classifier for flat objects",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 968,
+  "hanzi": "长",
+  "pinyin": "zhǎng",
+  "en": "to grow; to develop",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 969,
+  "hanzi": "着急",
+  "pinyin": "zháojí",
+  "en": "to worry; to feel anxious; to feel a sense of urgency; to be in a hurry",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 970,
+  "hanzi": "照",
+  "pinyin": "zhào",
+  "en": "to shine; according to",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 971,
+  "hanzi": "照顾",
+  "pinyin": "zhàogù",
+  "en": "to take care of; to show consideration",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 972,
+  "hanzi": "照片",
+  "pinyin": "zhàopiàn",
+  "en": "photograph",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 973,
+  "hanzi": "照相",
+  "pinyin": "zhàoxiàng",
+  "en": "to take a photograph",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 974,
+  "hanzi": "直到",
+  "pinyin": "zhídào",
+  "en": "until",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 975,
+  "hanzi": "只",
+  "pinyin": "zhǐ",
+  "en": "only; merely; just",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 976,
+  "hanzi": "纸",
+  "pinyin": "zhǐ",
+  "en": "paper; classifier for documents, letters etc",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 977,
+  "hanzi": "只能",
+  "pinyin": "zhǐ néng",
+  "en": "can only; obliged to do sth",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 978,
+  "hanzi": "只是",
+  "pinyin": "zhǐshì",
+  "en": "merely; only; just; nothing but; simply",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 979,
+  "hanzi": "只要",
+  "pinyin": "zhǐyào",
+  "en": "so long as; provided; if",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 980,
+  "hanzi": "只有",
+  "pinyin": "zhǐyǒu",
+  "en": "only; only if",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 981,
+  "hanzi": "中",
+  "pinyin": "zhōng",
+  "en": "within; among; in; middle; center",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 982,
+  "hanzi": "中间",
+  "pinyin": "zhōngjiān",
+  "en": "the middle; the inside; in the middle; within; between; among",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 983,
+  "hanzi": "终于",
+  "pinyin": "zhōngyú",
+  "en": "at last; in the end",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 984,
+  "hanzi": "种",
+  "pinyin": "zhǒng",
+  "en": "kind; type; classifier for kinds",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 985,
+  "hanzi": "重要",
+  "pinyin": "zhòngyào",
+  "en": "important; significant; major",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 986,
+  "hanzi": "周末",
+  "pinyin": "zhōumò",
+  "en": "weekend",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 987,
+  "hanzi": "主要",
+  "pinyin": "zhǔyào",
+  "en": "main; principal; major; primary",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 988,
+  "hanzi": "注意",
+  "pinyin": "zhùyì",
+  "en": "to take note of; to pay attention to",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 989,
+  "hanzi": "住院",
+  "pinyin": "zhùyuàn",
+  "en": "to stay in hospital; to be hospitalized",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 990,
+  "hanzi": "字典",
+  "pinyin": "zìdiǎn",
+  "en": "Chinese character dictionary; dictionary",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 991,
+  "hanzi": "自行车",
+  "pinyin": "zìxíngchē",
+  "en": "bicycle; bike",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 992,
+  "hanzi": "子",
+  "pinyin": "zi",
+  "en": "noun suffix",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 993,
+  "hanzi": "总",
+  "pinyin": "zǒng",
+  "en": "always; overall",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 994,
+  "hanzi": "总是",
+  "pinyin": "zǒngshì",
+  "en": "always",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 995,
+  "hanzi": "嘴",
+  "pinyin": "zuǐ",
+  "en": "mouth; beak",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 996,
+  "hanzi": "最好",
+  "pinyin": "zuìhǎo",
+  "en": "best; had better ...; it would be best to ...",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 997,
+  "hanzi": "最后",
+  "pinyin": "zuìhòu",
+  "en": "final; last; ultimate; finally; in the end",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 998,
+  "hanzi": "最近",
+  "pinyin": "zuìjìn",
+  "en": "recently; lately",
+  "level": 3,
+  "tier": "A",
+  "src": "hsk30"
+ },
+ {
+  "id": 999,
+  "hanzi": "做客",
+  "pinyin": "zuòkè",
+  "en": "to be a guest or visitor",
+  "level": 3,
+  "tier": "C",
+  "src": "hsk30"
+ },
+ {
+  "id": 1000,
+  "hanzi": "作业",
+  "pinyin": "zuòyè",
+  "en": "school assignment; homework",
+  "level": 3,
+  "tier": "B",
+  "src": "hsk30"
+ },
+ {
+  "id": 1001,
+  "hanzi": "北京",
+  "pinyin": "Běijīng",
+  "en": "Beijing",
+  "level": 1,
+  "tier": "S",
+  "src": "hsk20"
+ },
+ {
+  "id": 1002,
+  "hanzi": "火车站",
+  "pinyin": "huǒchēzhàn",
+  "en": "railway station",
+  "level": 1,
+  "tier": "S",
+  "src": "hsk20"
+ },
+ {
+  "id": 1003,
+  "hanzi": "没",
+  "pinyin": "méi",
+  "en": "not; did not; have not",
+  "level": 1,
+  "tier": "S",
+  "src": "hsk20"
+ },
+ {
+  "id": 1004,
+  "hanzi": "小姐",
+  "pinyin": "xiǎojiě",
+  "en": "Miss; young lady",
+  "level": 1,
+  "tier": "S",
+  "src": "hsk20"
+ },
+ {
+  "id": 1005,
+  "hanzi": "白",
+  "pinyin": "bái",
+  "en": "white",
+  "level": 2,
+  "tier": "S",
+  "src": "hsk20"
+ },
+ {
+  "id": 1006,
+  "hanzi": "唱歌",
+  "pinyin": "chànggē",
+  "en": "to sing (a song)",
+  "level": 2,
+  "tier": "S",
+  "src": "hsk20"
+ },
+ {
+  "id": 1007,
+  "hanzi": "打篮球",
+  "pinyin": "dǎ lánqiú",
+  "en": "to play basketball",
+  "level": 2,
+  "tier": "S",
+  "src": "hsk20"
+ },
+ {
+  "id": 1008,
+  "hanzi": "第一",
+  "pinyin": "dì-yī",
+  "en": "first; number one",
+  "level": 2,
+  "tier": "S",
+  "src": "hsk20"
+ },
+ {
+  "id": 1009,
+  "hanzi": "服务员",
+  "pinyin": "fúwùyuán",
+  "en": "waiter; waitress; attendant",
+  "level": 2,
+  "tier": "S",
+  "src": "hsk20"
+ },
+ {
+  "id": 1010,
+  "hanzi": "公共汽车",
+  "pinyin": "gōnggòng qìchē",
+  "en": "bus",
+  "level": 2,
+  "tier": "S",
+  "src": "hsk20"
+ },
+ {
+  "id": 1011,
+  "hanzi": "黑",
+  "pinyin": "hēi",
+  "en": "black; dark",
+  "level": 2,
+  "tier": "S",
+  "src": "hsk20"
+ },
+ {
+  "id": 1012,
+  "hanzi": "红",
+  "pinyin": "hóng",
+  "en": "red",
+  "level": 2,
+  "tier": "S",
+  "src": "hsk20"
+ },
+ {
+  "id": 1013,
+  "hanzi": "羊肉",
+  "pinyin": "yángròu",
+  "en": "mutton; lamb (meat)",
+  "level": 2,
+  "tier": "S",
+  "src": "hsk20"
+ }
+]

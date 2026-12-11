@@ -1,0 +1,111 @@
+import { signal } from '@preact/signals'
+import { createStore, get, set, setMany, getMany, clear } from 'idb-keyval'
+import type { CardRec, DayPlan, ExLog, LogRec, Report, Settings } from './types'
+
+export const IDB_NAME = 'hsk3-nauka'
+export const IDB_STORE = 'kv'
+const db = typeof indexedDB !== 'undefined' ? createStore(IDB_NAME, IDB_STORE) : undefined
+
+export const DEFAULT_SETTINGS: Settings = {
+  lang: 'pl',
+  examDate: null,
+  newMode: 'auto',
+  newPerDay: 15,
+  production: false,
+  autoSpeak: false,
+  pinyinOpen: false,
+  theme: 'auto',
+  speechRate: 0.8,
+}
+
+export const cards = signal<Record<string, CardRec>>({})
+export const logs = signal<LogRec[]>([])
+export const settings = signal<Settings>(DEFAULT_SETTINGS)
+export const triage = signal<Record<number, 'k' | 'u'>>({})
+/** Ile nowych słów wprowadzono danego dnia. */
+export const intro = signal<Record<string, number>>({})
+export const exlog = signal<ExLog[]>([])
+export const prio = signal<number[]>([])
+export const reports = signal<Report[]>([])
+export const loaded = signal(false)
+
+const KEYS = ['cards', 'logs', 'settings', 'triage', 'intro', 'exlog', 'prio', 'reports'] as const
+export type StoreKey = (typeof KEYS)[number]
+const SIGNALS = { cards, logs, settings, triage, intro, exlog, prio, reports } as const
+
+export async function loadAll(): Promise<void> {
+  if (db) {
+    const vals = await getMany([...KEYS], db)
+    KEYS.forEach((k, i) => {
+      const v = vals[i]
+      if (v === undefined) return
+      if (k === 'settings') settings.value = { ...DEFAULT_SETTINGS, ...(v as Partial<Settings>) }
+      else (SIGNALS[k] as { value: unknown }).value = v
+    })
+  }
+  loaded.value = true
+}
+
+let chain: Promise<unknown> = Promise.resolve()
+/** Zapis kolejno, żeby starszy zapis nie nadpisał nowszego. */
+export function persist(...keys: StoreKey[]): Promise<unknown> {
+  if (!db) return Promise.resolve()
+  const entries = keys.map((k) => [k, (SIGNALS[k] as { value: unknown }).value] as [IDBValidKey, unknown])
+  chain = chain.then(() => setMany(entries, db)).catch((e) => console.error('Zapis nie powiódł się', e))
+  return chain
+}
+
+export async function savePlan(plan: DayPlan): Promise<void> {
+  if (db) await set('plan', plan, db)
+}
+
+export async function readPlan(): Promise<DayPlan | undefined> {
+  return db ? get<DayPlan>('plan', db) : undefined
+}
+
+export function snapshot() {
+  return {
+    app: 'hsk3-nauka',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    cards: cards.value,
+    logs: logs.value,
+    settings: settings.value,
+    triage: triage.value,
+    intro: intro.value,
+    exlog: exlog.value,
+    prio: prio.value,
+    reports: reports.value,
+  }
+}
+
+export type Snapshot = ReturnType<typeof snapshot>
+
+export function isSnapshot(x: unknown): x is Snapshot {
+  const s = x as Snapshot
+  return !!s && typeof s === 'object' && s.app === 'hsk3-nauka' && typeof s.cards === 'object' && Array.isArray(s.logs)
+}
+
+export async function restore(s: Snapshot): Promise<void> {
+  cards.value = s.cards ?? {}
+  logs.value = s.logs ?? []
+  settings.value = { ...DEFAULT_SETTINGS, ...(s.settings ?? {}) }
+  triage.value = s.triage ?? {}
+  intro.value = s.intro ?? {}
+  exlog.value = s.exlog ?? []
+  prio.value = s.prio ?? []
+  reports.value = s.reports ?? []
+  await persist(...KEYS)
+}
+
+export async function resetAll(): Promise<void> {
+  if (db) await clear(db)
+  cards.value = {}
+  logs.value = []
+  triage.value = {}
+  intro.value = {}
+  exlog.value = []
+  prio.value = []
+  reports.value = []
+  await persist(...KEYS)
+}
