@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { clippedText, noHorizontalScroll, open, shot } from './helpers'
 
-const ROUTES = ['today', 'ex', 'grammar', 'words', 'progress', 'settings', 'triage', 'study', 'mock', 'ex/gap', 'ex/match', 'ex/read', 'ex/pinyin', 'ex/write', 'ex/order', 'grammar/ba']
+const ROUTES = ['today', 'ex', 'grammar', 'words', 'progress', 'settings', 'triage', 'study', 'mock', 'ex/gap', 'ex/match', 'ex/read', 'ex/pinyin', 'ex/write', 'ex/order', 'grammar/ba', 'account']
 
 for (const theme of ['light', 'dark'] as const) {
   for (const r of ROUTES) {

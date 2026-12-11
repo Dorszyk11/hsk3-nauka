@@ -6,13 +6,26 @@ import { exportBackup, importBackup } from '../lib/backup'
 import { currentSubscription, isStandalone, pushSupported, subscribe, subscriptionCode, unsubscribe } from '../lib/push'
 import { canSpeak, speak } from '../lib/tts'
 import { Seg2, Sheet, Switch, toast } from '../components/bits'
-import { IBack, IShare } from '../components/icons'
+import { IBack, IChev, IShare } from '../components/icons'
+import { account, cloudEnabled, lastSync, syncState, wipeRemote } from '../lib/cloud'
 import type { Settings as S } from '../lib/types'
 
 function update(patch: Partial<S>): void {
   settings.value = { ...settings.value, ...patch }
   void persist('settings')
   syncPlan()
+}
+
+export function syncLabel(): string {
+  const st = syncState.value
+  if (st === 'syncing') return 'Synchronizuję…'
+  if (st === 'offline') return 'Brak internetu: zmiany wyślę, gdy wróci połączenie'
+  if (st === 'error') return 'Ostatnia synchronizacja nie wyszła. Spróbuję ponownie.'
+  if (!lastSync.value) return 'Postęp zapisuje się w chmurze'
+  const d = new Date(lastSync.value)
+  const same = d.toDateString() === new Date().toDateString()
+  const when = same ? d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' })
+  return `Zapisane w chmurze · ${when}`
 }
 
 export function Settings() {
@@ -36,6 +49,25 @@ export function Settings() {
         <span class="title">Ustawienia</span>
         <span style={{ width: '44px' }} />
       </div>
+
+      {cloudEnabled && (
+        <>
+          <div class="section-label">Konto</div>
+          <div class="list">
+            <button class="row" onClick={() => go('/account')}>
+              <span class="main">
+                <span class="t1" style={{ display: 'block' }}>
+                  {account.value ? account.value.email : 'Zaloguj się'}
+                </span>
+                <span class="t2" style={{ display: 'block', whiteSpace: 'normal' }}>
+                  {account.value ? syncLabel() : 'Postęp zapisze się w chmurze i nie zniknie przy zmianie telefonu'}
+                </span>
+              </span>
+              <IChev class="chev" />
+            </button>
+          </div>
+        </>
+      )}
 
       <div class="section-label">Nauka</div>
       <div class="list">
@@ -299,7 +331,10 @@ export function Settings() {
       {confirmReset && (
         <Sheet onClose={() => setConfirmReset(false)} label="Wyzeruj postęp">
           <h2 style={{ margin: '4px 0 6px' }}>Wyzerować cały postęp?</h2>
-          <p class="muted">Znikną powtórki, historia i wyniki ćwiczeń z tego telefonu. Ustawienia zostaną. Tego nie da się cofnąć bez kopii zapasowej.</p>
+          <p class="muted">
+            Znikną powtórki, historia i wyniki ćwiczeń z tego telefonu{account.value ? ' i z chmury' : ''}. Ustawienia zostaną. Tego nie da się cofnąć bez kopii
+            zapasowej.
+          </p>
           <div class="row-gap">
             <button class="btn ghost" onClick={() => setConfirmReset(false)}>
               Anuluj
@@ -307,6 +342,12 @@ export function Settings() {
             <button
               class="btn danger"
               onClick={async () => {
+                try {
+                  await wipeRemote()
+                } catch {
+                  toast('Nie udało się wyczyścić chmury. Sprawdź internet i spróbuj jeszcze raz.')
+                  return
+                }
                 await resetAll()
                 await persist('settings')
                 syncPlan()

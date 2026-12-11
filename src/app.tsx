@@ -14,6 +14,7 @@ import { Grammar, GrammarDetail } from './screens/Grammar'
 import { Words } from './screens/Words'
 import { Progress } from './screens/Progress'
 import { Settings } from './screens/Settings'
+import { Account, NewPassword } from './screens/Account'
 
 function applyTheme(): void {
   const t = settings.value.theme
@@ -25,7 +26,7 @@ function applyTheme(): void {
 effect(applyTheme)
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme)
 
-const FULL = ['/study', '/triage', '/ex/', '/mock', '/grammar/']
+const FULL = ['/study', '/triage', '/ex/', '/mock', '/grammar/', '/account']
 
 export function App() {
   const r = route.value
@@ -52,6 +53,8 @@ export function App() {
   else if (r === '/words') screen = <Words />
   else if (r === '/progress') screen = <Progress />
   else if (r === '/settings') screen = <Settings />
+  else if (r === '/account') screen = <Account />
+  else if (r === '/account/password') screen = <NewPassword />
   else screen = <Today />
   return (
     <>

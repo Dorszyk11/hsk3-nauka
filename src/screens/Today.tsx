@@ -8,6 +8,7 @@ import { cards, logs, settings } from '../lib/store'
 import { dueToday, newLeft, now, perDayNew, queueNew, today, triageLeft } from '../lib/actions'
 import { isStandalone } from '../lib/push'
 import { IChev, IClose, IGear, IPlay } from '../components/icons'
+import { account, cloudEnabled, cloudReady } from '../lib/cloud'
 import { streakDays } from '../lib/core'
 
 const WEEKDAYS = ['nd', 'pn', 'wt', 'śr', 'cz', 'pt', 'sb']
@@ -28,6 +29,8 @@ export function Today() {
   const lv = levelProgress(WORDS, cards.value)
   const [hideInstall, setHideInstall] = useState(() => localStorage.getItem('hideInstall') === '1')
   const showInstall = !isStandalone() && !hideInstall
+  const [hideCloud, setHideCloud] = useState(() => localStorage.getItem('hideCloud') === '1')
+  const showCloud = cloudEnabled && cloudReady.value && !account.value && !hideCloud && !showInstall
   const week = Array.from({ length: 7 }, (_, i) => addDays(t, i - 6))
   void now.value
 
@@ -56,6 +59,28 @@ export function Today() {
             onClick={() => {
               localStorage.setItem('hideInstall', '1')
               setHideInstall(true)
+            }}
+          >
+            <IClose />
+          </button>
+        </div>
+      )}
+
+      {showCloud && (
+        <div class="banner">
+          <div>
+            <b>Zapisuj postęp w chmurze</b>
+            Zaloguj się raz, a postęp nie zniknie przy zmianie telefonu.
+            <button class="text-btn" style={{ padding: '6px 0 0', minHeight: 0, display: 'block' }} onClick={() => go('/account')}>
+              Zaloguj się albo załóż konto
+            </button>
+          </div>
+          <button
+            class="icon-btn x"
+            aria-label="Zamknij podpowiedź"
+            onClick={() => {
+              localStorage.setItem('hideCloud', '1')
+              setHideCloud(true)
             }}
           >
             <IClose />
@@ -153,6 +178,15 @@ export function Today() {
       </section>
 
       <section class="panel" aria-label="Poziomy">
+        <div class="lvl-total">
+          <span>Cała lista</span>
+          <span class="val">
+            {lv.reduce((a, l) => a + l.known, 0)}/{lv.reduce((a, l) => a + l.total, 0)} słów
+          </span>
+        </div>
+        <p class="faint" style={{ fontSize: '13px', margin: '0 0 12px' }}>
+          1000 słów z listy nauczycielki (HSK 3.0, poziomy 1–3) i 13 ze starego HSK 1–2.
+        </p>
         {lv.map((l) => (
           <div class="lvl" key={l.level}>
             <span class="name">HSK {l.level}</span>

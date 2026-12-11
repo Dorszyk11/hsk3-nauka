@@ -23,6 +23,13 @@ jobs:
         with:
           node-version: 24
       - run: npm install --no-save --no-package-lock web-push@4
+      # Darmowy projekt Supabase usypia się po tygodniu bez ruchu: codzienne zapytanie go podtrzymuje.
+      - name: Podtrzymanie bazy
+        if: vars.SUPABASE_URL != ''
+        continue-on-error: true
+        run: |
+          curl -fsS -X POST "${{ vars.SUPABASE_URL }}/rest/v1/rpc/ping" \
+            -H "apikey: ${{ vars.SUPABASE_KEY }}" -H "Content-Type: application/json" -d '{}'
       - name: Wyślij przypomnienie
         run: node scripts/send-push.mjs
         env:

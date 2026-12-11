@@ -4,7 +4,7 @@ import { WORDS } from './data'
 import { newQueue, perDay, triageQueue } from './plan'
 import { setBadge } from './push'
 import { knownCard, review, type Rating } from './srs'
-import { cards, exlog, intro, logs, persist, prio, reports, savePlan, settings, triage } from './store'
+import { cards, exlog, hooks, intro, logs, persist, prio, reports, savePlan, settings, triage } from './store'
 import type { CardRec, LogRec } from './types'
 
 /** „Teraz”, odświeżane co minutę i po powrocie do apki. */
@@ -67,6 +67,7 @@ export function undoRate(u: Undo): void {
   const ls = logs.value.slice()
   for (let i = ls.length - 1; i >= 0; i--) {
     if (ls[i].k === u.key) {
+      hooks.logRemoved(ls[i])
       ls.splice(i, 1)
       break
     }
@@ -115,6 +116,7 @@ export function undoTriage(u: Undo): void {
     const ls = logs.value.slice()
     for (let i = ls.length - 1; i >= 0; i--) {
       if (ls[i].k === u.key && ls[i].tr) {
+        hooks.logRemoved(ls[i])
         ls.splice(i, 1)
         break
       }

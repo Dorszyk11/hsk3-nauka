@@ -1,22 +1,13 @@
 import { signal } from '@preact/signals'
 import { createStore, get, set, setMany, getMany, clear } from 'idb-keyval'
+import { DEFAULT_SETTINGS } from './defaults'
 import type { CardRec, DayPlan, ExLog, LogRec, Report, Settings } from './types'
 
 export const IDB_NAME = 'hsk3-nauka'
 export const IDB_STORE = 'kv'
 const db = typeof indexedDB !== 'undefined' ? createStore(IDB_NAME, IDB_STORE) : undefined
 
-export const DEFAULT_SETTINGS: Settings = {
-  lang: 'pl',
-  examDate: null,
-  newMode: 'auto',
-  newPerDay: 15,
-  production: false,
-  autoSpeak: false,
-  pinyinOpen: false,
-  theme: 'auto',
-  speechRate: 0.8,
-}
+export { DEFAULT_SETTINGS }
 
 export const cards = signal<Record<string, CardRec>>({})
 export const logs = signal<LogRec[]>([])
@@ -46,13 +37,33 @@ export async function loadAll(): Promise<void> {
   loaded.value = true
 }
 
+/** Powiadomienia dla synchronizacji z chmurą (ustawiane w cloud.ts). */
+export const hooks: { changed: (keys: StoreKey[]) => void; logRemoved: (log: LogRec) => void } = {
+  changed: () => {},
+  logRemoved: () => {},
+}
+
 let chain: Promise<unknown> = Promise.resolve()
-/** Zapis kolejno, żeby starszy zapis nie nadpisał nowszego. */
+/** Zapis kolejno, żeby starszy zapis nie nadpisał nowszego. Zmiana z apki trafia też do chmury. */
 export function persist(...keys: StoreKey[]): Promise<unknown> {
+  hooks.changed(keys)
+  return persistLocal(...keys)
+}
+
+/** Zapis tylko na urządzeniu (np. dane, które właśnie przyszły z chmury). */
+export function persistLocal(...keys: StoreKey[]): Promise<unknown> {
   if (!db) return Promise.resolve()
   const entries = keys.map((k) => [k, (SIGNALS[k] as { value: unknown }).value] as [IDBValidKey, unknown])
   chain = chain.then(() => setMany(entries, db)).catch((e) => console.error('Zapis nie powiódł się', e))
   return chain
+}
+
+export async function readMeta<T>(key: string): Promise<T | undefined> {
+  return db ? get<T>(key, db) : undefined
+}
+
+export async function writeMeta(key: string, value: unknown): Promise<void> {
+  if (db) await set(key, value, db)
 }
 
 export async function savePlan(plan: DayPlan): Promise<void> {
