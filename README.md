@@ -36,6 +36,14 @@ Czcionkę przycina `scripts/subset-font.sh` do znaków używanych w apce.
 service worker liczy sam na telefonie. Sekrety repo: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`,
 `PUSH_SUBSCRIPTIONS` (tablica JSON subskrypcji; kod do skopiowania jest w Ustawieniach apki).
 
+## Konto i chmura
+Logowanie jest dobrowolne. Postęp zapisuje się najpierw w IndexedDB, a w tle trafia do Supabase
+(`src/lib/cloud.ts`, łączenie zmian z dwóch urządzeń w `src/lib/merge.ts`). Adres i klucz publiczny
+projektu są w `src/lib/cloud-config.ts`; puste wartości wyłączają chmurę. Schemat bazy z RLS jest w
+`supabase/migrations/`. Baza przyjmuje tylko jedno konto. Workflow przypomnień codziennie woła `ping()`,
+żeby darmowy projekt nie usnął (zmienne repo `SUPABASE_URL`, `SUPABASE_KEY`).
+Test dwóch urządzeń z prawdziwą bazą: `E2E_EMAIL=… E2E_PASS=… npx playwright test cloud`.
+
 ## Źródła i licencje
 - Lista słów HSK 3.0 (L1–L3) i tabela kluczy: materiał użytkownika (oficjalna lista HSK 3.0).
 - Stary HSK 1–2: [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary), MIT (`licenses/`).

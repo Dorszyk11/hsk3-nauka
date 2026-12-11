@@ -23,6 +23,9 @@ create table public.review_log (
 );
 create index review_log_user_created on public.review_log (user_id, created_at);
 
+-- bez logowania nie ma dostępu do tabel (ani do ich opisu w GraphQL)
+revoke all on table public.state, public.review_log from anon;
+
 alter table public.state enable row level security;
 alter table public.review_log enable row level security;
 
