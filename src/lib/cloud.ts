@@ -260,6 +260,8 @@ const MESSAGES: [RegExp, string][] = [
   [/at least (\d+) characters/i, 'Hasło musi mieć co najmniej $1 znaków.'],
   [/email not confirmed/i, 'Najpierw potwierdź adres e-mail (link w mailu), potem zaloguj się.'],
   [/rate limit|too many/i, 'Za dużo prób w krótkim czasie. Spróbuj za kilka minut.'],
+  [/error sending confirmation/i, 'Nie udało się wysłać maila z potwierdzeniem. W panelu Supabase wyłącz „Confirm email” i spróbuj jeszcze raz.'],
+  [/error sending/i, 'Nie udało się wysłać maila. Spróbuj za kilka minut.'],
   [/invalid.*email|unable to validate email/i, 'To nie wygląda na poprawny adres e-mail.'],
   [/failed to fetch|network|load failed/i, 'Brak połączenia z internetem.'],
 ]
