@@ -113,7 +113,8 @@ export interface PinyinItem {
   options: Word[]
 }
 
-function similarity(a: Word, b: Word): number {
+/** Podobieństwo dwóch słów: ten sam pinyin, wspólne znaki, ten sam poziom. */
+export function similarity(a: Word, b: Word): number {
   const sa = toneless(a.p)
   const sb = toneless(b.p)
   let s = 0
