@@ -14,6 +14,12 @@ zadania jak na egzaminie (czytanie i pisanie), gramatykę, wykresy postępów i 
 - **1013 słów:** 300 (HSK 1) + 200 (HSK 2) + 500 (HSK 3) z nowego sylabusa oraz 13 słów ze starego HSK 1–2,
   których nowa lista już nie ma. Każde słowo ma pinyin, polskie i angielskie znaczenie oraz zdanie przykładowe.
 - **Fiszki z powtórkami według algorytmu FSRS** (ts-fsrs). Na start jest szybki przegląd HSK 1–2 („znam / nie znam”).
+- **Nowe słowo w 3 krokach** (jak w Duolingo): poznanie, wybór znaczenia z 4 odpowiedzi, ułożenie słowa
+  z kafelków ze znakami. Kroki przeplatają się z innymi kartami, a po pomyłce krok wraca później. Do powtórek FSRS
+  słowo trafia po kroku 3: bez pomyłek jako „Dobrze”, z pomyłkami jako „Trudne”. Logika: `src/lib/learn.ts`,
+  ekrany: `src/screens/StudySteps.tsx`.
+- **Tryb geniusz** (Ustawienia): każda fiszka to „znaczenie → wpisz znaki” chińską klawiaturą, a apka sama
+  sprawdza odpowiedź. Przechodzi też słowo o tym samym znaczeniu (汉语 / 中文) i wersja bez końcowego 儿.
 - **Ćwiczenia:** dopasowanie zdań, słowo do luki, krótkie teksty, znak z pinyinu, zdanie z podanym słowem,
   układanie zdań i test próbny na czas. Słuchania (30 z 70 zadań egzaminu) apka nie ćwiczy.
 - **Gramatyka:** 32 konstrukcje z przykładami i ćwiczeniem szyku oraz 20 kluczy znaków.

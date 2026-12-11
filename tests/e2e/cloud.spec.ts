@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
-import { open, shot } from './helpers'
+import { learnWords, open, shot } from './helpers'
 
 // Test z prawdziwą chmurą: dwa „urządzenia” (osobne przeglądarki) z jednym kontem testowym.
 // Uruchamiany tylko z danymi konta: E2E_EMAIL=… E2E_PASS=… npx playwright test cloud
@@ -26,11 +26,7 @@ async function signIn(page: Page) {
 
 async function rateNew(page: Page, n: number) {
   await page.getByRole('button', { name: 'Ucz się' }).click()
-  for (let i = 0; i < n; i++) {
-    await page.getByRole('button', { name: 'Pokaż odpowiedź' }).click()
-    await page.getByRole('group', { name: 'Jak dobrze pamiętasz?' }).getByRole('button', { name: /Łatwe/ }).click()
-    await page.waitForTimeout(500)
-  }
+  await learnWords(page, n)
   await page.getByRole('button', { name: 'Zakończ naukę' }).click()
 }
 

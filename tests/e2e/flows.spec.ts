@@ -1,8 +1,13 @@
-import { expect, test } from '@playwright/test'
-import { open, shot } from './helpers'
+import { expect, test, type Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { dueCard, learnWords, open, playStep, seed, shot, stepKey, type Known } from './helpers'
+
+const WORDS: { id: number; h: string }[] = JSON.parse(readFileSync('src/data/words.json', 'utf8'))
+const hanzi = (id: string | number) => WORDS.find((w) => w.id === Number(id))!.h
 
 test('fiszki: pinyin zasłonięty, odsłanianie z boku, odwrót po polsku, ocena', async ({ page }) => {
   const errors = await open(page)
+  await seed(page, { cards: { '601': dueCard(), '602': dueCard() } })
   await page.getByRole('button', { name: 'Ucz się' }).click()
   const card = page.locator('.flash').first()
   await expect(card).toBeVisible()
@@ -32,9 +37,7 @@ test('postęp zostaje po przeładowaniu', async ({ page }) => {
   await open(page)
   const before = await page.locator('.plan-stat .n').nth(1).textContent()
   await page.getByRole('button', { name: 'Ucz się' }).click()
-  await page.getByRole('button', { name: 'Pokaż odpowiedź' }).click()
-  await page.getByRole('group', { name: 'Jak dobrze pamiętasz?' }).getByRole('button', { name: /Łatwe/ }).click()
-  await page.waitForTimeout(500)
+  await learnWords(page, 1)
   await page.getByRole('button', { name: 'Zakończ naukę' }).click()
   const after = await page.locator('.plan-stat .n').nth(1).textContent()
   expect(Number(after)).toBe(Number(before) - 1)
@@ -44,12 +47,11 @@ test('postęp zostaje po przeładowaniu', async ({ page }) => {
   await shot(page, 'flow-04-progress-after')
 })
 
-test('język tłumaczeń: angielski na odwrocie karty', async ({ page }) => {
+test('język tłumaczeń: angielski na karcie nowego słowa', async ({ page }) => {
   await open(page, '#/settings')
   await page.getByRole('group', { name: 'Język tłumaczeń' }).getByRole('button', { name: 'English' }).click()
   await page.goto('#/study')
-  await page.getByRole('button', { name: /Show answer|Pokaż odpowiedź/ }).click()
-  const meaning = await page.locator('.flash .back .meaning, .flash .back .mean').first().textContent()
+  const meaning = await page.locator('.step-card[data-step="intro"] .meaning').first().textContent()
   expect(meaning).toMatch(/[a-z]/)
   expect(meaning).not.toMatch(/[ąćęłńóśźż]/)
   await shot(page, 'flow-05-english-back')
@@ -85,5 +87,120 @@ test('ćwiczenie „Słowo do luki” do końca i wynik', async ({ page }) => {
 test('ułóż zdanie: poprawna kolejność przechodzi', async ({ page }) => {
   const errors = await open(page, '#/grammar/ba')
   await shot(page, 'flow-09-grammar-ba')
+  expect(errors).toEqual([])
+})
+
+/** Przechodzi (bez pomyłek) kroki innych słów, aż na ekranie będzie `step` słowa `id`. Zwraca, ile innych słów zaliczono. */
+async function until(page: Page, known: Known, step: string, id: string): Promise<number> {
+  let passed = 0
+  for (let i = 0; i < 60; i++) {
+    const card = page.locator('.step-card').first()
+    await expect(card).toBeVisible()
+    if ((await card.getAttribute('data-step')) === step && (await card.getAttribute('data-word-id')) === id) return passed
+    const done = await playStep(page, known)
+    if (done.step === 'build' || done.step === 'type') passed++
+  }
+  throw new Error(`nie doszło do ${step}:${id}`)
+}
+
+test('nowe słowo w 3 krokach: pomyłki wracają później, zaliczenie i cofnięcie @small', async ({ page }, info) => {
+  const tag = info.project.name
+  // na SE w trybie ciemnym, żeby zrzuty pokazały oba motywy
+  const errors = await open(page, '#/today', { theme: tag === 'iphone-se' ? 'dark' : 'light' })
+  const newLeft = page.locator('.plan-stat .n').nth(1)
+  const before = Number(await newLeft.textContent())
+  await page.getByRole('button', { name: 'Ucz się' }).click()
+  const card = page.locator('.step-card').first()
+  await expect(card).toHaveAttribute('data-step', 'intro')
+  const id = (await card.getAttribute('data-word-id'))!
+  const known: Known = new Map()
+  await shot(page, `step-1-intro-${tag}`)
+  await playStep(page, known)
+  const m = known.get(id)!.m
+  let others = await until(page, known, 'choice', id)
+
+  // krok 2: zła odpowiedź, poprawna się podświetla, krok wraca później
+  await shot(page, `step-2-choice-${tag}`)
+  const group = page.getByRole('group', { name: 'Co to znaczy?' })
+  await expect(group.getByRole('button')).toHaveCount(4)
+  const texts = (await group.getByRole('button').allTextContents()).map((x) => x.trim())
+  await group.getByRole('button').nth(texts.findIndex((x) => x !== m)).click()
+  await expect(group.locator('.choice.bad')).toHaveCount(1)
+  await expect(group.locator('.choice.ok')).toHaveText(m)
+  await shot(page, `step-2-choice-wrong-${tag}`)
+  await page.getByRole('button', { name: 'Dalej', exact: true }).click()
+  await expect(card).not.toHaveAttribute('data-word-id', id)
+  others += await until(page, known, 'choice', id)
+  await group.getByRole('button', { name: m, exact: true }).click()
+  await expect.poll(() => stepKey(page)).not.toBe(`choice:${id}`)
+
+  // krok 3: kafelki, najpierw same zmyłki
+  others += await until(page, known, 'build', id)
+  await shot(page, `step-3-build-${tag}`)
+  const h = hanzi(id)
+  const tiles = page.getByLabel('Znaki do ułożenia')
+  const decoys = tiles.getByRole('button').filter({ hasNotText: new RegExp(`[${h}]`) })
+  for (let i = 0; i < [...h].length; i++) await decoys.first().click()
+  await expect(page.locator('.slots.bad')).toBeVisible()
+  await expect(card.locator('.step-result .han')).toHaveText(h)
+  await shot(page, `step-3-build-wrong-${tag}`)
+  await page.getByRole('button', { name: 'Dalej', exact: true }).click()
+  others += await until(page, known, 'build', id)
+  for (const ch of h) await tiles.getByRole('button', { name: ch, exact: true }).first().click()
+  await expect(page.locator('.slots.ok')).toBeVisible()
+  await shot(page, `step-3-build-ok-${tag}`)
+  await page.getByRole('button', { name: 'Dalej', exact: true }).click()
+  await expect(card).not.toHaveAttribute('data-step', 'build')
+
+  // cofnięcie zaliczenia wraca do kafelków i nie liczy słowa
+  await page.getByRole('button', { name: 'Cofnij ostatnią ocenę' }).click()
+  await expect(card).toHaveAttribute('data-step', 'build')
+  await expect(card).toHaveAttribute('data-word-id', id)
+  await page.getByRole('button', { name: 'Zakończ naukę' }).click()
+  await expect(newLeft).toHaveText(String(before - others))
+
+  // jeszcze raz do końca: teraz słowo się liczy
+  await page.getByRole('button', { name: 'Ucz się' }).click()
+  await learnWords(page, 1)
+  await page.getByRole('button', { name: 'Zakończ naukę' }).click()
+  await expect(newLeft).toHaveText(String(before - others - 1))
+  expect(errors).toEqual([])
+})
+
+test('tryb geniusz: wpisywanie znaków przy powtórce i nowym słowie @small', async ({ page }, info) => {
+  const errors = await open(page, '#/settings')
+  const tag = info.project.name
+  await page.getByRole('switch', { name: 'Tryb geniusz' }).click()
+  await expect(page.getByText(/Dodaj nową klawiaturę/)).toBeVisible()
+  await expect(page.getByRole('switch', { name: 'Fiszki w drugą stronę' })).toBeDisabled()
+  await shot(page, `genius-settings-${tag}`)
+  await seed(page, { cards: { '601': dueCard(), '602': dueCard() } })
+  await page.goto('#/study')
+  const card = page.locator('.step-card').first()
+  await expect(card).toHaveAttribute('data-step', 'type')
+  await shot(page, `genius-1-type-${tag}`)
+
+  // dobrze, zatwierdzone Enterem: trzy przyciski oceny
+  const first = (await card.getAttribute('data-word-id'))!
+  await page.getByLabel('Wpisz znaki').fill(hanzi(first))
+  await page.getByLabel('Wpisz znaki').press('Enter')
+  const rate = page.getByRole('group', { name: 'Jak dobrze pamiętasz?' })
+  await expect(rate.getByRole('button')).toHaveCount(3)
+  await shot(page, `genius-2-ok-${tag}`)
+  await rate.getByRole('button', { name: /Dobrze/ }).click()
+  await expect(card).not.toHaveAttribute('data-word-id', first)
+
+  // źle: poprawna odpowiedź, „Uznaj mimo to” daje oceny
+  await page.getByLabel('Wpisz znaki').fill('错')
+  await page.getByRole('button', { name: 'Sprawdź' }).click()
+  await expect(card.locator('.wrong-typed')).toHaveText('错')
+  await shot(page, `genius-3-wrong-${tag}`)
+  await page.getByRole('button', { name: 'Uznaj mimo to' }).click()
+  await rate.getByRole('button', { name: /Trudne/ }).click()
+
+  // nowe słowo: krok 3 to wpisywanie zamiast kafelków
+  const steps = await learnWords(page, 1)
+  expect(steps).toContain('type')
+  expect(steps).not.toContain('build')
   expect(errors).toEqual([])
 })

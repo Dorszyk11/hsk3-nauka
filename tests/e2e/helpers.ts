@@ -48,3 +48,80 @@ export async function clippedText(page: Page) {
     return out
   })
 }
+
+/** Karta FSRS w powtórkach, z terminem na teraz (do testów zwykłej fiszki i trybu geniusz). */
+export function dueCard(now = Date.now()) {
+  return { due: now - 60_000, stability: 10, difficulty: 5, scheduled_days: 10, learning_steps: 0, reps: 3, lapses: 0, state: 2, last_review: now - 10 * 86_400_000 }
+}
+
+/** Zapisuje dane wprost w IndexedDB apki (baza hsk3-nauka, magazyn kv) i przeładowuje stronę. */
+export async function seed(page: Page, data: Record<string, unknown>) {
+  await page.evaluate(async (data) => {
+    await new Promise<void>((resolve, reject) => {
+      const req = indexedDB.open('hsk3-nauka')
+      req.onerror = () => reject(req.error)
+      req.onsuccess = () => {
+        const db = req.result
+        const tx = db.transaction('kv', 'readwrite')
+        for (const [k, v] of Object.entries(data)) tx.objectStore('kv').put(v, k)
+        tx.oncomplete = () => {
+          db.close()
+          resolve()
+        }
+        tx.onerror = () => reject(tx.error)
+      }
+    })
+  }, data)
+  await page.reload()
+  await expect(page.locator('main').first()).toBeVisible()
+}
+
+export async function stepKey(page: Page) {
+  const card = page.locator('.step-card')
+  if (!(await card.count())) return 'brak'
+  return `${await card.first().getAttribute('data-step')}:${await card.first().getAttribute('data-word-id')}`
+}
+
+export type Known = Map<string, { h: string; m: string }>
+
+/**
+ * Jeden krok nowego słowa, bez pomyłki. Znaczenie i znaki zapamiętuje z karty poznania.
+ * Zwraca krok i id słowa; krok „build” albo „type” to zaliczenie słowa.
+ */
+export async function playStep(page: Page, known: Known): Promise<{ step: string; id: string }> {
+  const card = page.locator('.step-card').first()
+  await expect(card).toBeVisible()
+  const step = (await card.getAttribute('data-step'))!
+  const id = (await card.getAttribute('data-word-id'))!
+  if (step === 'intro') {
+    const h = (await card.locator('.tzg').getAttribute('aria-label'))!
+    const m = (await card.locator('.meaning').textContent())!.trim()
+    known.set(id, { h, m })
+    await page.getByRole('button', { name: 'Dalej', exact: true }).click()
+  } else if (step === 'choice') {
+    await page.getByRole('group', { name: 'Co to znaczy?' }).getByRole('button', { name: known.get(id)!.m, exact: true }).click()
+  } else if (step === 'build') {
+    const tiles = page.getByLabel('Znaki do ułożenia')
+    for (const ch of known.get(id)!.h) await tiles.getByRole('button', { name: ch, exact: true }).first().click()
+    await page.getByRole('button', { name: 'Dalej', exact: true }).click()
+  } else if (step === 'type') {
+    await page.getByLabel('Wpisz znaki').fill(known.get(id)!.h)
+    await page.getByRole('button', { name: 'Sprawdź' }).click()
+    await page.getByRole('button', { name: 'Dalej', exact: true }).click()
+  } else throw new Error(`nieoczekiwany krok: ${step}`)
+  await expect.poll(() => stepKey(page)).not.toBe(`${step}:${id}`)
+  return { step, id }
+}
+
+/** Przechodzi kroki nowych słów bez pomyłek, aż `n` słów zostanie zaliczonych. Zwraca listę kroków. */
+export async function learnWords(page: Page, n: number, known: Known = new Map()): Promise<string[]> {
+  const steps: string[] = []
+  let passed = 0
+  while (passed < n) {
+    expect(steps.length, 'za dużo kroków').toBeLessThan(200)
+    const { step } = await playStep(page, known)
+    steps.push(step)
+    if (step === 'build' || step === 'type') passed++
+  }
+  return steps
+}
