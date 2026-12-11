@@ -44,7 +44,7 @@ export function rateCard(key: string, rating: Rating, at = Date.now()): { rec: C
   const wasNew = !prev
   const next = { ...cards.value, [key]: rec }
   // przy włączonym kierunku PL→汉字 karta odwrotna powstaje, gdy słowo przejdzie do powtórek
-  if (settings.value.production && !key.endsWith('p') && rec.state === 2 && !next[`${key}p`]) {
+  if (settings.value.production && !settings.value.genius && !key.endsWith('p') && rec.state === 2 && !next[`${key}p`]) {
     next[`${key}p`] = { ...rec, due: at, state: 0, reps: 0, lapses: 0, scheduled_days: 0, stability: 0, difficulty: 0, learning_steps: 0 }
     delete next[`${key}p`].last_review
   }

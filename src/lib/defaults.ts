@@ -6,6 +6,7 @@ export const DEFAULT_SETTINGS: Settings = {
   newMode: 'auto',
   newPerDay: 15,
   production: false,
+  genius: false,
   autoSpeak: false,
   pinyinOpen: false,
   theme: 'auto',

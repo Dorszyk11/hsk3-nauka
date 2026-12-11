@@ -19,6 +19,19 @@ describe('zapis w IndexedDB', () => {
     expect(cards.value['501']).toEqual(before)
     expect(logs.value.length).toBe(1)
   })
+  it('fiszki w drugą stronę: karta „p” powstaje przy przejściu do powtórek, ale nie w trybie geniusz', () => {
+    const at = new Date('2026-12-11T10:00:00').getTime()
+    const review = { due: at, stability: 10, difficulty: 5, scheduled_days: 10, learning_steps: 0, reps: 3, lapses: 0, state: 2 as const, last_review: at - 10 * 86_400_000 }
+    const before = settings.value
+    cards.value = { ...cards.value, '600': review, '601': review }
+    settings.value = { ...before, production: true, genius: false }
+    rateCard('600', 3, at)
+    expect(cards.value['600p']).toBeTruthy()
+    settings.value = { ...before, production: true, genius: true }
+    rateCard('601', 3, at)
+    expect(cards.value['601p']).toBeUndefined()
+    settings.value = before
+  })
   it('przegląd „znam” tworzy kartę w powtórkach, cofnięcie ją usuwa', () => {
     const u = triageMark(7, true)
     expect(cards.value['7'].state).toBe(2)

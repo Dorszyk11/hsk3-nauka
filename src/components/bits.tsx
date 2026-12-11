@@ -110,8 +110,8 @@ export function Sheet({ onClose, children, label }: { onClose: () => void; child
   )
 }
 
-export function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
-  return <button class="switch" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} />
+export function Switch({ on, onChange, label, disabled }: { on: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
+  return <button class="switch" role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={() => onChange(!on)} />
 }
 
 export function Seg2<T extends string>({

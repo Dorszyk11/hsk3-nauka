@@ -142,10 +142,27 @@ export function Settings() {
         <div class="setting">
           <div class="main">
             Fiszki w drugą stronę
-            <div class="sub">Także znaczenie → 汉字, gdy słowo przejdzie do powtórek</div>
+            <div class="sub">
+              {s.genius ? 'W trybie geniusz każda fiszka jest już w tę stronę' : 'Także znaczenie → 汉字, gdy słowo przejdzie do powtórek'}
+            </div>
           </div>
-          <Switch label="Fiszki w drugą stronę" on={s.production} onChange={(v) => update({ production: v })} />
+          <Switch label="Fiszki w drugą stronę" on={s.production && !s.genius} disabled={s.genius} onChange={(v) => update({ production: v })} />
         </div>
+        <div class="setting">
+          <div class="main">
+            Tryb geniusz
+            <div class="sub">Każdą fiszkę odpowiadasz, wpisując znaki chińską klawiaturą</div>
+          </div>
+          <Switch label="Tryb geniusz" on={s.genius} onChange={(v) => update({ genius: v })} />
+        </div>
+        {s.genius && (
+          <div class="setting" style={{ display: 'block' }}>
+            <p class="muted" style={{ margin: 0, fontSize: '14px' }}>
+              Nie masz chińskiej klawiatury? W iPhonie: Ustawienia → Ogólne → Klawiatura → Klawiatury → Dodaj nową klawiaturę → Chiński
+              uproszczony → Pinyin – QWERTY. Podczas nauki przełączasz ją przyciskiem 🌐.
+            </p>
+          </div>
+        )}
       </div>
 
       <div class="section-label">Wymowa</div>

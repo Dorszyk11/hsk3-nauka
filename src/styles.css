@@ -1397,6 +1397,10 @@ button {
   transition: transform 0.2s;
 }
 
+.switch:disabled {
+  opacity: 0.4;
+}
+
 .switch[aria-checked='true'] {
   background: var(--jade);
 }

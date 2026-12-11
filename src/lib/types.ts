@@ -114,6 +114,8 @@ export interface Settings {
   newMode: 'auto' | 'manual'
   newPerDay: number
   production: boolean
+  /** Każda fiszka: znaczenie → wpisz znaki chińską klawiaturą. */
+  genius: boolean
   autoSpeak: boolean
   pinyinOpen: boolean
   theme: Theme
