@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newQueue, perDay, triageQueue } from '../../src/lib/plan'
-import { buildQueue, requeue } from '../../src/lib/session'
+import { buildQueue, requeue, scheduleStep, type QItem } from '../../src/lib/session'
 import { DEFAULT_SETTINGS } from '../../src/lib/store'
 import type { CardRec, Word } from '../../src/lib/types'
 
@@ -53,5 +53,40 @@ describe('sesja', () => {
     expect(again[3].key).toBe('1')
     const later = requeue(q.slice(1), q[0], card(86_400_000), 0)
     expect(later.length).toBe(6)
+  })
+  it('nowe słowo zaczyna od poznania, powtórka to zwykła fiszka', () => {
+    const q = buildQueue({ '1': card(10) }, [501], 1000)
+    expect(q.map((x) => [x.key, x.step, x.miss])).toEqual([
+      ['1', 'review', 0],
+      ['501', 'intro', 0],
+    ])
+  })
+  it('następny krok wraca 3 pozycje dalej, a przy krótkiej kolejce na koniec', () => {
+    const q = buildQueue({}, [1, 2, 3, 4, 5], 0)
+    const next = scheduleStep(q.slice(1), q[0], 'choice')
+    expect(next.map((x) => `${x.key}${x.step[0]}`)).toEqual(['2i', '3i', '4i', '1c', '5i'])
+    const short = scheduleStep([q[1]], q[0], 'build')
+    expect(short.map((x) => `${x.key}${x.step[0]}`)).toEqual(['2i', '1b'])
+  })
+  it('tryb geniusz: karta w drugą stronę odpada, gdy w sesji jest już to samo słowo', () => {
+    const cards = { '12': card(10), '12p': card(20), '13p': card(30) }
+    expect(buildQueue(cards, [], 1000, { genius: true }).map((x) => x.key)).toEqual(['12', '13p'])
+    expect(buildQueue(cards, [], 1000).map((x) => x.key)).toEqual(['12', '12p', '13p'])
+  })
+  it('same nowe słowa, wszystko zaliczane: to samo słowo pod rząd tylko, gdy nic innego nie zostało', () => {
+    for (const n of [1, 2, 3, 4, 5, 6, 9, 15]) {
+      let q: QItem[] = buildQueue({}, Array.from({ length: n }, (_, i) => i + 1), 0)
+      const order = { intro: 'choice', choice: 'build' } as const
+      let steps = 0
+      while (q.length) {
+        const it = q[0]
+        const others = q.slice(1).some((x) => x.key !== it.key)
+        const nxt = it.step === 'intro' || it.step === 'choice' ? order[it.step] : null
+        q = nxt ? scheduleStep(q.slice(1), it, nxt) : q.slice(1)
+        if (others && q.length) expect(q[0].key, `${n} słów, krok ${steps}`).not.toBe(it.key)
+        steps++
+      }
+      expect(steps).toBe(3 * n)
+    }
   })
 })
