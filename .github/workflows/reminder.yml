@@ -1,0 +1,44 @@
+name: Przypomnienie o nauce
+
+on:
+  schedule:
+    - cron: '0 17 * * *' # 19:00 w Warszawie latem
+    - cron: '0 18 * * *' # 19:00 w Warszawie zimą
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Wyślij teraz (test)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-package-lock web-push@4
+      - name: Wyślij przypomnienie
+        run: node scripts/send-push.mjs
+        env:
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}
+          SCHEDULE: ${{ github.event.schedule }}
+          FORCE: ${{ inputs.force }}
+      # GitHub wyłącza zaplanowane workflowy po 60 dniach bez commitów.
+      # Raz w miesiącu pusty commit podtrzymuje przypomnienia.
+      - name: Podtrzymanie harmonogramu
+        if: github.event_name == 'schedule' && github.event.schedule == '0 18 * * *'
+        run: |
+          if [ "$(date -u +%d)" = "01" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Podtrzymanie harmonogramu przypomnień"
+            git push
+          fi
