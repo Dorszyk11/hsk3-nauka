@@ -1,43 +1,43 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { WORD_BY_ID } from '../lib/data'
 import { go } from '../lib/router'
-import { buildQueue, requeue, type QItem } from '../lib/session'
+import { buildQueue, requeue, scheduleStep, type QItem } from '../lib/session'
+import { gradeRating } from '../lib/learn'
 import { intervalLabel, preview, RATINGS, type Rating } from '../lib/srs'
 import { cards, settings } from '../lib/store'
 import { addReport, newLeft, queueNew, rateCard, undoRate, type Undo } from '../lib/actions'
 import { speak } from '../lib/tts'
 import { PenMark, Ruby, Sheet, SpeakBtn, Tianzige, toast, tr } from '../components/bits'
-import { IClose, IEye, IEyeOff, IFlag, IUndo } from '../components/icons'
+import { IClose, IFlag, IUndo } from '../components/icons'
 import type { Word } from '../lib/types'
 import { plural } from '../lib/core'
+import { BuildCard, ChoiceCard, IntroCard, levelTag, PinyinSlot, TypeCard } from './StudySteps'
 
 const LABELS: Record<Rating, string> = { 1: 'Nie wiem', 2: 'Trudne', 3: 'Dobrze', 4: 'Łatwe' }
 const PEN: Record<Rating, 'bad' | 'half' | 'ok'> = { 1: 'bad', 2: 'half', 3: 'ok', 4: 'ok' }
-
-function levelTag(w: Word) {
-  return w.t === 'S' ? `HSK ${w.l} · stary` : `HSK ${w.l}`
-}
 
 export function Study({ extra = false }: { extra?: boolean }) {
   const [queue, setQueue] = useState<QItem[]>(() => {
     const now = Date.now()
     const fresh = queueNew.value.slice(0, extra ? 5 : newLeft.value)
-    return extra ? buildQueue({}, fresh, now) : buildQueue(cards.value, fresh, now)
+    return buildQueue(extra ? {} : cards.value, fresh, now, { genius: settings.value.genius })
   })
-  const [total] = useState(() => queue.length)
+  // nowe słowo to trzy kroki: poznanie, wybór z 4, kafelki (albo wpisanie)
+  const [total] = useState(() => queue.length + 2 * queue.filter((q) => q.isNew).length)
   const [done, setDone] = useState(0)
   const [stats, setStats] = useState({ reviews: 0, fresh: 0, ok: 0 })
   const [flipped, setFlipped] = useState(false)
   const [showPy, setShowPy] = useState(settings.value.pinyinOpen)
   const [showExPy, setShowExPy] = useState(false)
   const [mark, setMark] = useState<Rating | null>(null)
-  const [undos, setUndos] = useState<{ u: Undo; item: QItem; queue: QItem[] }[]>([])
+  const [undos, setUndos] = useState<{ u?: Undo; r?: Rating; item: QItem; queue: QItem[] }[]>([])
   const [report, setReport] = useState(false)
   const [busy, setBusy] = useState(false)
   const [cardKey, setCardKey] = useState(0)
   const item = queue[0]
   const word = item ? WORD_BY_ID.get(item.wordId) : undefined
   const isProd = item?.dir === 'p'
+  const genius = settings.value.genius
 
   const intervals = useMemo(() => (item ? preview(cards.value[item.key], Date.now()) : null), [item?.key, cardKey])
 
@@ -48,49 +48,79 @@ export function Study({ extra = false }: { extra?: boolean }) {
     if (settings.value.autoSpeak) speak(word.h, settings.value.speechRate)
   }
 
-  const rate = (r: Rating) => {
-    if (!item || !flipped || busy) return
+  const showNext = (next: QItem[]) => {
+    setMark(null)
+    setFlipped(false)
+    setShowPy(settings.value.pinyinOpen)
+    setShowExPy(false)
+    setQueue(next)
+    setDone((d) => d + 1)
+    setCardKey((k) => k + 1)
+    setBusy(false)
+  }
+
+  /** Ocena powtórki: z fiszki (po odwróceniu, z animacją) albo z karty wpisywania. */
+  const rateReview = (r: Rating, animate: boolean) => {
+    if (!item || busy) return
     setBusy(true)
     const { rec, undo } = rateCard(item.key, r)
-    setMark(r)
-    setStats((s) => ({
-      reviews: s.reviews + (item.isNew ? 0 : 1),
-      fresh: s.fresh + (item.isNew ? 1 : 0),
-      ok: s.ok + (r > 1 ? 1 : 0),
-    }))
+    setStats((s) => ({ reviews: s.reviews + 1, fresh: s.fresh, ok: s.ok + (r > 1 ? 1 : 0) }))
     const rest = requeue(queue.slice(1), item, rec, Date.now())
-    setUndos((u) => [...u.slice(-9), { u: undo, item, queue }])
-    setTimeout(() => {
-      setMark(null)
-      setFlipped(false)
-      setShowPy(settings.value.pinyinOpen)
-      setShowExPy(false)
-      setQueue(rest)
-      setDone((d) => d + 1)
-      setCardKey((k) => k + 1)
-      setBusy(false)
-    }, 420)
+    setUndos((u) => [...u.slice(-9), { u: undo, r, item, queue }])
+    if (!animate) return showNext(rest)
+    setMark(r)
+    setTimeout(() => showNext(rest), 420)
+  }
+
+  const rate = (r: Rating) => {
+    if (flipped) rateReview(r, true)
+  }
+
+  /** Krok nowego słowa: pomyłka powtarza krok później, zaliczony krok 3 tworzy kartę FSRS. */
+  const stepDone = (ok: boolean, hinted = false) => {
+    if (!item || busy) return
+    const rest = queue.slice(1)
+    const cur: QItem = { ...item, miss: item.miss + (ok ? 0 : 1), hinted: item.hinted || hinted }
+    if (!ok) {
+      setUndos((u) => [...u.slice(-9), { item, queue }])
+      return showNext(scheduleStep(rest, cur, item.step))
+    }
+    if (item.step === 'intro' || item.step === 'choice') {
+      setUndos((u) => [...u.slice(-9), { item, queue }])
+      return showNext(scheduleStep(rest, cur, item.step === 'intro' ? 'choice' : 'build'))
+    }
+    const r = gradeRating(cur.miss, !!cur.hinted)
+    const { undo } = rateCard(item.key, r)
+    setStats((s) => ({ reviews: s.reviews, fresh: s.fresh + 1, ok: s.ok + 1 }))
+    setUndos((u) => [...u.slice(-9), { u: undo, r, item, queue }])
+    // zaliczone słowo nie wraca w tej sesji: przeszło już trzy kroki
+    showNext(rest)
   }
 
   const undo = () => {
     const last = undos[undos.length - 1]
     if (!last || busy) return
-    undoRate(last.u)
+    if (last.u) {
+      undoRate(last.u)
+      const fresh = last.item.step !== 'review'
+      setStats((s) => ({
+        reviews: s.reviews - (fresh ? 0 : 1),
+        fresh: s.fresh - (fresh ? 1 : 0),
+        ok: s.ok - ((last.r ?? 1) > 1 ? 1 : 0),
+      }))
+    }
     setUndos(undos.slice(0, -1))
     setQueue(last.queue)
     setDone((d) => Math.max(0, d - 1))
-    setStats((s) => ({
-      reviews: s.reviews - (last.item.isNew ? 0 : 1),
-      fresh: s.fresh - (last.item.isNew ? 1 : 0),
-      ok: s.ok,
-    }))
-    setFlipped(true)
+    // przy zwykłej fiszce wracamy do odwróconej karty, żeby od razu ocenić ponownie
+    setFlipped(last.item.step === 'review' && !genius)
+    setMark(null)
     setCardKey((k) => k + 1)
   }
 
   const keyRef = useRef<(e: KeyboardEvent) => void>(() => undefined)
   keyRef.current = (e: KeyboardEvent) => {
-    if (report) return
+    if (report || !item || item.step !== 'review' || genius) return
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault()
       flip()
@@ -120,7 +150,7 @@ export function Study({ extra = false }: { extra?: boolean }) {
             <p>
               {stats.reviews} {plural(stats.reviews, 'powtórka', 'powtórki', 'powtórek')}, {stats.fresh}{' '}
               {plural(stats.fresh, 'nowe słowo', 'nowe słowa', 'nowych słów')}
-              {stats.reviews + stats.fresh > 0 && `, pamiętane ${Math.round((stats.ok / Math.max(1, done)) * 100)}%`}.
+              {stats.reviews + stats.fresh > 0 && `, pamiętane ${Math.round((stats.ok / Math.max(1, stats.reviews + stats.fresh)) * 100)}%`}.
             </p>
           )}
         </div>
@@ -139,8 +169,8 @@ export function Study({ extra = false }: { extra?: boolean }) {
   const meaning = tr(word)
   const other = settings.value.lang === 'en' ? word.pl : word.en
 
-  return (
-    <main class="screen full">
+  const top = (
+    <>
       <div class="study-top">
         <button class="icon-btn" aria-label="Zakończ naukę" onClick={() => go('/today')}>
           <IClose />
@@ -155,6 +185,44 @@ export function Study({ extra = false }: { extra?: boolean }) {
       <div class="progress" aria-hidden="true">
         <i style={{ width: `${(done / Math.max(1, done + queue.length)) * 100}%` }} />
       </div>
+    </>
+  )
+
+  const reportSheet = report && (
+    <ReportSheet
+      word={word}
+      onClose={() => setReport(false)}
+      onSend={(note) => {
+        addReport(`word:${word.id}`, `${word.h} · ${word.p} · ${word.pl}`, note)
+        setReport(false)
+        toast('Zapisane. Zgłoszenie trafi do kopii zapasowej.')
+      }}
+    />
+  )
+
+  if (item.step !== 'review' || genius) {
+    let body
+    if (item.step === 'intro') body = <IntroCard key={cardKey} word={word} onNext={() => stepDone(true)} onReport={() => setReport(true)} />
+    else if (item.step === 'choice') body = <ChoiceCard key={cardKey} word={word} onDone={(ok) => stepDone(ok)} />
+    else if (item.step === 'build')
+      body = genius ? (
+        <TypeCard key={cardKey} word={word} mode="new" onDone={(ok, hinted) => stepDone(ok, hinted)} />
+      ) : (
+        <BuildCard key={cardKey} word={word} onDone={(ok) => stepDone(ok)} />
+      )
+    else body = <TypeCard key={cardKey} word={word} mode="review" intervals={intervals} onRate={(r) => rateReview(r, false)} />
+    return (
+      <main class="screen full fit">
+        {top}
+        {body}
+        {reportSheet}
+      </main>
+    )
+  }
+
+  return (
+    <main class="screen full">
+      {top}
 
       <div class="flash-wrap">
         <div
@@ -179,34 +247,7 @@ export function Study({ extra = false }: { extra?: boolean }) {
             ) : (
               <div class="front-main">
                 <Tianzige text={word.h} />
-                <div class="py-slot">
-                  <span class="py-text" style={{ opacity: showPy ? 1 : 0 }} aria-hidden={!showPy}>
-                    {word.p}
-                  </span>
-                  <button
-                    class={`tape ${showPy ? 'off' : ''}`}
-                    aria-label="Odsłoń pinyin"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setShowPy(true)
-                    }}
-                  >
-                    pinyin
-                  </button>
-                  <button
-                    class={`side-tab ${showPy ? 'on' : ''}`}
-                    aria-label={showPy ? 'Zasłoń pinyin' : 'Odsłoń pinyin'}
-                    aria-pressed={showPy}
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setShowPy((v) => !v)
-                    }}
-                  >
-                    {showPy ? <IEyeOff /> : <IEye />}
-                    <span>拼</span>
-                    <span>音</span>
-                  </button>
-                </div>
+                <PinyinSlot text={word.p} show={showPy} onSet={setShowPy} />
                 <p class="hint">Stuknij kartę, żeby zobaczyć znaczenie</p>
               </div>
             )}
@@ -281,17 +322,7 @@ export function Study({ extra = false }: { extra?: boolean }) {
         )}
       </div>
 
-      {report && (
-        <ReportSheet
-          word={word}
-          onClose={() => setReport(false)}
-          onSend={(note) => {
-            addReport(`word:${word.id}`, `${word.h} · ${word.p} · ${word.pl}`, note)
-            setReport(false)
-            toast('Zapisane. Zgłoszenie trafi do kopii zapasowej.')
-          }}
-        />
-      )}
+      {reportSheet}
     </main>
   )
 }

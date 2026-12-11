@@ -945,6 +945,177 @@ button {
   color: var(--jade-ink);
 }
 
+/* ——— Kroki nowego słowa i tryb geniusz ——— */
+
+/* Ekran kroku mieści się w oknie: karta przewija się w środku, przyciski zostają na dole. */
+.screen.full.fit {
+  height: 100dvh;
+  min-height: 0;
+}
+
+.front-meaning.long {
+  font-size: 21px;
+}
+
+.front-meaning.longer {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.step-card {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--sheet);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.step-card .front-main {
+  gap: 18px;
+}
+
+.intro-hz {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.intro-py {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.intro-py .py-text {
+  font-size: 26px;
+}
+
+.choice.mean {
+  justify-content: center;
+  text-align: center;
+  font-size: 15px;
+  min-height: 60px;
+  padding: 10px 12px;
+}
+
+.slots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 12px;
+  border: 2px dashed var(--grid);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--f-han);
+  line-height: 1;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.slot.filled {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--sheet);
+}
+
+.slots.ok .slot {
+  border: 2px solid var(--jade);
+  background: var(--jade-wash);
+}
+
+.slots.bad .slot {
+  border: 2px solid var(--red);
+  background: var(--red-wash);
+}
+
+.step-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.step-result .rule,
+.step-result .meaning,
+.step-result .meaning-alt,
+.step-result .example {
+  align-self: stretch;
+}
+
+.tiles.han-tiles {
+  justify-content: center;
+  gap: 10px;
+}
+
+.tiles.han-tiles .tile {
+  min-width: 58px;
+  min-height: 58px;
+  font-size: 30px;
+}
+
+.type-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 14px;
+}
+
+.type-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.type-in {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  border-radius: var(--r-ctl);
+  border: 1.5px solid var(--line);
+  background: var(--sheet-2);
+  color: var(--ink);
+  font-family: var(--f-han);
+  font-size: 26px;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.type-in::placeholder {
+  color: var(--ink-3);
+  opacity: 0.5;
+}
+
+.type-hint {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.wrong-typed {
+  color: var(--red);
+  text-decoration: line-through;
+  font-size: 22px;
+}
+
+.rate.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .slide-in {
   animation: slide-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
