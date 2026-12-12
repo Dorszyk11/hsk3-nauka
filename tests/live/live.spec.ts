@@ -17,8 +17,12 @@ test('strona działa, service worker zapisuje ją do pracy offline', async ({ pa
   await page.reload()
   await expect(page.getByRole('button', { name: 'Ucz się' })).toBeVisible()
   await page.getByRole('button', { name: 'Ucz się' }).click()
-  await page.getByRole('button', { name: 'Pokaż odpowiedź' }).click()
-  await expect(page.getByRole('group', { name: 'Jak dobrze pamiętasz?' })).toBeVisible()
+  // nowe słowo zaczyna od karty poznania
+  const card = page.locator('.step-card').first()
+  await expect(card).toHaveAttribute('data-step', 'intro')
+  const first = await card.getAttribute('data-word-id')
+  await page.getByRole('button', { name: 'Dalej', exact: true }).click()
+  await expect(card).not.toHaveAttribute('data-word-id', first!)
   const fontOk = await page.evaluate(async () => {
     await document.fonts.ready
     return document.fonts.check('48px WenKai', '学')
