@@ -406,6 +406,9 @@ export function TypeCard({
                       Podpowiedź
                     </button>
                   )}
+                  <button class="text-btn" onClick={() => setRes({ ok: false })}>
+                    Nie wiem
+                  </button>
                 </div>
                 <p class="hint" style={{ margin: 0 }}>
                   Klawiaturę chińską włączasz przyciskiem 🌐
@@ -415,7 +418,7 @@ export function TypeCard({
           </div>
           {res && (
             <div class="step-result" style={{ marginTop: '14px' }}>
-              {!res.ok && (
+              {!res.ok && normalizeTyped(val) && (
                 <p class="muted" style={{ margin: 0, textAlign: 'center' }}>
                   Twoja odpowiedź:{' '}
                   <span class="han wrong-typed" lang="zh-CN">
@@ -443,11 +446,13 @@ export function TypeCard({
             >
               Dalej
             </button>
-            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '4px' }}>
-              <button class="text-btn" onClick={() => setRes({ ...res, ok: true, accepted: true })}>
-                Uznaj mimo to
-              </button>
-            </div>
+            {normalizeTyped(val) && (
+              <div style={{ display: 'flex', justifyContent: 'center', marginTop: '4px' }}>
+                <button class="text-btn" onClick={() => setRes({ ...res, ok: true, accepted: true })}>
+                  Uznaj mimo to
+                </button>
+              </div>
+            )}
           </>
         )}
         {passed &&

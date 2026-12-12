@@ -953,6 +953,22 @@ button {
   min-height: 0;
 }
 
+/* Przez 0,3 s po pokazaniu karty stuknięcia nie działają: szybkie podwójne „Dalej” nie trafi w następną kartę. */
+.screen.full.fit .flash-wrap,
+.screen.full.fit .answer-bar {
+  animation: arm 0.3s;
+}
+
+@keyframes arm {
+  0%,
+  99% {
+    pointer-events: none;
+  }
+  100% {
+    pointer-events: auto;
+  }
+}
+
 .front-meaning.long {
   font-size: 21px;
 }
@@ -1104,6 +1120,7 @@ button {
   min-height: 44px;
   display: flex;
   align-items: center;
+  gap: 18px;
 }
 
 .wrong-typed {

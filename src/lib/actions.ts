@@ -13,7 +13,7 @@ if (typeof window !== 'undefined') {
   setInterval(() => (now.value = Date.now()), 60_000)
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') now.value = Date.now()
-    else void setBadge(dueTodayCount(cards.value, Date.now()) + newLeft.value)
+    else void setBadge(dueTodayCount(cards.value, Date.now(), { genius: settings.value.genius }) + newLeft.value)
   })
 }
 
@@ -22,7 +22,7 @@ export const queueNew = computed(() => newQueue(WORDS, cards.value, triage.value
 export const perDayNew = computed(() => perDay(settings.value, queueNew.value.length, today.value))
 export const introducedToday = computed(() => intro.value[today.value] ?? 0)
 export const newLeft = computed(() => Math.max(0, Math.min(queueNew.value.length, perDayNew.value - introducedToday.value)))
-export const dueToday = computed(() => dueTodayCount(cards.value, now.value))
+export const dueToday = computed(() => dueTodayCount(cards.value, now.value, { genius: settings.value.genius }))
 export const triageLeft = computed(() => triageQueue(WORDS, cards.value, triage.value))
 
 /** Zapis planu dnia dla service workera (liczba w powiadomieniu). */

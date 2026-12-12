@@ -42,6 +42,17 @@ describe('wybór z 4 (200 losowań)', () => {
       }
     }
   })
+  it('bez prawie-synonimów różniących się tylko dopiskiem w nawiasie (唱 / 唱歌, 年 / 年级)', () => {
+    const pairs: [string, string][] = [['唱', '唱歌'], ['见', '见面'], ['天', '白天'], ['年', '年级']]
+    for (const [a, b] of pairs) {
+      const wa = one(a)
+      const wb = one(b)
+      for (let s = 0; s < 100; s++) {
+        expect(choiceOptions(wa, WORDS, 'pl', seeded(s)).map((x) => x.id)).not.toContain(wb.id)
+        expect(choiceOptions(wb, WORDS, 'pl', seeded(s)).map((x) => x.id)).not.toContain(wa.id)
+      }
+    }
+  })
   it('得: w opcjach nie ma znaczeń pozostałych haseł 得', () => {
     for (const w of all('得')) {
       const others = all('得').filter((x) => x.id !== w.id).map((x) => meaningKey(x.pl))

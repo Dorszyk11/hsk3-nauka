@@ -52,11 +52,23 @@ export function dueKeys(cards: Record<string, CardRec>, now: number): string[] {
     .sort((a, b) => cards[a].due - cards[b].due)
 }
 
+/**
+ * Tryb geniusz: karta w drugą stronę („12p”) pyta o to samo co „12” (znaczenie → znaki).
+ * Czeka więc, gdy „12” jest dziś do powtórki albo było dziś powtarzane.
+ */
+export function reverseWaits(cards: Record<string, CardRec>, key: string, now: number): boolean {
+  if (!key.endsWith('p')) return false
+  const base = cards[key.slice(0, -1)]
+  if (!base) return false
+  const end = endOfStudyDay(now)
+  return base.due < end || (base.last_review ?? 0) >= end - DAY_MS
+}
+
 /** Ile kart przypada do końca dzisiejszego dnia nauki. */
-export function dueTodayCount(cards: Record<string, CardRec>, now: number): number {
+export function dueTodayCount(cards: Record<string, CardRec>, now: number, opts: { genius?: boolean } = {}): number {
   const end = endOfStudyDay(now)
   let n = 0
-  for (const k in cards) if (cards[k].due < end) n++
+  for (const k in cards) if (cards[k].due < end && !(opts.genius && reverseWaits(cards, k, now))) n++
   return n
 }
 

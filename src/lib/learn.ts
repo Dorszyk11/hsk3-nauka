@@ -25,9 +25,11 @@ export function sameMeaning(a: Word, b: Word, lang: Lang): boolean {
   return meaningKey(a[lang]) === meaningKey(b[lang])
 }
 
+/** Wspólna część znaczenia, bez dopisków w nawiasach: „śpiewać” i „śpiewać (piosenkę)” się pokrywają. */
 function overlaps(a: string, b: string): boolean {
-  const pa = new Set(meaningParts(a))
-  return meaningParts(b).some((x) => pa.has(x))
+  const bare = (s: string) => meaningParts(s.replace(/\([^)]*\)/g, ''))
+  const pa = new Set(bare(a))
+  return bare(b).some((x) => pa.has(x))
 }
 
 /** Ten sam znak ma w liście kilka haseł (np. 得 dé / de / děi): rozróżnia je tylko pinyin. */

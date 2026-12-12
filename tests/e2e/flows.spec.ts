@@ -167,6 +167,17 @@ test('nowe słowo w 3 krokach: pomyłki wracają później, zaliczenie i cofnię
   expect(errors).toEqual([])
 })
 
+test('szybkie podwójne stuknięcie „Dalej” nie przeskakuje następnej karty', async ({ page }) => {
+  await open(page)
+  await page.getByRole('button', { name: 'Ucz się' }).click()
+  const card = page.locator('.step-card').first()
+  await expect(card).toHaveAttribute('data-step', 'intro')
+  const first = await card.getAttribute('data-word-id')
+  await page.getByRole('button', { name: 'Dalej', exact: true }).dblclick()
+  await expect(card).not.toHaveAttribute('data-word-id', first!)
+  await expect(page.locator('.study-top .count')).toHaveText(/^2 \//)
+})
+
 test('tryb geniusz: wpisywanie znaków przy powtórce i nowym słowie @small', async ({ page }, info) => {
   const errors = await open(page, '#/settings')
   const tag = info.project.name
@@ -174,7 +185,7 @@ test('tryb geniusz: wpisywanie znaków przy powtórce i nowym słowie @small', a
   await expect(page.getByText(/Dodaj nową klawiaturę/)).toBeVisible()
   await expect(page.getByRole('switch', { name: 'Fiszki w drugą stronę' })).toBeDisabled()
   await shot(page, `genius-settings-${tag}`)
-  await seed(page, { cards: { '601': dueCard(), '602': dueCard() } })
+  await seed(page, { cards: { '601': dueCard(), '602': dueCard(), '603': dueCard() } })
   await page.goto('#/study')
   const card = page.locator('.step-card').first()
   await expect(card).toHaveAttribute('data-step', 'type')
@@ -197,6 +208,13 @@ test('tryb geniusz: wpisywanie znaków przy powtórce i nowym słowie @small', a
   await shot(page, `genius-3-wrong-${tag}`)
   await page.getByRole('button', { name: 'Uznaj mimo to' }).click()
   await rate.getByRole('button', { name: /Trudne/ }).click()
+
+  // „Nie wiem” bez wpisywania: pokazuje odpowiedź, „Dalej” zapisuje ocenę
+  const third = (await card.getAttribute('data-word-id'))!
+  await page.getByRole('button', { name: 'Nie wiem' }).click()
+  await expect(card.locator('.slots .slot').first()).toHaveText([...hanzi(third)][0])
+  await page.getByRole('button', { name: 'Dalej', exact: true }).click()
+  await expect(card).not.toHaveAttribute('data-word-id', third)
 
   // nowe słowo: krok 3 to wpisywanie zamiast kafelków
   const steps = await learnWords(page, 1)

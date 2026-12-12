@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { newQueue, perDay, triageQueue } from '../../src/lib/plan'
 import { buildQueue, requeue, scheduleStep, type QItem } from '../../src/lib/session'
+import { dueTodayCount } from '../../src/lib/core'
 import { DEFAULT_SETTINGS } from '../../src/lib/store'
 import type { CardRec, Word } from '../../src/lib/types'
 
@@ -62,11 +63,40 @@ describe('sesja', () => {
     ])
   })
   it('następny krok wraca 3 pozycje dalej, a przy krótkiej kolejce na koniec', () => {
+    const long = buildQueue({}, [1, 2, 3, 4, 5, 6, 7], 0)
+    const mid = scheduleStep(long.slice(1), long[0], 'choice')
+    expect(mid.map((x) => `${x.key}${x.step[0]}`)).toEqual(['2i', '3i', '4i', '1c', '5i', '6i', '7i'])
+    // za wstawionym krokiem zostałaby jedna karta: krok idzie na koniec, żeby ostatnie słowo nie zostało samo
     const q = buildQueue({}, [1, 2, 3, 4, 5], 0)
     const next = scheduleStep(q.slice(1), q[0], 'choice')
-    expect(next.map((x) => `${x.key}${x.step[0]}`)).toEqual(['2i', '3i', '4i', '1c', '5i'])
+    expect(next.map((x) => `${x.key}${x.step[0]}`)).toEqual(['2i', '3i', '4i', '5i', '1c'])
     const short = scheduleStep([q[1]], q[0], 'build')
     expect(short.map((x) => `${x.key}${x.step[0]}`)).toEqual(['2i', '1b'])
+  })
+  it('2–15 nowych słów i 0–6 powtórek: kroki jednego słowa nigdy nie idą po sobie', () => {
+    const order = { intro: 'choice', choice: 'build' } as const
+    for (let n = 2; n <= 15; n++) {
+      for (let r = 0; r <= 6; r++) {
+        const cards = Object.fromEntries(Array.from({ length: r }, (_, i) => [String(900 + i), card(10 + i)]))
+        let q: QItem[] = buildQueue(cards, Array.from({ length: n }, (_, i) => i + 1), 1000)
+        let prev = ''
+        while (q.length) {
+          const it = q[0]
+          expect(it.key, `${n} nowych, ${r} powtórek`).not.toBe(prev)
+          prev = it.key
+          const nxt = it.step === 'intro' || it.step === 'choice' ? order[it.step] : null
+          q = nxt ? scheduleStep(q.slice(1), it, nxt) : q.slice(1)
+        }
+      }
+    }
+  })
+  it('tryb geniusz: karta w drugą stronę czeka, gdy słowo było dziś powtarzane', () => {
+    const now = new Date('2026-12-12T12:00:00').getTime()
+    const done = { ...card(now + 3 * 86_400_000), last_review: now - 3_600_000 }
+    const cards = { '20': done, '20p': card(now - 10), '21p': card(now - 10) }
+    expect(buildQueue(cards, [], now, { genius: true }).map((x) => x.key)).toEqual(['21p'])
+    expect(dueTodayCount(cards, now, { genius: true })).toBe(1)
+    expect(dueTodayCount(cards, now)).toBe(2)
   })
   it('tryb geniusz: karta w drugą stronę odpada, gdy w sesji jest już to samo słowo', () => {
     const cards = { '12': card(10), '12p': card(20), '13p': card(30) }
