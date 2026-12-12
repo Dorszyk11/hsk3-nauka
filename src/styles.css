@@ -643,6 +643,160 @@ button {
   transition: width 0.3s ease;
 }
 
+/* ——— Lekcja: pasek postępu i cel na dziś ——— */
+
+.study-top + .flash-wrap {
+  margin-top: 14px;
+}
+
+.lesson-bar {
+  flex: 1;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--grid-soft);
+  overflow: hidden;
+  margin: 0 6px;
+}
+
+.lesson-bar i {
+  display: block;
+  height: 100%;
+  min-width: 14px;
+  border-radius: 7px;
+  background: var(--jade);
+  /* połysk jak na mokrym tuszu: pasek ma być widoczny kątem oka */
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.28);
+  transition: width 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.goal-bar {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.goal-bar .seg {
+  flex: 1;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--grid-soft);
+  overflow: hidden;
+}
+
+.goal-bar .seg i {
+  display: block;
+  height: 100%;
+  background: var(--jade);
+  border-radius: 6px;
+  transition: width 0.35s ease;
+}
+
+.goal-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.goal-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.goal-head .val {
+  margin-left: auto;
+  font-family: var(--f-round);
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.goal-sub {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.goal-done {
+  color: var(--jade);
+  font-weight: 600;
+}
+
+.btn .sub {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.lesson-end {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 4px 16px;
+  text-align: center;
+}
+
+.lesson-end .han {
+  display: block;
+  font-size: 56px;
+  color: var(--jade);
+  line-height: 1.1;
+}
+
+.lesson-end h2 {
+  margin: 6px 0 4px;
+}
+
+.lesson-end .goal-bar {
+  max-width: 320px;
+  margin: 12px auto;
+}
+
+.learned {
+  margin: 18px 0 8px;
+  text-align: left;
+  border-radius: 18px;
+  background: var(--sheet-2);
+  padding: 12px 14px 6px;
+}
+
+.learned h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.learned-row {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--grid-soft);
+}
+
+.learned-row:first-of-type {
+  border-top: 0;
+}
+
+.learned-row .h {
+  font-family: var(--f-han);
+  font-size: 24px;
+}
+
+.learned-row .p {
+  color: var(--jade);
+  font-size: 15px;
+}
+
+.learned-row .m {
+  font-size: 15px;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .flash-wrap {
   flex: 1;
   display: flex;

@@ -1,40 +1,66 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { WORD_BY_ID } from '../lib/data'
 import { go } from '../lib/router'
-import { buildQueue, scheduleStep, type QItem } from '../lib/session'
+import { buildQueue, freshenQueue, lessonUnits, relearnStep, scheduleStep, type QItem } from '../lib/session'
 import { gradeRating } from '../lib/learn'
 import { intervalLabel, preview, RATINGS, type Rating } from '../lib/srs'
-import { cards, settings } from '../lib/store'
-import { addReport, newLeft, queueNew, rateCard, undoRate, type Undo } from '../lib/actions'
+import { cards, finishLesson, lesson, saveLesson, settings } from '../lib/store'
+import { addReport, lessonsDoneToday, lessonsLeftToday, newLeft, queueNew, rateCard, undoRate, type Undo } from '../lib/actions'
 import { speak } from '../lib/tts'
 import { PenMark, Ruby, Sheet, SpeakBtn, Tianzige, toast, tr } from '../components/bits'
+import { GoalBar } from '../components/goal'
 import { IClose, IFlag, IUndo } from '../components/icons'
-import type { Word } from '../lib/types'
-import { plural } from '../lib/core'
+import type { SavedLesson, Word } from '../lib/types'
+import { dayKey, LESSON_NEW, LESSON_REVIEWS, plural, REVIEW_LESSON } from '../lib/core'
 import { BuildCard, ChoiceCard, IntroCard, levelTag, PinyinSlot, TypeCard } from './StudySteps'
 
 const LABELS: Record<Rating, string> = { 1: 'Nie wiem', 2: 'Trudne', 3: 'Dobrze', 4: 'Łatwe' }
 const PEN: Record<Rating, 'bad' | 'half' | 'ok'> = { 1: 'bad', 2: 'half', 3: 'ok', 4: 'ok' }
 
+let seq = 0
+
+/**
+ * Lekcja z dzisiaj, która jeszcze trwa (wraca do tej samej karty), albo nowa: do 5 nowych słów i do 8 powtórek,
+ * same powtórki do 15. Dodatkowa lekcja: 5 nowych słów ponad plan, bez powtórek.
+ */
+function startLesson(extra: boolean): { id: number; lesson: SavedLesson } {
+  const now = Date.now()
+  const day = dayKey(now)
+  const saved = lesson.value
+  if (saved && saved.day === day && saved.queue.length) {
+    const queue = freshenQueue(saved.queue, cards.value, now)
+    if (queue.length) {
+      const l = { ...saved, queue }
+      void saveLesson(l)
+      return { id: ++seq, lesson: l }
+    }
+  }
+  const genius = settings.value.genius
+  const fresh = queueNew.value.slice(0, extra ? LESSON_NEW : Math.min(LESSON_NEW, newLeft.value))
+  const queue = buildQueue(extra ? {} : cards.value, fresh, now, { genius, maxReviews: fresh.length ? LESSON_REVIEWS : REVIEW_LESSON })
+  const l: SavedLesson = { day, queue, goal: lessonUnits(queue), units: 0, stats: { reviews: 0, fresh: 0, ok: 0 }, learned: [] }
+  void saveLesson(queue.length ? l : null)
+  return { id: ++seq, lesson: l }
+}
+
 export function Study({ extra = false }: { extra?: boolean }) {
-  const [queue, setQueue] = useState<QItem[]>(() => {
-    const now = Date.now()
-    const fresh = queueNew.value.slice(0, extra ? 5 : newLeft.value)
-    return buildQueue(extra ? {} : cards.value, fresh, now, { genius: settings.value.genius })
-  })
-  // nowe słowo to trzy kroki: poznanie, wybór z 4, kafelki (albo wpisanie)
-  const [total] = useState(() => queue.length + 2 * queue.filter((q) => q.isNew).length)
-  const [done, setDone] = useState(0)
-  const [stats, setStats] = useState({ reviews: 0, fresh: 0, ok: 0 })
+  const [run, setRun] = useState(() => startLesson(extra))
+  return <Lesson key={run.id} init={run.lesson} onNext={() => setRun(startLesson(false))} />
+}
+
+function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
+  const [st, setSt] = useState(init)
   const [flipped, setFlipped] = useState(false)
   const [showPy, setShowPy] = useState(settings.value.pinyinOpen)
   const [showExPy, setShowExPy] = useState(false)
   const [mark, setMark] = useState<Rating | null>(null)
-  const [undos, setUndos] = useState<{ u?: Undo; r?: Rating; item: QItem; queue: QItem[] }[]>([])
+  const [undos, setUndos] = useState<{ st: SavedLesson; u?: Undo }[]>([])
   const [report, setReport] = useState(false)
   const [busy, setBusy] = useState(false)
   const [cardKey, setCardKey] = useState(0)
-  const item = queue[0]
+  const finished = useRef(false)
+  const item = st.queue[0]
+  const rest = st.queue.slice(1)
   const word = item ? WORD_BY_ID.get(item.wordId) : undefined
   const isProd = item?.dir === 'p'
   const genius = settings.value.genius
@@ -48,72 +74,78 @@ export function Study({ extra = false }: { extra?: boolean }) {
     if (settings.value.autoSpeak) speak(word.h, settings.value.speechRate)
   }
 
-  const showNext = (next: QItem[]) => {
+  /** Następny stan lekcji: zapis na urządzeniu po każdej karcie, a po ostatniej licznik lekcji dnia +1. */
+  const commit = (next: SavedLesson, u?: Undo) => {
+    setUndos((us) => [...us.slice(-9), { st, u }])
+    setSt(next)
+    if (next.queue.length) void saveLesson(next)
+    else if (!finished.current) {
+      finished.current = true
+      void finishLesson(next.day)
+    }
     setMark(null)
     setFlipped(false)
     setShowPy(settings.value.pinyinOpen)
     setShowExPy(false)
-    setQueue(next)
-    setDone((d) => d + 1)
     setCardKey((k) => k + 1)
     setBusy(false)
   }
 
-  /** Ocena powtórki: z fiszki (po odwróceniu, z animacją) albo z karty wpisywania. */
+  /** Dobra odpowiedź: pasek +1 (pomyłka nie dodaje i nie cofa). */
+  const pass = (queue: QItem[]): SavedLesson => ({ ...st, queue, units: Math.min(st.goal, st.units + 1) })
+
+  /** Ocena fiszki (albo wpisywania przy powtórce w trybie geniusz). „Nie wiem” = słowo wraca, aż będzie dobrze. */
   const rateReview = (r: Rating, animate: boolean) => {
     if (!item || busy) return
     setBusy(true)
     const { undo } = rateCard(item.key, r)
-    setStats((s) => ({ reviews: s.reviews + 1, fresh: s.fresh, ok: s.ok + (r > 1 ? 1 : 0) }))
-    const rest = queue.slice(1)
-    setUndos((u) => [...u.slice(-9), { u: undo, r, item, queue }])
-    if (!animate) return showNext(rest)
+    const stats = { ...st.stats, reviews: st.stats.reviews + 1, ok: st.stats.ok + (r > 1 ? 1 : 0) }
+    const next: SavedLesson =
+      r === 1
+        ? { ...st, stats, queue: scheduleStep(rest, { ...item, rated: true, miss: item.miss + 1 }, relearnStep(item, genius)) }
+        : { ...pass(rest), stats }
+    if (!animate) return commit(next, undo)
     setMark(r)
-    setTimeout(() => showNext(rest), 420)
+    setTimeout(() => commit(next, undo), 420)
   }
 
   const rate = (r: Rating) => {
     if (flipped) rateReview(r, true)
   }
 
-  /** Krok nowego słowa: pomyłka powtarza krok później, zaliczony krok 3 tworzy kartę FSRS. */
+  /**
+   * Krok nowego słowa albo powtórka jako ćwiczenie. Zła odpowiedź: ten sam krok wraca kilka kart dalej, aż będzie
+   * dobrze. Powtórka dostaje ocenę FSRS przy pierwszej odpowiedzi; nowe słowo po zaliczeniu kroku 3.
+   */
   const stepDone = (ok: boolean, hinted = false) => {
     if (!item || busy) return
-    const rest = queue.slice(1)
     const cur: QItem = { ...item, miss: item.miss + (ok ? 0 : 1), hinted: item.hinted || hinted }
-    if (!ok) {
-      setUndos((u) => [...u.slice(-9), { item, queue }])
-      return showNext(scheduleStep(rest, cur, item.step))
+    if (!item.isNew) {
+      let u: Undo | undefined
+      let stats = st.stats
+      if (!item.rated) {
+        u = rateCard(item.key, ok ? (hinted ? 2 : 3) : 1).undo
+        stats = { ...stats, reviews: stats.reviews + 1, ok: stats.ok + (ok ? 1 : 0) }
+      }
+      if (!ok) return commit({ ...st, stats, queue: scheduleStep(rest, { ...cur, rated: true }, item.step) }, u)
+      return commit({ ...pass(rest), stats }, u)
     }
-    if (item.step === 'intro' || item.step === 'choice') {
-      setUndos((u) => [...u.slice(-9), { item, queue }])
-      return showNext(scheduleStep(rest, cur, item.step === 'intro' ? 'choice' : 'build'))
-    }
-    const r = gradeRating(cur.miss, !!cur.hinted)
-    const { undo } = rateCard(item.key, r)
-    setStats((s) => ({ reviews: s.reviews, fresh: s.fresh + 1, ok: s.ok + 1 }))
-    setUndos((u) => [...u.slice(-9), { u: undo, r, item, queue }])
-    // zaliczone słowo nie wraca w tej sesji: przeszło już trzy kroki
-    showNext(rest)
+    if (!ok) return commit({ ...st, queue: scheduleStep(rest, cur, item.step) })
+    if (item.step === 'intro' || item.step === 'choice') return commit(pass(scheduleStep(rest, cur, item.step === 'intro' ? 'choice' : 'build')))
+    const { undo } = rateCard(item.key, gradeRating(cur.miss, !!cur.hinted))
+    // zaliczone słowo nie wraca w tej lekcji: przeszło trzy kroki, wróci jutro
+    commit({ ...pass(rest), stats: { ...st.stats, fresh: st.stats.fresh + 1 }, learned: [...st.learned, item.wordId] }, undo)
   }
 
   const undo = () => {
     const last = undos[undos.length - 1]
     if (!last || busy) return
-    if (last.u) {
-      undoRate(last.u)
-      const fresh = last.item.step !== 'review'
-      setStats((s) => ({
-        reviews: s.reviews - (fresh ? 0 : 1),
-        fresh: s.fresh - (fresh ? 1 : 0),
-        ok: s.ok - ((last.r ?? 1) > 1 ? 1 : 0),
-      }))
-    }
+    if (last.u) undoRate(last.u)
     setUndos(undos.slice(0, -1))
-    setQueue(last.queue)
-    setDone((d) => Math.max(0, d - 1))
+    setSt(last.st)
+    void saveLesson(last.st)
     // przy zwykłej fiszce wracamy do odwróconej karty, żeby od razu ocenić ponownie
-    setFlipped(last.item.step === 'review' && !genius)
+    setFlipped(last.st.queue[0]?.step === 'review' && !genius)
     setMark(null)
     setCardKey((k) => k + 1)
   }
@@ -133,59 +165,23 @@ export function Study({ extra = false }: { extra?: boolean }) {
     return () => window.removeEventListener('keydown', h)
   }, [])
 
-  if (!item || !word) {
-    return (
-      <main class="screen full">
-        <div class="bar">
-          <button class="icon-btn" aria-label="Zamknij" onClick={() => go('/today')}>
-            <IClose />
-          </button>
-          <span class="title">Koniec sesji</span>
-          <span style={{ width: '44px' }} />
-        </div>
-        <div class="empty" style={{ flex: 1 }}>
-          <span class="han">好</span>
-          <h2 style={{ margin: '0 0 8px' }}>{total === 0 ? 'Nic do powtórki' : 'Na dziś gotowe'}</h2>
-          {total > 0 && (
-            <p>
-              {stats.reviews} {plural(stats.reviews, 'powtórka', 'powtórki', 'powtórek')}, {stats.fresh}{' '}
-              {plural(stats.fresh, 'nowe słowo', 'nowe słowa', 'nowych słów')}
-              {stats.reviews + stats.fresh > 0 && `, pamiętane ${Math.round((stats.ok / Math.max(1, stats.reviews + stats.fresh)) * 100)}%`}.
-            </p>
-          )}
-        </div>
-        <div class="stack">
-          <button class="btn primary block" onClick={() => go('/ex')}>
-            Ćwiczenia egzaminacyjne
-          </button>
-          <button class="btn ghost block" onClick={() => go('/today')}>
-            Wróć do „Dziś”
-          </button>
-        </div>
-      </main>
-    )
-  }
+  if (!item || !word) return <LessonEnd st={st} onNext={onNext} />
 
   const meaning = tr(word)
   const other = settings.value.lang === 'en' ? word.pl : word.en
 
   const top = (
-    <>
-      <div class="study-top">
-        <button class="icon-btn" aria-label="Zakończ naukę" onClick={() => go('/today')}>
-          <IClose />
-        </button>
-        <span class="count">
-          {done + 1} / {Math.max(total, done + queue.length)}
-        </span>
-        <button class="icon-btn" aria-label="Cofnij ostatnią ocenę" disabled={!undos.length} onClick={undo} style={{ opacity: undos.length ? 1 : 0.3 }}>
-          <IUndo />
-        </button>
+    <div class="study-top">
+      <button class="icon-btn" aria-label="Zakończ lekcję" onClick={() => go('/today')}>
+        <IClose />
+      </button>
+      <div class="lesson-bar" role="progressbar" aria-label="Postęp lekcji" aria-valuemin={0} aria-valuemax={st.goal} aria-valuenow={st.units}>
+        <i style={{ width: `${(st.units / Math.max(1, st.goal)) * 100}%` }} />
       </div>
-      <div class="progress" aria-hidden="true">
-        <i style={{ width: `${(done / Math.max(1, done + queue.length)) * 100}%` }} />
-      </div>
-    </>
+      <button class="icon-btn" aria-label="Cofnij ostatnią odpowiedź" disabled={!undos.length} onClick={undo} style={{ opacity: undos.length ? 1 : 0.3 }}>
+        <IUndo />
+      </button>
+    </div>
   )
 
   const reportSheet = report && (
@@ -203,12 +199,12 @@ export function Study({ extra = false }: { extra?: boolean }) {
   if (item.step !== 'review' || genius) {
     let body
     if (item.step === 'intro') body = <IntroCard key={cardKey} word={word} onNext={() => stepDone(true)} onReport={() => setReport(true)} />
-    else if (item.step === 'choice') body = <ChoiceCard key={cardKey} word={word} onDone={(ok) => stepDone(ok)} />
+    else if (item.step === 'choice') body = <ChoiceCard key={cardKey} word={word} fresh={item.isNew} onDone={(ok) => stepDone(ok)} />
     else if (item.step === 'build')
       body = genius ? (
-        <TypeCard key={cardKey} word={word} mode="new" onDone={(ok, hinted) => stepDone(ok, hinted)} />
+        <TypeCard key={cardKey} word={word} mode="new" fresh={item.isNew} onDone={(ok, hinted) => stepDone(ok, hinted)} />
       ) : (
-        <BuildCard key={cardKey} word={word} onDone={(ok) => stepDone(ok)} />
+        <BuildCard key={cardKey} word={word} fresh={item.isNew} onDone={(ok) => stepDone(ok)} />
       )
     else body = <TypeCard key={cardKey} word={word} mode="review" intervals={intervals} onRate={(r) => rateReview(r, false)} />
     return (
@@ -236,7 +232,6 @@ export function Study({ extra = false }: { extra?: boolean }) {
           <section class="face front" aria-hidden={flipped}>
             <div class="face-tags">
               <span class="tag">{levelTag(word)}</span>
-              {item.isNew && <span class="tag jade">nowe</span>}
               {isProd && <span class="tag">jak to napisać?</span>}
             </div>
             {isProd ? (
@@ -323,6 +318,102 @@ export function Study({ extra = false }: { extra?: boolean }) {
       </div>
 
       {reportSheet}
+    </main>
+  )
+}
+
+/** Koniec lekcji: nowe słowa z tej lekcji, wynik powtórek, cel dnia i następna lekcja. */
+function LessonEnd({ st, onNext }: { st: SavedLesson; onNext: () => void }) {
+  const done = lessonsDoneToday.value
+  const left = lessonsLeftToday.value
+  if (st.goal === 0) {
+    return (
+      <main class="screen full">
+        <div class="bar">
+          <button class="icon-btn" aria-label="Zamknij" onClick={() => go('/today')}>
+            <IClose />
+          </button>
+          <span class="title">Lekcja</span>
+          <span style={{ width: '44px' }} />
+        </div>
+        <div class="empty" style={{ flex: 1 }}>
+          <span class="han">好</span>
+          <h2 style={{ margin: '0 0 8px' }}>Na dziś nic więcej</h2>
+          <p>Wszystkie lekcje zrobione. Kolejne słowa czekają na jutro.</p>
+        </div>
+        <div class="stack">
+          <button class="btn primary block" onClick={() => go('/today')}>
+            Wróć do „Dziś”
+          </button>
+        </div>
+      </main>
+    )
+  }
+  const words = st.learned.map((id) => WORD_BY_ID.get(id)).filter((w): w is Word => !!w)
+  const { reviews, ok } = st.stats
+  return (
+    <main class="screen full">
+      <div class="bar">
+        <button class="icon-btn" aria-label="Zamknij" onClick={() => go('/today')}>
+          <IClose />
+        </button>
+        <span class="title">Lekcja zrobiona</span>
+        <span style={{ width: '44px' }} />
+      </div>
+      <div class="lesson-end">
+        <span class="han" aria-hidden="true">
+          好
+        </span>
+        <h2>{left === 0 ? 'Cel na dziś zrobiony' : `Lekcja ${done} z ${done + left} zrobiona`}</h2>
+        <GoalBar done={done} left={left} />
+        <p class="muted">
+          {left === 0
+            ? `${done} ${plural(done, 'lekcja', 'lekcje', 'lekcji')} dzisiaj. Kolejne słowa jutro.`
+            : `Na dziś ${plural(left, 'została', 'zostały', 'zostało')} jeszcze ${left} ${plural(left, 'lekcja', 'lekcje', 'lekcji')}.`}
+        </p>
+        {words.length > 0 && (
+          <section class="learned" aria-label="Nowe słowa z tej lekcji">
+            <h3>
+              {words.length} {plural(words.length, 'nowe słowo', 'nowe słowa', 'nowych słów')} · wrócą jutro
+            </h3>
+            {words.map((w) => (
+              <div class="learned-row" key={w.id}>
+                <span class="h" lang="zh-CN">
+                  {w.h}
+                </span>
+                <span class="p">{w.p}</span>
+                <span class="m">{tr(w)}</span>
+              </div>
+            ))}
+          </section>
+        )}
+        {reviews > 0 && (
+          <p class="muted">
+            {reviews} {plural(reviews, 'powtórka', 'powtórki', 'powtórek')}, za pierwszym razem dobrze {Math.round((ok / reviews) * 100)}%.
+          </p>
+        )}
+      </div>
+      <div class="stack">
+        {left > 0 ? (
+          <>
+            <button class="btn primary block" onClick={onNext}>
+              Następna lekcja
+            </button>
+            <button class="btn ghost block" onClick={() => go('/today')}>
+              Na razie wystarczy
+            </button>
+          </>
+        ) : (
+          <>
+            <button class="btn primary block" onClick={() => go('/today')}>
+              Wróć do „Dziś”
+            </button>
+            <button class="btn ghost block" onClick={() => go('/ex')}>
+              Ćwiczenia egzaminacyjne
+            </button>
+          </>
+        )}
+      </div>
     </main>
   )
 }

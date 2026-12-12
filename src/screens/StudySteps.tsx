@@ -95,7 +95,7 @@ function Tags({ word, isNew, task, onReport }: { word: Word; isNew: boolean; tas
   return (
     <div class="face-tags">
       <span class="tag">{levelTag(word)}</span>
-      {isNew && <span class="tag jade">nowe</span>}
+      {isNew ? <span class="tag jade">nowe</span> : task && <span class="tag">powtórka</span>}
       {task && <span class="tag">{task}</span>}
       <span style={{ flex: 1 }} />
       {onReport && (
@@ -149,7 +149,8 @@ export function IntroCard({ word, onNext, onReport }: { word: Word; onNext: () =
 
 /* ——— Krok 2: wybór z 4 ——— */
 
-export function ChoiceCard({ word, onDone }: { word: Word; onDone: (ok: boolean) => void }) {
+/** `fresh`: krok nowego słowa (znacznik „nowe”); inaczej powtórka w lekcji. */
+export function ChoiceCard({ word, fresh = true, onDone }: { word: Word; fresh?: boolean; onDone: (ok: boolean) => void }) {
   const lang = settings.value.lang
   const opts = useMemo(() => choiceOptions(word, WORDS, lang, Math.random), [word.id])
   const [showPy, setShowPy] = useState(settings.value.pinyinOpen || hasHomograph(word, WORDS))
@@ -170,7 +171,7 @@ export function ChoiceCard({ word, onDone }: { word: Word; onDone: (ok: boolean)
     <>
       <div class="flash-wrap">
         <div class="step-card slide-in" data-step="choice" data-word-id={word.id}>
-          <Tags word={word} isNew task="co to znaczy?" />
+          <Tags word={word} isNew={fresh} task="co to znaczy?" />
           <div class="front-main">
             <Tianzige text={word.h} size={[...word.h].length <= 1 ? 124 : [...word.h].length === 2 ? 104 : [...word.h].length === 3 ? 80 : 62} />
             <PinyinSlot text={word.p} show={showPy} onSet={setShowPy} />
@@ -224,7 +225,7 @@ function ViaNote({ res, word }: { res: Result; word: Word }) {
   )
 }
 
-export function BuildCard({ word, onDone }: { word: Word; onDone: (ok: boolean) => void }) {
+export function BuildCard({ word, fresh = true, onDone }: { word: Word; fresh?: boolean; onDone: (ok: boolean) => void }) {
   const lang = settings.value.lang
   const tiles = useMemo(() => tileSet(word, WORDS, Math.random), [word.id])
   const chars = [...word.h]
@@ -245,7 +246,7 @@ export function BuildCard({ word, onDone }: { word: Word; onDone: (ok: boolean) 
     <>
       <div class="flash-wrap">
         <div class="step-card slide-in" data-step="build" data-word-id={word.id}>
-          <Tags word={word} isNew task="ułóż słowo" />
+          <Tags word={word} isNew={fresh} task="ułóż słowo" />
           <div class="front-main">
             <Prompt word={word} />
             <div class={`slots ${state}`} aria-label="Twoje słowo">
@@ -319,12 +320,15 @@ const RATE3: { r: Rating; l: string }[] = [
 export function TypeCard({
   word,
   mode,
+  fresh = mode === 'new',
   intervals,
   onRate,
   onDone,
 }: {
   word: Word
   mode: 'review' | 'new'
+  /** Znacznik „nowe”: przy powrocie powtórki w trybie „new” (bez oceny) go nie ma. */
+  fresh?: boolean
   intervals?: Record<Rating, number> | null
   onRate?: (r: Rating) => void
   onDone?: (ok: boolean, hinted: boolean) => void
@@ -356,7 +360,7 @@ export function TypeCard({
     <>
       <div class="flash-wrap">
         <div class="step-card slide-in" data-step="type" data-word-id={word.id}>
-          <Tags word={word} isNew={mode === 'new'} task="wpisz znaki" />
+          <Tags word={word} isNew={fresh} task="wpisz znaki" />
           <div class="type-main">
             <Prompt word={word} />
             <div class={`slots ${passed ? 'ok' : ''}`} aria-hidden="true">

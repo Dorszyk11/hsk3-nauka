@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newQueue, perDay, triageQueue } from '../../src/lib/plan'
-import { buildQueue, isYoung, lessonUnits, reviewStep, scheduleStep, type QItem } from '../../src/lib/session'
+import { buildQueue, freshenQueue, isYoung, lessonUnits, relearnStep, reviewStep, scheduleStep, type QItem } from '../../src/lib/session'
 import { dueTodayCount, endOfStudyDay } from '../../src/lib/core'
 import { DEFAULT_SETTINGS } from '../../src/lib/store'
 import type { CardRec, Word } from '../../src/lib/types'
@@ -141,5 +141,20 @@ describe('lekcja', () => {
   it('jednostki paska: nowe słowo to 3 kroki, powtórka 1', () => {
     expect(lessonUnits(buildQueue({ '1': mature(0), '2': card(0) }, [501, 502], 1000))).toBe(2 + 6)
     expect(lessonUnits([])).toBe(0)
+  })
+  it('wznowiona lekcja pomija słowa zmienione w międzyczasie (np. z chmury)', () => {
+    const now = new Date('2026-12-12T12:00:00').getTime()
+    const it = (key: string, isNew: boolean, step: QItem['step'], rated?: boolean): QItem => ({ key, wordId: +key, dir: 'r', isNew, step, miss: 0, rated })
+    const q = [it('501', true, 'choice'), it('502', true, 'build'), it('7', false, 'review'), it('8', false, 'choice'), it('9', false, 'choice', true)]
+    const cards = { '501': mature(now + 86_400_000), '7': mature(endOfStudyDay(now) + 1), '8': card(now - 1), '9': mature(now + 2 * 86_400_000) }
+    expect(freshenQueue(q, cards, now).map((x) => x.key)).toEqual(['502', '8', '9'])
+  })
+  it('zła odpowiedź na powtórkę wraca do skutku: wybór z 4, w drugą stronę kafelki, w trybie geniusz wpisywanie', () => {
+    const r: QItem = { key: '12', wordId: 12, dir: 'r', isNew: false, step: 'review', miss: 0 }
+    expect(relearnStep(r, false)).toBe('choice')
+    expect(relearnStep({ ...r, key: '12p', dir: 'p' }, false)).toBe('build')
+    expect(relearnStep(r, true)).toBe('build')
+    // ostatnie słowo lekcji: wraca od razu, lekcja trwa dalej
+    expect(scheduleStep([], { ...r, rated: true }, 'choice')).toEqual([{ ...r, rated: true, step: 'choice' }])
   })
 })

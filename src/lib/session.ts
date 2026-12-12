@@ -68,3 +68,22 @@ export function scheduleStep(rest: QItem[], item: QItem, step: Step, gap = STEP_
   next.splice(pos, 0, { ...item, step })
   return next
 }
+
+/** Powrót po złej odpowiedzi na powtórkę: wybór z 4 (汉字 → znaczenie), w drugą stronę kafelki, w trybie geniusz wpisywanie. */
+export function relearnStep(item: QItem, genius: boolean): Step {
+  return genius || item.dir === 'p' ? 'build' : 'choice'
+}
+
+/**
+ * Wznowiona lekcja: pomija pozycje nieaktualne od zapisu (np. zmienione na innym urządzeniu): nowe słowo, które ma
+ * już kartę, i powtórkę bez oceny, której nie ma już na dziś. Powroty po ocenie zostają.
+ */
+export function freshenQueue(queue: QItem[], cards: Record<string, CardRec>, now: number): QItem[] {
+  const end = endOfStudyDay(now)
+  return queue.filter((q) => {
+    const c = cards[q.key]
+    if (q.isNew) return !c
+    if (q.rated) return true
+    return !!c && c.due < end
+  })
+}
