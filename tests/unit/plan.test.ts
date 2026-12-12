@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newQueue, perDay, triageQueue } from '../../src/lib/plan'
-import { buildQueue, requeue, scheduleStep, type QItem } from '../../src/lib/session'
+import { buildQueue, scheduleStep, type QItem } from '../../src/lib/session'
 import { dueTodayCount } from '../../src/lib/core'
 import { DEFAULT_SETTINGS } from '../../src/lib/store'
 import type { CardRec, Word } from '../../src/lib/types'
@@ -46,14 +46,6 @@ describe('sesja', () => {
     const q = buildQueue(cards, [501, 502], 1000)
     expect(q.map((x) => x.key)).toEqual(['4', '2', '3', '501', '1', '502'])
     expect(q[3].isNew).toBe(true)
-  })
-  it('karta z krótkim terminem wraca w tej samej sesji', () => {
-    const q = buildQueue({}, [1, 2, 3, 4, 5, 6, 7], 0)
-    const again = requeue(q.slice(1), q[0], { ...card(60_000), state: 1 }, 0)
-    expect(again.length).toBe(7)
-    expect(again[3].key).toBe('1')
-    const later = requeue(q.slice(1), q[0], card(86_400_000), 0)
-    expect(later.length).toBe(6)
   })
   it('nowe słowo zaczyna od poznania, powtórka to zwykła fiszka', () => {
     const q = buildQueue({ '1': card(10) }, [501], 1000)

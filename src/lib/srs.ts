@@ -10,7 +10,8 @@ const scheduler = fsrs(
     request_retention: 0.9,
     maximum_interval: 365,
     enable_fuzz: true,
-    enable_short_term: true,
+    // bez kroków minutowych (1 min / 10 min): powtórki w ciągu dnia robi lekcja, FSRS planuje od następnego dnia
+    enable_short_term: false,
   }),
 )
 
@@ -47,10 +48,18 @@ export function emptyCard(now: number): CardRec {
   return fromCard(createEmptyCard(new Date(now)))
 }
 
-export function review(key: string, rec: CardRec | undefined, now: number, rating: Rating): { rec: CardRec; log: LogRec } {
+/** Ocena karty. `dueBy` przycina termin (np. nowe słowo wraca najpóźniej następnego dnia). */
+export function review(
+  key: string,
+  rec: CardRec | undefined,
+  now: number,
+  rating: Rating,
+  opts: { dueBy?: number } = {},
+): { rec: CardRec; log: LogRec } {
   const before = rec ?? emptyCard(now)
   const res = scheduler.next(toCard(before), new Date(now), rating as Grade)
   const next = fromCard(res.card)
+  if (opts.dueBy !== undefined && next.due > opts.dueBy) next.due = opts.dueBy
   return {
     rec: next,
     log: { t: now, k: key, r: rating, s: before.state, i: Math.round(((next.due - now) / DAY_MS) * 1000) / 1000 },

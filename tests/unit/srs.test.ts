@@ -1,19 +1,30 @@
 import { describe, expect, it } from 'vitest'
 import { DAY_MS } from '../../src/lib/core'
 import { seeded } from '../../src/lib/random'
+import type { CardRec } from '../../src/lib/types'
 import { intervalLabel, isMastered, knownCard, preview, review } from '../../src/lib/srs'
 
 const now = new Date('2026-12-11T10:00:00Z').getTime()
 
 describe('FSRS', () => {
-  it('nowe słowo „Dobrze” wraca za kilka minut, „Łatwe” od razu do powtórek', () => {
+  it('bez kroków minutowych: każda ocena nowego słowa to co najmniej dzień', () => {
     const good = review('5', undefined, now, 3)
-    expect(good.rec.state).toBe(1)
-    expect(good.rec.due - now).toBeLessThanOrEqual(15 * 60_000)
+    expect(good.rec.state).toBe(2)
+    expect(good.rec.due - now).toBeGreaterThanOrEqual(DAY_MS)
     expect(good.log).toMatchObject({ k: '5', r: 3, s: 0 })
-    const easy = review('5', undefined, now, 4)
-    expect(easy.rec.state).toBe(2)
-    expect(easy.rec.due - now).toBeGreaterThanOrEqual(DAY_MS)
+    const p = preview(undefined, now)
+    for (const r of [1, 2, 3, 4] as const) expect(p[r]).toBeGreaterThanOrEqual(DAY_MS)
+  })
+  it('stara karta w nauce (z kroków minutowych) po „Nie wiem” wraca jutro, nie za minutę', () => {
+    const learning: CardRec = { due: now - 60_000, stability: 0.2, difficulty: 7, scheduled_days: 0, learning_steps: 1, reps: 5, lapses: 0, state: 1, last_review: now - 60_000 }
+    expect(review('521', learning, now, 1).rec.due - now).toBeGreaterThanOrEqual(DAY_MS)
+  })
+  it('termin można przyciąć: nowe słowo wraca następnego dnia', () => {
+    const cap = now + DAY_MS / 2
+    const r = review('5', undefined, now, 3, { dueBy: cap })
+    expect(r.rec.due).toBe(cap)
+    expect(r.log.i).toBe(0.5)
+    expect(review('5', undefined, now, 1, { dueBy: now + 10 * DAY_MS }).rec.due - now).toBe(DAY_MS)
   })
   it('podgląd odstępów rośnie z oceną', () => {
     const p = preview(undefined, now)
@@ -21,11 +32,12 @@ describe('FSRS', () => {
     expect(p[2]).toBeLessThan(p[3])
     expect(p[3]).toBeLessThan(p[4])
   })
-  it('zapomniane słowo z powtórek wraca szybko i liczy zapomnienie', () => {
+  it('zapomniane słowo z powtórek wraca po 1–3 dniach i liczy zapomnienie', () => {
     const k = knownCard(now, seeded(1))
     const r = review('9', k, k.due, 1)
     expect(r.rec.lapses).toBe(1)
-    expect(r.rec.due - k.due).toBeLessThan(DAY_MS)
+    expect(r.rec.due - k.due).toBeGreaterThanOrEqual(DAY_MS)
+    expect(r.rec.due - k.due).toBeLessThanOrEqual(3 * DAY_MS)
   })
   it('„znam” z przeglądu rozkłada terminy na 4–45 dni', () => {
     const rnd = seeded(42)

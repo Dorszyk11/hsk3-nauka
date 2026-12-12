@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { WORD_BY_ID } from '../lib/data'
 import { go } from '../lib/router'
-import { buildQueue, requeue, scheduleStep, type QItem } from '../lib/session'
+import { buildQueue, scheduleStep, type QItem } from '../lib/session'
 import { gradeRating } from '../lib/learn'
 import { intervalLabel, preview, RATINGS, type Rating } from '../lib/srs'
 import { cards, settings } from '../lib/store'
@@ -63,9 +63,9 @@ export function Study({ extra = false }: { extra?: boolean }) {
   const rateReview = (r: Rating, animate: boolean) => {
     if (!item || busy) return
     setBusy(true)
-    const { rec, undo } = rateCard(item.key, r)
+    const { undo } = rateCard(item.key, r)
     setStats((s) => ({ reviews: s.reviews + 1, fresh: s.fresh, ok: s.ok + (r > 1 ? 1 : 0) }))
-    const rest = requeue(queue.slice(1), item, rec, Date.now())
+    const rest = queue.slice(1)
     setUndos((u) => [...u.slice(-9), { u: undo, r, item, queue }])
     if (!animate) return showNext(rest)
     setMark(r)

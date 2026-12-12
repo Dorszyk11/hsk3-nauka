@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { cards, isSnapshot, loadAll, logs, persist, restore, settings, snapshot } from '../../src/lib/store'
+import { DAY_MS, endOfStudyDay } from '../../src/lib/core'
 import { rateCard, triageMark, undoRate, undoTriage } from '../../src/lib/actions'
 
 describe('zapis w IndexedDB', () => {
@@ -26,11 +27,18 @@ describe('zapis w IndexedDB', () => {
     cards.value = { ...cards.value, '600': review, '601': review }
     settings.value = { ...before, production: true, genius: false }
     rateCard('600', 3, at)
-    expect(cards.value['600p']).toBeTruthy()
+    expect(cards.value['600p'].due).toBe(endOfStudyDay(at))
     settings.value = { ...before, production: true, genius: true }
     rateCard('601', 3, at)
     expect(cards.value['601p']).toBeUndefined()
     settings.value = before
+  })
+  it('nowe słowo po pierwszej ocenie wraca następnego dnia nauki (4:00), kolejna ocena bez przycinania', () => {
+    const at = new Date('2026-12-11T15:00:00').getTime()
+    rateCard('700', 3, at)
+    expect(cards.value['700'].due).toBe(endOfStudyDay(at))
+    const later = endOfStudyDay(at) + 3_600_000
+    expect(rateCard('700', 3, later).rec.due - later).toBeGreaterThan(DAY_MS)
   })
   it('przegląd „znam” tworzy kartę w powtórkach, cofnięcie ją usuwa', () => {
     const u = triageMark(7, true)

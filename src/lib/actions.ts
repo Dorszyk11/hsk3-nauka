@@ -1,5 +1,5 @@
 import { computed, signal } from '@preact/signals'
-import { dayKey, dueTodayCount } from './core'
+import { dayKey, dueTodayCount, endOfStudyDay } from './core'
 import { WORDS } from './data'
 import { newQueue, perDay, triageQueue } from './plan'
 import { setBadge } from './push'
@@ -40,12 +40,14 @@ export interface Undo {
 
 export function rateCard(key: string, rating: Rating, at = Date.now()): { rec: CardRec; undo: Undo } {
   const prev = cards.value[key]
-  const { rec, log } = review(key, prev, at, rating)
   const wasNew = !prev
+  // nowe słowo wraca następnego dnia nauki, żeby się utrwaliło (FSRS dałby 1–8 dni)
+  const first = wasNew && !key.endsWith('p')
+  const { rec, log } = review(key, prev, at, rating, first ? { dueBy: endOfStudyDay(at) } : {})
   const next = { ...cards.value, [key]: rec }
-  // przy włączonym kierunku PL→汉字 karta odwrotna powstaje, gdy słowo przejdzie do powtórek
+  // przy włączonym kierunku PL→汉字 karta odwrotna powstaje przy pierwszej ocenie słowa i czeka do następnego dnia
   if (settings.value.production && !settings.value.genius && !key.endsWith('p') && rec.state === 2 && !next[`${key}p`]) {
-    next[`${key}p`] = { ...rec, due: at, state: 0, reps: 0, lapses: 0, scheduled_days: 0, stability: 0, difficulty: 0, learning_steps: 0 }
+    next[`${key}p`] = { ...rec, due: endOfStudyDay(at), state: 0, reps: 0, lapses: 0, scheduled_days: 0, stability: 0, difficulty: 0, learning_steps: 0 }
     delete next[`${key}p`].last_review
   }
   cards.value = next

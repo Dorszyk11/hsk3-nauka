@@ -55,14 +55,3 @@ export function scheduleStep(rest: QItem[], item: QItem, step: Step, gap = STEP_
   next.splice(pos, 0, { ...item, step })
   return next
 }
-
-/** Karta wraca w tej samej sesji, jeśli jej termin wypada w ciągu 20 minut. */
-export const REQUEUE_WITHIN_MS = 20 * 60_000
-
-export function requeue(queue: QItem[], item: QItem, rec: CardRec, now: number): QItem[] {
-  if (rec.due - now > REQUEUE_WITHIN_MS) return queue
-  const pos = Math.min(queue.length, rec.due - now < 2 * 60_000 ? 3 : 6)
-  const next = queue.slice()
-  next.splice(pos, 0, { ...item, isNew: false, step: 'review', miss: 0 })
-  return next
-}
