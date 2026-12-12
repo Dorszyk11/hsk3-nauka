@@ -1,7 +1,7 @@
 import { signal } from '@preact/signals'
 import { createStore, get, set, setMany, getMany, clear } from 'idb-keyval'
 import { DEFAULT_SETTINGS } from './defaults'
-import type { CardRec, DayPlan, ExLog, LogRec, Report, Settings } from './types'
+import type { CardRec, DayPlan, ExLog, LogRec, Report, SavedLesson, Settings } from './types'
 
 export const IDB_NAME = 'hsk3-nauka'
 export const IDB_STORE = 'kv'
@@ -19,6 +19,10 @@ export const exlog = signal<ExLog[]>([])
 export const prio = signal<number[]>([])
 export const reports = signal<Report[]>([])
 export const loaded = signal(false)
+/** Lekcja w toku. Tylko na tym urządzeniu: nie idzie do chmury. */
+export const lesson = signal<SavedLesson | null>(null)
+/** Ile lekcji skończono w danym dniu nauki. Tylko na tym urządzeniu. */
+export const lessonsDone = signal<{ day: string; n: number }>({ day: '', n: 0 })
 
 const KEYS = ['cards', 'logs', 'settings', 'triage', 'intro', 'exlog', 'prio', 'reports'] as const
 export type StoreKey = (typeof KEYS)[number]
@@ -33,6 +37,9 @@ export async function loadAll(): Promise<void> {
       if (k === 'settings') settings.value = { ...DEFAULT_SETTINGS, ...(v as Partial<Settings>) }
       else (SIGNALS[k] as { value: unknown }).value = v
     })
+    const [l, d] = await getMany(['lesson', 'lessonsDone'], db)
+    lesson.value = (l as SavedLesson | undefined) ?? null
+    if (d) lessonsDone.value = d as { day: string; n: number }
   }
   loaded.value = true
 }
@@ -55,6 +62,27 @@ export function persistLocal(...keys: StoreKey[]): Promise<unknown> {
   if (!db) return Promise.resolve()
   const entries = keys.map((k) => [k, (SIGNALS[k] as { value: unknown }).value] as [IDBValidKey, unknown])
   chain = chain.then(() => setMany(entries, db)).catch((e) => console.error('Zapis nie powiódł się', e))
+  return chain
+}
+
+/** Zapis lekcji w toku po każdej karcie (`null` = brak lekcji). Bez chmury. */
+export function saveLesson(l: SavedLesson | null): Promise<unknown> {
+  lesson.value = l
+  if (!db) return Promise.resolve()
+  chain = chain.then(() => set('lesson', l, db)).catch((e) => console.error('Zapis lekcji nie powiódł się', e))
+  return chain
+}
+
+/** Koniec lekcji: licznik lekcji dnia +1, zapis lekcji znika. */
+export function finishLesson(day: string): Promise<unknown> {
+  const n = lessonsDone.value.day === day ? lessonsDone.value.n + 1 : 1
+  lessonsDone.value = { day, n }
+  lesson.value = null
+  if (!db) return Promise.resolve()
+  const done = lessonsDone.value
+  chain = chain
+    .then(() => setMany([['lessonsDone', done], ['lesson', null]], db))
+    .catch((e) => console.error('Zapis lekcji nie powiódł się', e))
   return chain
 }
 
@@ -106,6 +134,7 @@ export async function restore(s: Snapshot): Promise<void> {
   exlog.value = s.exlog ?? []
   prio.value = s.prio ?? []
   reports.value = s.reports ?? []
+  await saveLesson(null)
   await persist(...KEYS)
 }
 
@@ -118,5 +147,7 @@ export async function resetAll(): Promise<void> {
   exlog.value = []
   prio.value = []
   reports.value = []
+  lesson.value = null
+  lessonsDone.value = { day: '', n: 0 }
   await persist(...KEYS)
 }

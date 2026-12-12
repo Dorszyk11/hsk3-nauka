@@ -3,8 +3,8 @@ import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from
 import { NavigationRoute, registerRoute } from 'workbox-routing'
 import { clientsClaim } from 'workbox-core'
 import { createStore, get } from 'idb-keyval'
-import { dayKey, dueTodayCount, newLeftToday, reminderText, streakDays } from './lib/core'
-import type { CardRec, DayPlan, LogRec } from './lib/types'
+import { dayKey, dueTodayCount, lessonPending, lessonsLeft, newLeftToday, reminderText, streakDays } from './lib/core'
+import type { CardRec, DayPlan, LogRec, SavedLesson, Settings } from './lib/types'
 
 declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<{ url: string; revision: string | null }> }
 
@@ -19,15 +19,19 @@ const db = createStore('hsk3-nauka', 'kv')
 async function summary(): Promise<{ title: string; body: string; count: number }> {
   const now = Date.now()
   const today = dayKey(now)
-  const [cards, plan, logs] = await Promise.all([
+  const [cards, plan, logs, settings, lesson] = await Promise.all([
     get<Record<string, CardRec>>('cards', db),
     get<DayPlan>('plan', db),
     get<LogRec[]>('logs', db),
+    get<Settings>('settings', db),
+    get<SavedLesson | null>('lesson', db),
   ])
-  const due = cards ? dueTodayCount(cards, now) : 0
-  const fresh = newLeftToday(plan, today)
+  const due = cards ? dueTodayCount(cards, now, { genius: !!settings?.genius }) : 0
+  const pending = lessonPending(lesson, today)
+  // to samo liczenie co na ekranie „Dziś”: plakietka = lekcje zostałe na dziś
+  const left = lessonsLeft(newLeftToday(plan, today), due, pending)
   const s = logs ? streakDays(new Set(logs.map((l) => dayKey(l.t))), today) : 0
-  return { ...reminderText(due, fresh, s), count: due + fresh }
+  return { ...reminderText(left, !!pending, s), count: left }
 }
 
 self.addEventListener('push', (event) => {
@@ -40,8 +44,8 @@ self.addEventListener('push', (event) => {
         /* zwykły tekst albo brak treści */
       }
       const s = await summary().catch(() => ({ title: 'Czas na chiński 学习', body: 'Otwórz apkę i powtórz słówka.', count: 0 }))
-      const nav = self.navigator as unknown as { setAppBadge?: (n: number) => Promise<void> }
-      if (s.count > 0) await nav.setAppBadge?.(s.count).catch(() => undefined)
+      const nav = self.navigator as unknown as { setAppBadge?: (n: number) => Promise<void>; clearAppBadge?: () => Promise<void> }
+      await (s.count > 0 ? nav.setAppBadge?.(s.count) : nav.clearAppBadge?.())?.catch(() => undefined)
       await self.registration.showNotification(custom.title ?? s.title, {
         body: custom.body ?? s.body,
         icon: 'icons/pwa-192x192.png',

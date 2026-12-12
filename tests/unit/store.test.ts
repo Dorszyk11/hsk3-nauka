@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { cards, isSnapshot, loadAll, logs, persist, restore, settings, snapshot } from '../../src/lib/store'
+import { cards, finishLesson, hooks, isSnapshot, lesson, lessonsDone, loadAll, logs, persist, restore, saveLesson, settings, snapshot } from '../../src/lib/store'
+import type { SavedLesson } from '../../src/lib/types'
 import { DAY_MS, endOfStudyDay } from '../../src/lib/core'
-import { rateCard, triageMark, undoRate, undoTriage } from '../../src/lib/actions'
+import { currentLesson, lessonsDoneToday, lessonsLeftToday, now, rateCard, triageMark, undoRate, undoTriage } from '../../src/lib/actions'
 
 describe('zapis w IndexedDB', () => {
   it('ocena zapisuje kartę i historię, a po ponownym wczytaniu są na miejscu', async () => {
@@ -55,5 +56,51 @@ describe('zapis w IndexedDB', () => {
     await restore(snap)
     expect(cards.value['501']).toBeTruthy()
     expect(settings.value.lang).toBe('pl')
+  })
+})
+
+describe('lekcja w toku i licznik lekcji (tylko na urządzeniu)', () => {
+  const l: SavedLesson = {
+    day: '2026-12-12',
+    queue: [{ key: '501', wordId: 501, dir: 'r', isNew: true, step: 'choice', miss: 0 }],
+    goal: 3,
+    units: 1,
+    stats: { reviews: 0, fresh: 0, ok: 0 },
+    learned: [],
+  }
+  it('zapis, odczyt po ponownym wczytaniu i koniec lekcji, bez wysyłania do chmury', async () => {
+    const calls: string[][] = []
+    const prev = hooks.changed
+    hooks.changed = (k) => void calls.push(k)
+    await saveLesson(l)
+    lesson.value = null
+    await loadAll()
+    expect(lesson.value).toEqual(l)
+    await finishLesson('2026-12-12')
+    await finishLesson('2026-12-12')
+    expect(lessonsDone.value).toEqual({ day: '2026-12-12', n: 2 })
+    await finishLesson('2026-12-13')
+    expect(lessonsDone.value).toEqual({ day: '2026-12-13', n: 1 })
+    lesson.value = l
+    lessonsDone.value = { day: '', n: 0 }
+    await loadAll()
+    expect(lesson.value).toBeNull()
+    expect(lessonsDone.value).toEqual({ day: '2026-12-13', n: 1 })
+    expect(calls).toEqual([])
+    hooks.changed = prev
+  })
+  it('lekcja z innego dnia nie jest w toku i nie liczy się do zostałych', () => {
+    now.value = new Date('2026-12-12T12:00:00').getTime()
+    lesson.value = l
+    expect(currentLesson.value).toBe(l)
+    const withLesson = lessonsLeftToday.value
+    lesson.value = { ...l, day: '2026-12-11' }
+    expect(currentLesson.value).toBeNull()
+    expect(lessonsLeftToday.value).toBeLessThan(withLesson + 1)
+    lessonsDone.value = { day: '2026-12-11', n: 4 }
+    expect(lessonsDoneToday.value).toBe(0)
+    lessonsDone.value = { day: '2026-12-12', n: 2 }
+    expect(lessonsDoneToday.value).toBe(2)
+    lesson.value = null
   })
 })

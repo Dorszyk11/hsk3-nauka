@@ -1,10 +1,10 @@
 import { computed, signal } from '@preact/signals'
-import { dayKey, dueTodayCount, endOfStudyDay } from './core'
+import { dayKey, dueTodayCount, endOfStudyDay, lessonPending, lessonsLeft, nextLesson } from './core'
 import { WORDS } from './data'
 import { newQueue, perDay, triageQueue } from './plan'
 import { setBadge } from './push'
 import { knownCard, review, type Rating } from './srs'
-import { cards, exlog, hooks, intro, logs, persist, prio, reports, savePlan, settings, triage } from './store'
+import { cards, exlog, hooks, intro, lesson, lessonsDone, logs, persist, prio, reports, savePlan, settings, triage } from './store'
 import type { CardRec, LogRec } from './types'
 
 /** „Teraz”, odświeżane co minutę i po powrocie do apki. */
@@ -12,8 +12,9 @@ export const now = signal(Date.now())
 if (typeof window !== 'undefined') {
   setInterval(() => (now.value = Date.now()), 60_000)
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') now.value = Date.now()
-    else void setBadge(dueTodayCount(cards.value, Date.now(), { genius: settings.value.genius }) + newLeft.value)
+    now.value = Date.now()
+    // plakietka na ikonie: ile lekcji zostało na dziś (z lekcją w toku)
+    if (document.visibilityState === 'hidden') void setBadge(lessonsLeftToday.value)
   })
 }
 
@@ -24,6 +25,11 @@ export const introducedToday = computed(() => intro.value[today.value] ?? 0)
 export const newLeft = computed(() => Math.max(0, Math.min(queueNew.value.length, perDayNew.value - introducedToday.value)))
 export const dueToday = computed(() => dueTodayCount(cards.value, now.value, { genius: settings.value.genius }))
 export const triageLeft = computed(() => triageQueue(WORDS, cards.value, triage.value))
+/** Lekcja w toku z dzisiejszego dnia nauki (wczorajsza przepada). */
+export const currentLesson = computed(() => (lessonPending(lesson.value, today.value) ? lesson.value : null))
+export const lessonsLeftToday = computed(() => lessonsLeft(newLeft.value, dueToday.value, lessonPending(lesson.value, today.value)))
+export const lessonsDoneToday = computed(() => (lessonsDone.value.day === today.value ? lessonsDone.value.n : 0))
+export const nextLessonPlan = computed(() => nextLesson(newLeft.value, dueToday.value))
 
 /** Zapis planu dnia dla service workera (liczba w powiadomieniu). */
 export function syncPlan(): void {
