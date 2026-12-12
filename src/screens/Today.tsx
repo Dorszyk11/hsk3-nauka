@@ -1,11 +1,24 @@
 import { useState } from 'preact/hooks'
-import { addDays, parseDay, plural } from '../lib/core'
+import { addDays, lessonMinutes, parseDay, plural } from '../lib/core'
 import { WORDS } from '../lib/data'
 import { daysToExam } from '../lib/plan'
 import { go } from '../lib/router'
 import { levelProgress, studiedDays } from '../lib/stats'
 import { cards, logs, settings } from '../lib/store'
-import { dueToday, newLeft, now, perDayNew, queueNew, today, triageLeft } from '../lib/actions'
+import {
+  currentLesson,
+  dueToday,
+  lessonsDoneToday,
+  lessonsLeftToday,
+  newLeft,
+  nextLessonPlan,
+  now,
+  perDayNew,
+  queueNew,
+  today,
+  triageLeft,
+} from '../lib/actions'
+import { GoalBar } from '../components/goal'
 import { isStandalone } from '../lib/push'
 import { IChev, IClose, IGear, IPlay } from '../components/icons'
 import { account, cloudEnabled, cloudReady } from '../lib/cloud'
@@ -33,6 +46,11 @@ export function Today() {
   const showCloud = cloudEnabled && cloudReady.value && !account.value && !hideCloud && !showInstall
   const week = Array.from({ length: 7 }, (_, i) => addDays(t, i - 6))
   void now.value
+  const done = lessonsDoneToday.value
+  const left = lessonsLeftToday.value
+  const total = done + left
+  const cur = currentLesson.value
+  const next = nextLessonPlan.value
 
   return (
     <main class="screen">
@@ -106,37 +124,41 @@ export function Today() {
             Ustaw datę egzaminu
           </button>
         )}
-        <div class="plan-row">
-          <div class="plan-stat">
-            <div class="n">{due}</div>
-            <div class="l">{plural(due, 'powtórka', 'powtórki', 'powtórek')}</div>
-          </div>
-          <div class="plan-stat">
-            <div class="n">{fresh}</div>
-            <div class="l">{plural(fresh, 'nowe słowo', 'nowe słowa', 'nowych słów')}</div>
-          </div>
+        <div class="goal-head">
+          <h2>Cel na dziś</h2>
+          {total > 0 && <span class="val">{left === 0 ? `${done}/${total} ✓` : `Lekcja ${done + 1} z ${total}`}</span>}
         </div>
-        {due + fresh > 0 ? (
+        <GoalBar done={done} left={left} current={cur ? cur.units / Math.max(1, cur.goal) : undefined} />
+        <p class="goal-sub">
+          {left > 0 ? (
+            cur ? (
+              `Lekcja w toku: ${Math.round((cur.units / Math.max(1, cur.goal)) * 100)}% zrobione. Dokończ, a wrócisz do tej samej karty.`
+            ) : (
+              `Następna: ${lessonParts(next.fresh, next.reviews)}, ok. ${lessonMinutes(next.fresh, next.reviews)} min.`
+            )
+          ) : total > 0 ? (
+            <span class="goal-done">Cel na dziś zrobiony. Dzisiejsze słowa wrócą jutro.</span>
+          ) : (
+            'Na dziś nie ma nic do nauki.'
+          )}
+        </p>
+        {left > 0 ? (
           <button class="btn primary block" onClick={() => go('/study')}>
-            <IPlay /> Ucz się
+            <IPlay /> {cur ? `Dokończ lekcję ${done + 1}` : `Ucz się · lekcja ${done + 1}`}
           </button>
         ) : (
-          <>
-            <p class="muted" style={{ margin: '0 0 12px', textAlign: 'center' }}>
-              Na dziś wszystko zrobione. {queueNew.value.length > 0 ? 'Możesz dołożyć kilka słów.' : ''}
-            </p>
-            {queueNew.value.length > 0 && (
-              <button class="btn ghost block" onClick={() => go('/study/extra')}>
-                Dodatkowe 5 nowych słów
-              </button>
-            )}
-          </>
+          queueNew.value.length > 0 && (
+            <button class="btn ghost block" onClick={() => go('/study/extra')}>
+              Dodatkowa lekcja · 5 nowych słów
+            </button>
+          )
         )}
-        <p class="faint" style={{ fontSize: '13px', margin: '10px 0 0', textAlign: 'center' }}>
+        <p class="faint pace" style={{ fontSize: '13px', margin: '10px 0 0', textAlign: 'center' }}>
           {s.newMode === 'auto' && s.examDate
             ? `Tempo: ${perDayNew.value} nowych dziennie, żeby zdążyć przed egzaminem`
             : `Tempo: ${perDayNew.value} nowych dziennie`}
           {` · zostało ${queueNew.value.length} do poznania`}
+          {due + fresh > 0 && ` · dziś ${lessonParts(fresh, due)}`}
         </p>
       </section>
 
@@ -211,4 +233,12 @@ export function Today() {
       </section>
     </main>
   )
+}
+
+/** „5 nowych słów i 8 powtórek” (bez części zerowych). */
+function lessonParts(fresh: number, reviews: number): string {
+  const parts: string[] = []
+  if (fresh > 0) parts.push(`${fresh} ${plural(fresh, 'nowe słowo', 'nowe słowa', 'nowych słów')}`)
+  if (reviews > 0) parts.push(`${reviews} ${plural(reviews, 'powtórka', 'powtórki', 'powtórek')}`)
+  return parts.join(' i ')
 }

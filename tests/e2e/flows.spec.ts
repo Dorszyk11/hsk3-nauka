@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { dueCard, learnWords, open, playStep, seed, shot, stepKey, type Known } from './helpers'
+import { dueCard, learnWords, lessonUnits, newLeftOnToday, open, playStep, seed, shot, stepKey, type Known } from './helpers'
 
 const WORDS: { id: number; h: string }[] = JSON.parse(readFileSync('src/data/words.json', 'utf8'))
 const hanzi = (id: string | number) => WORDS.find((w) => w.id === Number(id))!.h
@@ -28,21 +28,20 @@ test('fiszki: pinyin zasłonięty, odsłanianie z boku, odwrót po polsku, ocena
   const second = await page.locator('.flash .front .tzg').first().getAttribute('aria-label')
   expect(second).not.toBe(first)
   // cofnięcie wraca do poprzedniej karty
-  await page.getByRole('button', { name: 'Cofnij ostatnią ocenę' }).click()
+  await page.getByRole('button', { name: 'Cofnij ostatnią odpowiedź' }).click()
   await expect(page.locator('.flash .front .tzg').first()).toHaveAttribute('aria-label', first!)
   expect(errors).toEqual([])
 })
 
 test('postęp zostaje po przeładowaniu', async ({ page }) => {
   await open(page)
-  const before = await page.locator('.plan-stat .n').nth(1).textContent()
+  const before = await newLeftOnToday(page)
   await page.getByRole('button', { name: 'Ucz się' }).click()
   await learnWords(page, 1)
-  await page.getByRole('button', { name: 'Zakończ naukę' }).click()
-  const after = await page.locator('.plan-stat .n').nth(1).textContent()
-  expect(Number(after)).toBe(Number(before) - 1)
+  await page.getByRole('button', { name: 'Zakończ lekcję' }).click()
+  expect(await newLeftOnToday(page)).toBe(before - 1)
   await page.reload()
-  await expect(page.locator('.plan-stat .n').nth(1)).toHaveText(after!)
+  await expect(page.locator('.pace')).toContainText(`dziś ${before - 1} nowych słów`)
   await page.getByRole('button', { name: 'Postępy' }).click()
   await shot(page, 'flow-04-progress-after')
 })
@@ -107,8 +106,7 @@ test('nowe słowo w 3 krokach: pomyłki wracają później, zaliczenie i cofnię
   const tag = info.project.name
   // na SE w trybie ciemnym, żeby zrzuty pokazały oba motywy
   const errors = await open(page, '#/today', { theme: tag === 'iphone-se' ? 'dark' : 'light' })
-  const newLeft = page.locator('.plan-stat .n').nth(1)
-  const before = Number(await newLeft.textContent())
+  const before = await newLeftOnToday(page)
   await page.getByRole('button', { name: 'Ucz się' }).click()
   const card = page.locator('.step-card').first()
   await expect(card).toHaveAttribute('data-step', 'intro')
@@ -150,20 +148,13 @@ test('nowe słowo w 3 krokach: pomyłki wracają później, zaliczenie i cofnię
   await expect(page.locator('.slots.ok')).toBeVisible()
   await shot(page, `step-3-build-ok-${tag}`)
   await page.getByRole('button', { name: 'Dalej', exact: true }).click()
-  await expect(card).not.toHaveAttribute('data-step', 'build')
 
-  // cofnięcie zaliczenia wraca do kafelków i nie liczy słowa
-  await page.getByRole('button', { name: 'Cofnij ostatnią ocenę' }).click()
-  await expect(card).toHaveAttribute('data-step', 'build')
-  await expect(card).toHaveAttribute('data-word-id', id)
-  await page.getByRole('button', { name: 'Zakończ naukę' }).click()
-  await expect(newLeft).toHaveText(String(before - others))
-
-  // jeszcze raz do końca: teraz słowo się liczy
-  await page.getByRole('button', { name: 'Ucz się' }).click()
-  await learnWords(page, 1)
-  await page.getByRole('button', { name: 'Zakończ naukę' }).click()
-  await expect(newLeft).toHaveText(String(before - others - 1))
+  // słowo z pomyłkami przeszło kroki ostatnie: lekcja się kończy, słowo jest na liście
+  await expect(page.getByRole('heading', { name: /^Lekcja 1 z \d+ zrobiona$/ })).toBeVisible()
+  await expect(page.locator('.learned-row .h').filter({ hasText: new RegExp(`^${h}$`) })).toHaveCount(1)
+  await page.getByRole('button', { name: 'Na razie wystarczy' }).click()
+  expect(await newLeftOnToday(page)).toBe(before - 5)
+  expect(others).toBe(4)
   expect(errors).toEqual([])
 })
 
@@ -175,7 +166,7 @@ test('szybkie podwójne stuknięcie „Dalej” nie przeskakuje następnej karty
   const first = await card.getAttribute('data-word-id')
   await page.getByRole('button', { name: 'Dalej', exact: true }).dblclick()
   await expect(card).not.toHaveAttribute('data-word-id', first!)
-  await expect(page.locator('.study-top .count')).toHaveText(/^2 \//)
+  await expect(page.getByRole('progressbar', { name: 'Postęp lekcji' })).toHaveAttribute('aria-valuenow', '1')
 })
 
 test('tryb geniusz: wpisywanie znaków przy powtórce i nowym słowie @small', async ({ page }, info) => {
@@ -209,16 +200,24 @@ test('tryb geniusz: wpisywanie znaków przy powtórce i nowym słowie @small', a
   await page.getByRole('button', { name: 'Uznaj mimo to' }).click()
   await rate.getByRole('button', { name: /Trudne/ }).click()
 
-  // „Nie wiem” bez wpisywania: pokazuje odpowiedź, „Dalej” zapisuje ocenę
+  // „Nie wiem” bez wpisywania: pokazuje odpowiedź, „Dalej” zapisuje ocenę, a słowo wraca do wpisania
   const third = (await card.getAttribute('data-word-id'))!
   await page.getByRole('button', { name: 'Nie wiem' }).click()
   await expect(card.locator('.slots .slot').first()).toHaveText([...hanzi(third)][0])
   await page.getByRole('button', { name: 'Dalej', exact: true }).click()
   await expect(card).not.toHaveAttribute('data-word-id', third)
 
-  // nowe słowo: krok 3 to wpisywanie zamiast kafelków
-  const steps = await learnWords(page, 1)
-  expect(steps).toContain('type')
-  expect(steps).not.toContain('build')
+  // nowe słowo: krok 3 to wpisywanie zamiast kafelków; po drodze wraca słowo z „Nie wiem”
+  const known: Known = new Map()
+  const seen: string[] = []
+  let passed = 0
+  while (passed < 1) {
+    const r = await playStep(page, known)
+    seen.push(`${r.step}:${r.id}:${r.fresh}`)
+    if (r.fresh && r.step === 'type') passed++
+  }
+  expect(seen.some((x) => x.startsWith('type:') && x.endsWith(':true'))).toBe(true)
+  expect(seen).toContain(`type:${third}:false`)
+  expect(seen.some((x) => x.startsWith('build:'))).toBe(false)
   expect(errors).toEqual([])
 })

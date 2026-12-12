@@ -1,4 +1,7 @@
 import { expect, type Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+
+const DATA: { id: number; h: string; pl: string }[] = JSON.parse(readFileSync('src/data/words.json', 'utf8'))
 
 /** Otwiera apkę z czystym stanem, zbiera błędy z konsoli. */
 export async function open(page: Page, path = '#/today', opts: { theme?: 'light' | 'dark' } = {}) {
@@ -78,21 +81,46 @@ export async function seed(page: Page, data: Record<string, unknown>) {
 
 export async function stepKey(page: Page) {
   const card = page.locator('.step-card')
-  if (!(await card.count())) return 'brak'
-  return `${await card.first().getAttribute('data-step')}:${await card.first().getAttribute('data-word-id')}`
+  if (await card.count()) return `${await card.first().getAttribute('data-step')}:${await card.first().getAttribute('data-word-id')}`
+  const flash = page.locator('.flash .front .tzg')
+  if (await flash.count()) return `card:${await flash.first().getAttribute('aria-label')}:${await page.getByRole('progressbar').getAttribute('aria-valuenow')}`
+  return 'brak'
+}
+
+/** Postęp lekcji z paska (jednostki: krok nowego słowa albo powtórka). */
+export async function lessonUnits(page: Page): Promise<number> {
+  return Number(await page.getByRole('progressbar', { name: 'Postęp lekcji' }).getAttribute('aria-valuenow'))
+}
+
+/** Ile nowych słów zostało na dziś (z linii tempa na ekranie „Dziś”). */
+export async function newLeftOnToday(page: Page): Promise<number> {
+  const m = (await page.locator('.pace').textContent())!.match(/dziś (\d+) now/)
+  return m ? Number(m[1]) : 0
 }
 
 export type Known = Map<string, { h: string; m: string }>
 
 /**
- * Jeden krok nowego słowa, bez pomyłki. Znaczenie i znaki zapamiętuje z karty poznania.
- * Zwraca krok i id słowa; krok „build” albo „type” to zaliczenie słowa.
+ * Jedna karta lekcji, bez pomyłki: krok nowego słowa, powtórka jako ćwiczenie albo zwykła fiszka („Dobrze”).
+ * Zwraca krok, id słowa i czy to nowe słowo; krok „build” albo „type” nowego słowa to jego zaliczenie.
  */
-export async function playStep(page: Page, known: Known): Promise<{ step: string; id: string }> {
-  const card = page.locator('.step-card').first()
+export async function playStep(page: Page, known: Known): Promise<{ step: string; id: string; fresh: boolean }> {
+  const card = page.locator('.step-card, .flash').first()
   await expect(card).toBeVisible()
+  if ((await card.getAttribute('class'))!.includes('flash')) {
+    const key = await stepKey(page)
+    await page.getByRole('button', { name: 'Pokaż odpowiedź' }).click()
+    await page.getByRole('group', { name: 'Jak dobrze pamiętasz?' }).getByRole('button', { name: /Dobrze/ }).click()
+    await expect.poll(() => stepKey(page)).not.toBe(key)
+    return { step: 'card', id: '', fresh: false }
+  }
   const step = (await card.getAttribute('data-step'))!
   const id = (await card.getAttribute('data-word-id'))!
+  const fresh = (await card.locator('.tag.jade').count()) > 0
+  if (!known.has(id)) {
+    const w = DATA.find((x) => x.id === Number(id))!
+    known.set(id, { h: w.h, m: w.pl })
+  }
   if (step === 'intro') {
     const h = (await card.locator('.tzg').getAttribute('aria-label'))!
     const m = (await card.locator('.meaning').textContent())!.trim()
@@ -107,10 +135,15 @@ export async function playStep(page: Page, known: Known): Promise<{ step: string
   } else if (step === 'type') {
     await page.getByLabel('Wpisz znaki').fill(known.get(id)!.h)
     await page.getByRole('button', { name: 'Sprawdź' }).click()
-    await page.getByRole('button', { name: 'Dalej', exact: true }).click()
+    // powtórka w trybie geniusz: oceny; nowe słowo albo powrót po złej odpowiedzi: „Dalej”
+    const rate = page.getByRole('group', { name: 'Jak dobrze pamiętasz?' })
+    const next = page.getByRole('button', { name: 'Dalej', exact: true })
+    await expect(rate.or(next)).toBeVisible()
+    if (await rate.isVisible()) await rate.getByRole('button', { name: /Dobrze/ }).click()
+    else await next.click()
   } else throw new Error(`nieoczekiwany krok: ${step}`)
   await expect.poll(() => stepKey(page)).not.toBe(`${step}:${id}`)
-  return { step, id }
+  return { step, id, fresh }
 }
 
 /** Przechodzi kroki nowych słów bez pomyłek, aż `n` słów zostanie zaliczonych. Zwraca listę kroków. */
@@ -119,9 +152,9 @@ export async function learnWords(page: Page, n: number, known: Known = new Map()
   let passed = 0
   while (passed < n) {
     expect(steps.length, 'za dużo kroków').toBeLessThan(200)
-    const { step } = await playStep(page, known)
+    const { step, fresh } = await playStep(page, known)
     steps.push(step)
-    if (step === 'build' || step === 'type') passed++
+    if (fresh && (step === 'build' || step === 'type')) passed++
   }
   return steps
 }

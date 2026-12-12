@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
-import { learnWords, open, shot } from './helpers'
+import { learnWords, newLeftOnToday, open, shot } from './helpers'
 
 // Test z prawdziwą chmurą: dwa „urządzenia” (osobne przeglądarki) z jednym kontem testowym.
 // Uruchamiany tylko z danymi konta: E2E_EMAIL=… E2E_PASS=… npx playwright test cloud
@@ -8,7 +8,8 @@ const PASS = process.env.E2E_PASS
 test.skip(!EMAIL || !PASS, 'brak konta testowego (E2E_EMAIL, E2E_PASS)')
 test.describe.configure({ mode: 'serial' })
 
-const newLeft = (p: Page) => p.locator('.plan-stat .n').nth(1)
+const newLeft = (p: Page) => p.locator('.pace')
+const left = (n: number) => new RegExp(`dziś ${n} now`)
 
 async function device(browser: Browser, use: object) {
   const ctx = await browser.newContext(use)
@@ -27,7 +28,7 @@ async function signIn(page: Page) {
 async function rateNew(page: Page, n: number) {
   await page.getByRole('button', { name: 'Ucz się' }).click()
   await learnWords(page, n)
-  await page.getByRole('button', { name: 'Zakończ naukę' }).click()
+  await page.getByRole('button', { name: 'Zakończ lekcję' }).click()
 }
 
 async function syncNow(page: Page) {
@@ -42,9 +43,9 @@ test('postęp przechodzi między urządzeniami i wraca', async ({ browser }, inf
   // urządzenie A: najpierw nauka bez konta, potem logowanie (postęp z telefonu trafia do chmury)
   const A = await device(browser, use)
   const errorsA = await open(A.page)
-  const start = Number(await newLeft(A.page).textContent())
+  const start = await newLeftOnToday(A.page)
   await rateNew(A.page, 3)
-  await expect(newLeft(A.page)).toHaveText(String(start - 3))
+  await expect(newLeft(A.page)).toContainText(left(start - 3))
   await A.page.goto('#/settings')
   await A.page.getByRole('group', { name: 'Język tłumaczeń' }).getByRole('button', { name: 'English' }).click()
   await signIn(A.page)
@@ -55,10 +56,10 @@ test('postęp przechodzi między urządzeniami i wraca', async ({ browser }, inf
   // urządzenie B: czysta przeglądarka, po zalogowaniu postęp i ustawienia pojawiają się same
   const B = await device(browser, use)
   const errorsB = await open(B.page)
-  await expect(newLeft(B.page)).toHaveText(String(start))
+  await expect(newLeft(B.page)).toContainText(left(start))
   await shot(B.page, 'cloud-03-banner')
   await signIn(B.page)
-  await expect(newLeft(B.page)).toHaveText(String(start - 3), { timeout: 15_000 })
+  await expect(newLeft(B.page)).toContainText(left(start - 3), { timeout: 15_000 })
   await B.page.goto('#/settings')
   await expect(B.page.getByRole('group', { name: /Language|Język/ }).getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true')
 
@@ -68,11 +69,11 @@ test('postęp przechodzi między urządzeniami i wraca', async ({ browser }, inf
   await syncNow(B.page)
   await syncNow(A.page)
   await A.page.goto('#/today')
-  await expect(newLeft(A.page)).toHaveText(String(start - 5))
+  await expect(newLeft(A.page)).toContainText(left(start - 5))
 
   // po przeładowaniu nadal zalogowany i bez prośby o logowanie
   await A.page.reload()
-  await expect(newLeft(A.page)).toHaveText(String(start - 5))
+  await expect(newLeft(A.page)).toContainText(left(start - 5))
   await expect(A.page.getByText('Zapisuj postęp w chmurze')).toHaveCount(0)
 
   // wylogowanie: postęp zostaje na urządzeniu
@@ -80,7 +81,7 @@ test('postęp przechodzi między urządzeniami i wraca', async ({ browser }, inf
   await B.page.getByRole('button', { name: 'Wyloguj się' }).click()
   await expect(B.page.getByRole('button', { name: 'Zaloguj się' })).toBeVisible()
   await B.page.goto('#/today')
-  await expect(newLeft(B.page)).toHaveText(String(start - 5))
+  await expect(newLeft(B.page)).toContainText(left(start - 5))
 
   expect(errorsA).toEqual([])
   expect(errorsB).toEqual([])

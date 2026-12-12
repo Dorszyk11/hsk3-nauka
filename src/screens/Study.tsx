@@ -176,7 +176,7 @@ function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
         <IClose />
       </button>
       <div class="lesson-bar" role="progressbar" aria-label="Postęp lekcji" aria-valuemin={0} aria-valuemax={st.goal} aria-valuenow={st.units}>
-        <i style={{ width: `${(st.units / Math.max(1, st.goal)) * 100}%` }} />
+        {st.units > 0 && <i style={{ width: `${(st.units / Math.max(1, st.goal)) * 100}%` }} />}
       </div>
       <button class="icon-btn" aria-label="Cofnij ostatnią odpowiedź" disabled={!undos.length} onClick={undo} style={{ opacity: undos.length ? 1 : 0.3 }}>
         <IUndo />
@@ -352,7 +352,7 @@ function LessonEnd({ st, onNext }: { st: SavedLesson; onNext: () => void }) {
   const words = st.learned.map((id) => WORD_BY_ID.get(id)).filter((w): w is Word => !!w)
   const { reviews, ok } = st.stats
   return (
-    <main class="screen full">
+    <main class="screen full fit">
       <div class="bar">
         <button class="icon-btn" aria-label="Zamknij" onClick={() => go('/today')}>
           <IClose />

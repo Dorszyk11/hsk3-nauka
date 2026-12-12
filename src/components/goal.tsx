@@ -13,7 +13,7 @@ export function GoalBar({ done, left, current }: { done: number; left: number; c
       {Array.from({ length: total }, (_, i) => {
         const fill = i < done ? 1 : i === done && current !== undefined ? current : 0
         return (
-          <span class={`seg ${fill >= 1 ? 'full' : ''}`} key={i}>
+          <span class={`goal-seg ${fill >= 1 ? 'done' : ''}`} key={i}>
             <i style={{ width: `${Math.round(Math.min(1, fill) * 100)}%` }} />
           </span>
         )

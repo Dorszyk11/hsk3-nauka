@@ -18,6 +18,12 @@ zadania jak na egzaminie (czytanie i pisanie), gramatykę, wykresy postępów i 
   z kafelków ze znakami. Kroki przeplatają się z innymi kartami, a po pomyłce krok wraca później. Do powtórek FSRS
   słowo trafia po kroku 3: bez pomyłek jako „Dobrze”, z pomyłkami jako „Trudne”. Logika: `src/lib/learn.ts`,
   ekrany: `src/screens/StudySteps.tsx`.
+- **Krótkie lekcje z celem na dziś:** lekcja to do 5 nowych słów i do 8 powtórek (same powtórki: do 15), około
+  3 minut. „Dziś” pokazuje cel w lekcjach i postęp, w lekcji jest pasek, który tylko rośnie. Zła odpowiedź wraca,
+  aż będzie dobra; fiszka z „Nie wiem” wraca jako wybór z 4. Lekcja zapisuje się po każdej karcie i wraca do tej
+  samej karty tego samego dnia. FSRS bez kroków minutowych: nowe słowo wraca następnego dnia, słowo w pierwszym
+  tygodniu nauki jako ćwiczenie (wybór z 4 albo kafelki), dobrze znane jako fiszka. Plakietka na ikonie to liczba
+  lekcji zostałych na dziś. Logika: `src/lib/session.ts`, `src/lib/core.ts`; ekran: `src/screens/Study.tsx`.
 - **Tryb geniusz** (Ustawienia): każda fiszka to „znaczenie → wpisz znaki” chińską klawiaturą, a apka sama
   sprawdza odpowiedź. Przechodzi też słowo o tym samym znaczeniu (汉语 / 中文) i wersja bez końcowego 儿.
 - **Ćwiczenia:** dopasowanie zdań, słowo do luki, krótkie teksty, znak z pinyinu, zdanie z podanym słowem,

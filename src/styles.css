@@ -675,7 +675,7 @@ button {
   margin: 10px 0;
 }
 
-.goal-bar .seg {
+.goal-bar .goal-seg {
   flex: 1;
   height: 12px;
   border-radius: 6px;
@@ -683,7 +683,7 @@ button {
   overflow: hidden;
 }
 
-.goal-bar .seg i {
+.goal-bar .goal-seg i {
   display: block;
   height: 100%;
   background: var(--jade);
@@ -730,6 +730,7 @@ button {
 
 .lesson-end {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 12px 4px 16px;
   text-align: center;
