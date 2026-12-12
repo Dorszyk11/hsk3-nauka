@@ -5,7 +5,7 @@ import { buildQueue, freshenQueue, lessonUnits, relearnStep, scheduleStep, type 
 import { gradeRating } from '../lib/learn'
 import { intervalLabel, preview, RATINGS, type Rating } from '../lib/srs'
 import { cards, finishLesson, lesson, saveLesson, settings } from '../lib/store'
-import { addReport, lessonsDoneToday, lessonsLeftToday, newLeft, queueNew, rateCard, undoRate, type Undo } from '../lib/actions'
+import { addReport, lessonsDoneToday, lessonsLeftToday, newLeft, queueNew, rateCard, today, undoRate, type Undo } from '../lib/actions'
 import { speak } from '../lib/tts'
 import { PenMark, Ruby, Sheet, SpeakBtn, Tianzige, toast, tr } from '../components/bits'
 import { GoalBar } from '../components/goal'
@@ -164,6 +164,13 @@ function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
   }, [])
+
+  // apka została otwarta na lekcji przez noc (iOS trzyma ją w pamięci): nowy dzień nauki = nowa lekcja,
+  // inaczej wczorajsza lekcja liczyłaby się do wczoraj
+  const day = today.value
+  useEffect(() => {
+    if (day !== st.day && st.queue.length) onNext()
+  }, [day])
 
   if (!item || !word) return <LessonEnd st={st} onNext={onNext} />
 

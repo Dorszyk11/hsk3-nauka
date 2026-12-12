@@ -190,3 +190,33 @@ test('cofnięcie zaliczenia wraca do kafelków i nie liczy słowa; lekcja czeka 
   expect(await newLeftOnToday(page)).toBe(1)
   expect(errors).toEqual([])
 })
+
+test('lekcja otwarta przez noc: rano zaczyna się nowa, a wczorajsza nie wraca', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-12T22:00:00'))
+  const errors = await open(page)
+  await seed(page, TEN)
+  await page.getByRole('button', { name: 'Ucz się · lekcja 1' }).click()
+  const known: Known = new Map()
+  for (let i = 0; i < 3; i++) await playStep(page, known)
+  expect(await lessonUnits(page)).toBe(3)
+
+  // apka została otwarta na lekcji; rano wraca na ekran
+  await page.clock.setFixedTime(new Date('2026-12-13T09:00:00'))
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  await expect(bar(page)).toHaveAttribute('aria-valuenow', '0')
+  await expect(page.locator('.step-card').first()).toHaveAttribute('data-step', 'intro')
+  await playStep(page, known)
+  await page.getByRole('button', { name: 'Zakończ lekcję' }).click()
+  await expect(page.getByRole('button', { name: 'Dokończ lekcję 1' })).toBeVisible()
+  await expect(page.locator('.goal-head .val')).toHaveText('Lekcja 1 z 2')
+
+  // zapis z wczoraj po przeładowaniu następnego dnia też nie wraca
+  await page.getByRole('button', { name: 'Dokończ lekcję 1' }).click()
+  await page.getByRole('button', { name: 'Zakończ lekcję' }).click()
+  await page.clock.setFixedTime(new Date('2026-12-14T09:00:00'))
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Ucz się · lekcja 1' })).toBeVisible()
+  await page.getByRole('button', { name: 'Ucz się · lekcja 1' }).click()
+  expect(await lessonUnits(page)).toBe(0)
+  expect(errors).toEqual([])
+})
