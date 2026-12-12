@@ -1,5 +1,5 @@
 // Logika bez DOM i bez danych słówek: używa jej apka i service worker.
-import type { CardRec, DayPlan } from './types'
+import type { CardRec, DayPlan, SavedLesson } from './types'
 
 export const DAY_MS = 86_400_000
 /** Dzień nauki zaczyna się o 4:00 rano (jak w Anki), żeby nauka po północy liczyła się do poprzedniego dnia. */
@@ -86,18 +86,57 @@ export function plural(n: number, one: string, few: string, many: string): strin
   return many
 }
 
-export function reminderText(due: number, fresh: number, streak: number): { title: string; body: string } {
-  if (due + fresh === 0) {
+/** Lekcja: do 5 nowych słów i do 8 powtórek; lekcja samych powtórek ma do 15. */
+export const LESSON_NEW = 5
+export const LESSON_REVIEWS = 8
+export const REVIEW_LESSON = 15
+
+export interface LessonSize {
+  fresh: number
+  reviews: number
+}
+
+/** Co zostało w lekcji w toku z dzisiaj: różne nowe słowa i powtórki jeszcze bez oceny. */
+export function lessonPending(l: SavedLesson | null | undefined, today: string): LessonSize | null {
+  if (!l || l.day !== today || !l.queue.length) return null
+  const fresh = new Set(l.queue.filter((q) => q.isNew).map((q) => q.wordId)).size
+  const reviews = new Set(l.queue.filter((q) => !q.isNew && !q.rated).map((q) => q.key)).size
+  return { fresh, reviews }
+}
+
+/**
+ * Ile lekcji zostało na dziś: nowe słowa po 5 (każda lekcja bierze do 8 powtórek), nadwyżka powtórek po 15.
+ * Lekcja w toku liczy się jako jedna, a jej słowa nie drugi raz.
+ */
+export function lessonsLeft(newLeft: number, due: number, pending: LessonSize | null): number {
+  const fresh = Math.max(0, newLeft - (pending?.fresh ?? 0))
+  const reviews = Math.max(0, due - (pending?.reviews ?? 0))
+  const withNew = Math.ceil(fresh / LESSON_NEW)
+  const rest = Math.max(0, reviews - withNew * LESSON_REVIEWS)
+  return (pending ? 1 : 0) + withNew + Math.ceil(rest / REVIEW_LESSON)
+}
+
+/** Skład następnej lekcji. */
+export function nextLesson(newLeft: number, due: number): LessonSize {
+  const fresh = Math.min(LESSON_NEW, newLeft)
+  return { fresh, reviews: Math.min(fresh ? LESSON_REVIEWS : REVIEW_LESSON, due) }
+}
+
+/** Przybliżony czas lekcji: ok. 25 s na nowe słowo (3 kroki) i 8 s na powtórkę. */
+export function lessonMinutes(fresh: number, reviews: number): number {
+  return Math.max(1, Math.round((fresh * 25 + reviews * 8) / 60))
+}
+
+export function reminderText(left: number, inProgress: boolean, streak: number): { title: string; body: string } {
+  const serie = streak > 1 ? ` Seria: ${streak} dni.` : ''
+  if (left === 0) {
     return {
-      title: 'Wszystko powtórzone 🎉',
+      title: 'Cel na dziś zrobiony 🎉',
       body: streak > 0 ? `Seria: ${streak} ${plural(streak, 'dzień', 'dni', 'dni')}. Może krótkie ćwiczenie z egzaminu?` : 'Może krótkie ćwiczenie z egzaminu?',
     }
   }
-  const parts: string[] = []
-  if (due > 0) parts.push(`${due} ${plural(due, 'powtórka', 'powtórki', 'powtórek')}`)
-  if (fresh > 0) parts.push(`${fresh} ${plural(fresh, 'nowe słowo', 'nowe słowa', 'nowych słów')}`)
   return {
-    title: 'Czas na chiński 学习',
-    body: `Na dziś: ${parts.join(' i ')}.` + (streak > 1 ? ` Seria: ${streak} dni.` : ''),
+    title: inProgress ? 'Dokończ lekcję 学习' : 'Czas na chiński 学习',
+    body: (left === 1 ? 'Na dziś: 1 lekcja, ok. 3 minuty.' : `Na dziś: ${left} ${plural(left, 'lekcja', 'lekcje', 'lekcji')} po ok. 3 minuty.`) + serie,
   }
 }

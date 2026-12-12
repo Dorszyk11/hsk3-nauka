@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { newQueue, perDay, triageQueue } from '../../src/lib/plan'
-import { buildQueue, scheduleStep, type QItem } from '../../src/lib/session'
-import { dueTodayCount } from '../../src/lib/core'
+import { buildQueue, isYoung, lessonUnits, reviewStep, scheduleStep, type QItem } from '../../src/lib/session'
+import { dueTodayCount, endOfStudyDay } from '../../src/lib/core'
 import { DEFAULT_SETTINGS } from '../../src/lib/store'
 import type { CardRec, Word } from '../../src/lib/types'
 
 const w = (id: number, l: 1 | 2 | 3, t: Word['t']): Word => ({ id, h: `字${id}`, p: 'zi', pl: 'x', en: 'x', l, t })
 const WORDS: Word[] = [w(1, 1, 'A'), w(2, 1, 'A'), w(3, 2, 'B'), w(501, 3, 'B'), w(502, 3, 'A'), w(503, 3, 'C'), w(504, 3, 'A')]
 const card = (due: number): CardRec => ({ due, stability: 1, difficulty: 5, scheduled_days: 1, learning_steps: 0, reps: 1, lapses: 0, state: 2 })
+/** Słowo znane od dawna: w lekcji jako zwykła fiszka. */
+const mature = (due: number): CardRec => ({ ...card(due), stability: 10, scheduled_days: 10, reps: 3 })
 
 describe('kolejka nowych słów', () => {
   it('najpierw „ucz teraz”, potem zapomniane z HSK 1–2, potem HSK 3 grupami A→B→C', () => {
@@ -42,13 +44,13 @@ describe('tempo nauki', () => {
 
 describe('sesja', () => {
   it('co trzy powtórki jedno nowe słowo, powtórki od najstarszych', () => {
-    const cards = { '1': card(300), '2': card(100), '3': card(200), '4': card(50), '9': card(10_000) }
+    const cards = { '1': card(300), '2': card(100), '3': card(200), '4': card(50), '9': card(5 * 86_400_000) }
     const q = buildQueue(cards, [501, 502], 1000)
     expect(q.map((x) => x.key)).toEqual(['4', '2', '3', '501', '1', '502'])
     expect(q[3].isNew).toBe(true)
   })
-  it('nowe słowo zaczyna od poznania, powtórka to zwykła fiszka', () => {
-    const q = buildQueue({ '1': card(10) }, [501], 1000)
+  it('nowe słowo zaczyna od poznania, dobrze znane słowo to zwykła fiszka', () => {
+    const q = buildQueue({ '1': mature(10) }, [501], 1000)
     expect(q.map((x) => [x.key, x.step, x.miss])).toEqual([
       ['1', 'review', 0],
       ['501', 'intro', 0],
@@ -76,7 +78,7 @@ describe('sesja', () => {
           const it = q[0]
           expect(it.key, `${n} nowych, ${r} powtórek`).not.toBe(prev)
           prev = it.key
-          const nxt = it.step === 'intro' || it.step === 'choice' ? order[it.step] : null
+          const nxt = it.isNew && (it.step === 'intro' || it.step === 'choice') ? order[it.step] : null
           q = nxt ? scheduleStep(q.slice(1), it, nxt) : q.slice(1)
         }
       }
@@ -110,5 +112,34 @@ describe('sesja', () => {
       }
       expect(steps).toBe(3 * n)
     }
+  })
+})
+
+describe('lekcja', () => {
+  it('młoda karta wraca jako ćwiczenie, dobrze znana jako fiszka, w trybie geniusz zawsze wpisywanie', () => {
+    expect(isYoung(card(0))).toBe(true)
+    expect(isYoung(mature(0))).toBe(false)
+    expect(isYoung({ ...mature(0), state: 1 })).toBe(true)
+    // ostatnio „Nie wiem” (odstęp do 1 dnia): łatwiejszy wybór z 4
+    expect(reviewStep(card(0), 'r', false)).toBe('choice')
+    expect(reviewStep({ ...card(0), scheduled_days: 3 }, 'r', false)).toBe('build')
+    expect(reviewStep(card(0), 'p', false)).toBe('build')
+    expect(reviewStep(mature(0), 'r', false)).toBe('review')
+    expect(reviewStep(mature(0), 'p', false)).toBe('review')
+    expect(reviewStep(card(0), 'r', true)).toBe('review')
+  })
+  it('powtórki w lekcji: wszystko z terminem przed końcem dnia nauki, od najstarszych, bez jutrzejszych', () => {
+    const now = new Date('2026-12-12T12:00:00').getTime()
+    const cards = { '1': mature(now + 2 * 3_600_000), '2': mature(endOfStudyDay(now)), '3': mature(now - 1) }
+    expect(buildQueue(cards, [], now).map((x) => x.key)).toEqual(['3', '1'])
+    expect(buildQueue({ '1': card(now - 1) }, [], now)[0]).toMatchObject({ step: 'choice', isNew: false, miss: 0 })
+  })
+  it('limit powtórek w lekcji', () => {
+    const cards = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [String(900 + i), mature(10 + i)]))
+    expect(buildQueue(cards, [501], 1000, { maxReviews: 8 }).filter((x) => !x.isNew).length).toBe(8)
+  })
+  it('jednostki paska: nowe słowo to 3 kroki, powtórka 1', () => {
+    expect(lessonUnits(buildQueue({ '1': mature(0), '2': card(0) }, [501, 502], 1000))).toBe(2 + 6)
+    expect(lessonUnits([])).toBe(0)
   })
 })

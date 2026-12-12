@@ -128,3 +128,41 @@ export interface DayPlan {
   perDay: number
   introduced: number
 }
+
+/** Rodzaj karty w lekcji: kroki nowego słowa (poznanie, wybór z 4, kafelki) albo powtórka (fiszka / wpisywanie). */
+export type Step = 'intro' | 'choice' | 'build' | 'review'
+
+/** Pozycja kolejki lekcji. */
+export interface QItem {
+  key: string
+  wordId: number
+  dir: 'r' | 'p'
+  /** Słowo jeszcze bez karty FSRS (kroki poznanie / wybór / kafelki). */
+  isNew: boolean
+  step: Step
+  /** Pomyłki w krokach tego słowa w tej lekcji. */
+  miss: number
+  /** Użyta podpowiedź (pinyin) przy wpisywaniu. */
+  hinted?: boolean
+  /** Powtórka już oceniona w FSRS: wraca po złej odpowiedzi, aż będzie dobra, bez ponownej oceny. */
+  rated?: boolean
+}
+
+export interface LessonStats {
+  reviews: number
+  fresh: number
+  ok: number
+}
+
+/** Lekcja w toku, zapisana na urządzeniu po każdej karcie. */
+export interface SavedLesson {
+  /** Dzień nauki (od 4:00), w którym lekcja powstała: następnego dnia przepada. */
+  day: string
+  queue: QItem[]
+  /** Jednostki paska: nowe słowo = 3 kroki, powtórka = 1. */
+  goal: number
+  units: number
+  stats: LessonStats
+  /** Nowe słowa zaliczone w tej lekcji (ekran końca). */
+  learned: number[]
+}

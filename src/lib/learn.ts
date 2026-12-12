@@ -4,7 +4,7 @@ import { similarity } from './exercises'
 import { shuffle, type Rng } from './random'
 import type { Lang, Word } from './types'
 
-export type Step = 'intro' | 'choice' | 'build' | 'review'
+export type { Step } from './types'
 
 /** O ile pozycji dalej wraca następny krok tego samego słowa. */
 export const STEP_GAP = 3

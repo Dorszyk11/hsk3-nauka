@@ -1,18 +1,29 @@
-import { dueKeys, reverseWaits } from './core'
-import { STEP_GAP, type Step } from './learn'
-import type { CardRec } from './types'
+import { dueKeys, endOfStudyDay, reverseWaits } from './core'
+import { STEP_GAP } from './learn'
+import type { CardRec, QItem, Step } from './types'
 
-export interface QItem {
-  key: string
-  wordId: number
-  dir: 'r' | 'p'
-  /** Słowo jeszcze bez karty FSRS (kroki poznanie / wybór / kafelki). */
-  isNew: boolean
-  step: Step
-  /** Pomyłki w krokach tego słowa w tej sesji. */
-  miss: number
-  /** Użyta podpowiedź (pinyin) przy wpisywaniu. */
-  hinted?: boolean
+export type { QItem } from './types'
+
+/** Słowo „w nauce”: jeszcze nie w powtórkach albo z odstępem krótszym niż tydzień. */
+export const YOUNG_DAYS = 7
+
+export function isYoung(rec: CardRec): boolean {
+  return rec.state !== 2 || rec.scheduled_days < YOUNG_DAYS
+}
+
+/**
+ * Jak wraca powtórka: słowo w nauce jako ćwiczenie oceniane przez apkę (po „Nie wiem” łatwiejszy wybór z 4,
+ * inaczej kafelki; karta w drugą stronę zawsze kafelki), dobrze znane jako fiszka. Tryb geniusz: zawsze wpisywanie.
+ */
+export function reviewStep(rec: CardRec, dir: 'r' | 'p', genius: boolean): Step {
+  if (genius || !isYoung(rec)) return 'review'
+  if (dir === 'p') return 'build'
+  return rec.scheduled_days <= 1 ? 'choice' : 'build'
+}
+
+/** Jednostki paska lekcji: nowe słowo = 3 kroki, powtórka = 1. */
+export function lessonUnits(queue: QItem[]): number {
+  return queue.reduce((a, q) => a + (q.isNew ? 3 : 1), 0)
 }
 
 export function parseKey(key: string): { wordId: number; dir: 'r' | 'p' } {
@@ -20,7 +31,8 @@ export function parseKey(key: string): { wordId: number; dir: 'r' | 'p' } {
 }
 
 /**
- * Kolejka sesji: zaległe powtórki (od najstarszych), co czwarta pozycja to nowe słowo (krok „poznanie”).
+ * Kolejka lekcji: powtórki z terminem przed końcem dnia nauki (od najstarszych), co czwarta pozycja to nowe słowo
+ * (krok „poznanie”).
  * W trybie geniusz karta w drugą stronę (`12p`) czeka, gdy słowo `12` jest dziś w powtórkach
  * albo było dziś powtarzane: obie pytają wtedy o to samo.
  */
@@ -30,11 +42,12 @@ export function buildQueue(
   now: number,
   opts: { genius?: boolean; maxReviews?: number } = {},
 ): QItem[] {
-  let keys = dueKeys(cards, now)
+  let keys = dueKeys(cards, endOfStudyDay(now) - 1)
   if (opts.genius) keys = keys.filter((k) => !reverseWaits(cards, k, now))
-  const due: QItem[] = keys
-    .slice(0, opts.maxReviews ?? 400)
-    .map((key) => ({ key, ...parseKey(key), isNew: false, step: 'review', miss: 0 }))
+  const due: QItem[] = keys.slice(0, opts.maxReviews ?? 400).map((key) => {
+    const { wordId, dir } = parseKey(key)
+    return { key, wordId, dir, isNew: false, step: reviewStep(cards[key], dir, !!opts.genius), miss: 0 }
+  })
   const fresh: QItem[] = newIds.map((id) => ({ key: String(id), wordId: id, dir: 'r', isNew: true, step: 'intro', miss: 0 }))
   const out: QItem[] = []
   let i = 0
