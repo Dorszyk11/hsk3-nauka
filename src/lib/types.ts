@@ -135,6 +135,8 @@ export interface DayPlan {
   day: string
   perDay: number
   introduced: number
+  /** Lekcje z nowymi słowami zostałe na dziś (bez lekcji w toku), policzone przez apkę według tematów. */
+  newLessons?: number
 }
 
 /** Rodzaj karty w lekcji: kroki nowego słowa (poznanie, wybór z 4, kafelki) albo powtórka (fiszka / wpisywanie). */
@@ -173,4 +175,6 @@ export interface SavedLesson {
   stats: LessonStats
   /** Nowe słowa zaliczone w tej lekcji (ekran końca). */
   learned: number[]
+  /** Grupa nowych słów lekcji: id tematu albo „prio” (słowa „ucz teraz”). Starsze zapisy jej nie mają. */
+  topic?: string
 }

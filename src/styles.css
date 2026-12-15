@@ -613,6 +613,7 @@ button {
 
 .study-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   margin: 0 -6px;
@@ -649,6 +650,21 @@ button {
   margin-top: 14px;
 }
 
+.lesson-topic {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-top: -6px;
+  letter-spacing: 0.01em;
+}
+.topic-progress {
+  margin: 0;
+  font-size: 14px;
+  color: var(--jade);
+  font-weight: 600;
+}
 .lesson-bar {
   flex: 1;
   height: 14px;

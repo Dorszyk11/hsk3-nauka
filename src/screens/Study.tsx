@@ -5,7 +5,9 @@ import { buildQueue, freshenQueue, lessonUnits, relearnStep, scheduleStep, type 
 import { gradeRating } from '../lib/learn'
 import { intervalLabel, preview, RATINGS, type Rating } from '../lib/srs'
 import { cards, finishLesson, lesson, saveLesson, settings } from '../lib/store'
-import { addReport, lessonsDoneToday, lessonsLeftToday, newLeft, queueNew, rateCard, today, undoRate, type Undo } from '../lib/actions'
+import { addReport, groupOf, lessonsDoneToday, lessonsLeftToday, newLeft, queueNew, rateCard, syncPlan, today, undoRate, type Undo } from '../lib/actions'
+import { lessonGroups } from '../lib/plan'
+import { TOPICS, topicLabel } from '../lib/topics'
 import { speak } from '../lib/tts'
 import { PenMark, Ruby, Sheet, SpeakBtn, Tianzige, toast, tr } from '../components/bits'
 import { GoalBar } from '../components/goal'
@@ -20,8 +22,8 @@ const PEN: Record<Rating, 'bad' | 'half' | 'ok'> = { 1: 'bad', 2: 'half', 3: 'ok
 let seq = 0
 
 /**
- * Lekcja z dzisiaj, która jeszcze trwa (wraca do tej samej karty), albo nowa: do 5 nowych słów i do 8 powtórek,
- * same powtórki do 15. Dodatkowa lekcja: 5 nowych słów ponad plan, bez powtórek.
+ * Lekcja z dzisiaj, która jeszcze trwa (wraca do tej samej karty), albo nowa: do 5 nowych słów z jednego tematu
+ * i do 6 powtórek, same powtórki do 15. Dodatkowa lekcja: następna porcja tematu ponad plan, bez powtórek.
  */
 function startLesson(extra: boolean): { id: number; lesson: SavedLesson } {
   const now = Date.now()
@@ -36,10 +38,12 @@ function startLesson(extra: boolean): { id: number; lesson: SavedLesson } {
     }
   }
   const genius = settings.value.genius
-  const fresh = queueNew.value.slice(0, extra ? LESSON_NEW : Math.min(LESSON_NEW, newLeft.value))
+  const fresh = lessonGroups(queueNew.value, extra ? LESSON_NEW : newLeft.value, groupOf)[0] ?? []
   const queue = buildQueue(extra ? {} : cards.value, fresh, now, { genius, maxReviews: fresh.length ? LESSON_REVIEWS : REVIEW_LESSON })
   const l: SavedLesson = { day, queue, goal: lessonUnits(queue), units: 0, stats: { reviews: 0, fresh: 0, ok: 0 }, learned: [] }
+  if (fresh.length) l.topic = groupOf(fresh[0])
   void saveLesson(queue.length ? l : null)
+  syncPlan()
   return { id: ++seq, lesson: l }
 }
 
@@ -83,6 +87,7 @@ function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
       finished.current = true
       void finishLesson(next.day)
     }
+    syncPlan()
     setMark(null)
     setFlipped(false)
     setShowPy(settings.value.pinyinOpen)
@@ -188,6 +193,7 @@ function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
       <button class="icon-btn" aria-label="Cofnij ostatnią odpowiedź" disabled={!undos.length} onClick={undo} style={{ opacity: undos.length ? 1 : 0.3 }}>
         <IUndo />
       </button>
+      {st.topic && <div class="lesson-topic">{topicLabel(st.topic)}</div>}
     </div>
   )
 
@@ -358,6 +364,8 @@ function LessonEnd({ st, onNext }: { st: SavedLesson; onNext: () => void }) {
   }
   const words = st.learned.map((id) => WORD_BY_ID.get(id)).filter((w): w is Word => !!w)
   const { reviews, ok } = st.stats
+  const topic = TOPICS.find((t) => t.id === st.topic)
+  const topicKnown = topic ? topic.words.filter((id) => cards.value[String(id)]).length : 0
   return (
     <main class="screen full fit">
       <div class="bar">
@@ -378,6 +386,11 @@ function LessonEnd({ st, onNext }: { st: SavedLesson; onNext: () => void }) {
             ? `${done} ${plural(done, 'lekcja', 'lekcje', 'lekcji')} dzisiaj. Kolejne słowa jutro.`
             : `Na dziś ${plural(left, 'została', 'zostały', 'zostało')} jeszcze ${left} ${plural(left, 'lekcja', 'lekcje', 'lekcji')}.`}
         </p>
+        {topic && (
+          <p class="topic-progress">
+            Temat „{topic.pl}”: {topicKnown === topic.words.length ? 'wszystkie słowa poznane' : `poznane ${topicKnown} z ${topic.words.length} słów`}
+          </p>
+        )}
         {words.length > 0 && (
           <section class="learned" aria-label="Nowe słowa z tej lekcji">
             <h3>

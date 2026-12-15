@@ -25,12 +25,17 @@ describe('kolejka nowych słów', () => {
     // 2: nieprzejrzane HSK 1–2, 504: ma kartę, 503: już z „ucz teraz”, 501: spoza tematów
     expect(q).toEqual([503, 3, 502, 1, 501])
   })
-  it('lekcje dzielą kolejkę na granicy tematu, do 5 słów i do dziennego limitu', () => {
+  it('lekcje: granica tematu, temat po równo do 5 słów, limit dnia bez urywania lekcji', () => {
     const g = (id: number) => (id <= 3 ? 'a' : 'b')
-    expect(lessonGroups([1, 2, 3, 4, 5, 6, 7, 8, 9], 10, g)).toEqual([[1, 2, 3], [4, 5, 6, 7, 8], [9]])
-    expect(lessonGroups([1, 2, 3, 4, 5, 6, 7, 8, 9], 4, g)).toEqual([[1, 2, 3], [4]])
-    expect(lessonGroups([1, 2, 3], 0, g)).toEqual([])
+    const q = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    expect(lessonGroups(q, 10, g)).toEqual([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+    expect(lessonGroups(q, 4, g)).toEqual([[1, 2, 3], [4, 5, 6]])
+    expect(lessonGroups(q, 0, g)).toEqual([])
     expect(lessonGroups([4, 1, 5], 10, g)).toEqual([[4], [1], [5]])
+    const twelve = Array.from({ length: 12 }, (_, i) => 10 + i)
+    expect(lessonGroups(twelve, 99, () => 'x').map((x) => x.length)).toEqual([4, 4, 4])
+    expect(lessonGroups(twelve.slice(0, 11), 99, () => 'x').map((x) => x.length)).toEqual([4, 4, 3])
+    expect(lessonGroups(twelve.slice(0, 5), 99, () => 'x').map((x) => x.length)).toEqual([5])
   })
   it('przegląd HSK 1–2 pokazuje tylko nieprzejrzane bez karty', () => {
     expect(triageQueue(WORDS, { '3': card(0) }, { 1: 'k' }).map((x) => x.id)).toEqual([2])

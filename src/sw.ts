@@ -3,7 +3,7 @@ import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from
 import { NavigationRoute, registerRoute } from 'workbox-routing'
 import { clientsClaim } from 'workbox-core'
 import { createStore, get } from 'idb-keyval'
-import { dayKey, dueTodayCount, lessonPending, lessonsLeft, newLeftToday, reminderText, streakDays } from './lib/core'
+import { dayKey, dueTodayCount, lessonPending, lessonsLeft, newLessonsFromPlan, reminderText, streakDays } from './lib/core'
 import type { CardRec, DayPlan, LogRec, SavedLesson, Settings } from './lib/types'
 
 declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<{ url: string; revision: string | null }> }
@@ -29,7 +29,7 @@ async function summary(): Promise<{ title: string; body: string; count: number }
   const due = cards ? dueTodayCount(cards, now, { genius: !!settings?.genius }) : 0
   const pending = lessonPending(lesson, today)
   // to samo liczenie co na ekranie „Dziś”: plakietka = lekcje zostałe na dziś
-  const left = lessonsLeft(newLeftToday(plan, today), due, pending)
+  const left = lessonsLeft(newLessonsFromPlan(plan, today), due, pending)
   const s = logs ? streakDays(new Set(logs.map((l) => dayKey(l.t))), today) : 0
   return { ...reminderText(left, !!pending, s), count: left }
 }

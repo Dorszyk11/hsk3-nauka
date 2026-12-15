@@ -46,23 +46,30 @@ export function newQueue(
 }
 
 /**
- * Nowe słowa podzielone na lekcje: kolejne słowa tej samej grupy (temat albo „ucz teraz”), do `size` w lekcji,
- * razem najwyżej `limit` (dzienny limit nowych słów). Koniec tematu daje krótszą lekcję.
+ * Nowe słowa podzielone na lekcje. Kolejne słowa tej samej grupy (temat albo „ucz teraz”) dzielone po równo
+ * na lekcje do `size` słów (12 słów → 4 + 4 + 4, nie 5 + 5 + 2). Lekcje bierzemy, dopóki dzienny limit `limit`
+ * nie jest wyczerpany: ostatnia lekcja dnia może go przekroczyć o kilka słów, zamiast urywać temat.
  */
 export function lessonGroups(queue: number[], limit: number, groupOf: (id: number) => string, size = 5): number[][] {
   const out: number[][] = []
-  let cur: number[] = []
-  let g = ''
-  for (const id of queue.slice(0, Math.max(0, limit))) {
-    const gi = groupOf(id)
-    if (cur.length && (gi !== g || cur.length >= size)) {
-      out.push(cur)
-      cur = []
+  let used = 0
+  let i = 0
+  while (i < queue.length && used < limit) {
+    const g = groupOf(queue[i])
+    let j = i
+    while (j < queue.length && groupOf(queue[j]) === g) j++
+    const run = queue.slice(i, j)
+    const k = Math.ceil(run.length / size)
+    const base = Math.floor(run.length / k)
+    let at = 0
+    for (let c = 0; c < k && used < limit; c++) {
+      const n = base + (c < run.length % k ? 1 : 0)
+      out.push(run.slice(at, at + n))
+      at += n
+      used += n
     }
-    g = gi
-    cur.push(id)
+    i = j
   }
-  if (cur.length) out.push(cur)
   return out
 }
 

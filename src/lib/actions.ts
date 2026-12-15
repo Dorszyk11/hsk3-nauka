@@ -1,10 +1,10 @@
 import { computed, signal } from '@preact/signals'
 import { dayKey, dueTodayCount, endOfStudyDay, lessonPending, lessonsLeft, nextLesson } from './core'
 import { WORDS } from './data'
-import { newQueue, perDay, triageQueue } from './plan'
+import { lessonGroups, newQueue, perDay, triageQueue } from './plan'
 import { setBadge } from './push'
 import { knownCard, review, type Rating } from './srs'
-import { TOPIC_ORDER } from './topics'
+import { PRIO_GROUP, TOPIC_OF, TOPIC_ORDER, topicLabel } from './topics'
 import { cards, exlog, hooks, intro, lesson, lessonsDone, logs, persist, prio, reports, savePlan, settings, triage } from './store'
 import type { CardRec, LogRec } from './types'
 
@@ -28,13 +28,31 @@ export const dueToday = computed(() => dueTodayCount(cards.value, now.value, { g
 export const triageLeft = computed(() => triageQueue(WORDS, cards.value, triage.value))
 /** Lekcja w toku z dzisiejszego dnia nauki (wczorajsza przepada). */
 export const currentLesson = computed(() => (lessonPending(lesson.value, today.value) ? lesson.value : null))
-export const lessonsLeftToday = computed(() => lessonsLeft(newLeft.value, dueToday.value, lessonPending(lesson.value, today.value)))
-export const lessonsDoneToday = computed(() => (lessonsDone.value.day === today.value ? lessonsDone.value.n : 0))
-export const nextLessonPlan = computed(() => nextLesson(newLeft.value, dueToday.value))
 
-/** Zapis planu dnia dla service workera (liczba w powiadomieniu). */
+/** Grupa słowa przy podziale na lekcje: „ucz teraz” albo temat. */
+export function groupOf(id: number): string {
+  return prio.value.includes(id) ? PRIO_GROUP : (TOPIC_OF.get(id)?.id ?? 'inne')
+}
+
+/** Nowe słowa na dziś podzielone na lekcje (jeden temat w lekcji), bez słów lekcji w toku. */
+export const upcoming = computed(() => {
+  const cur = currentLesson.value
+  const inLesson = new Set(cur ? cur.queue.filter((q) => q.isNew).map((q) => q.wordId) : [])
+  const queue = inLesson.size ? queueNew.value.filter((id) => !inLesson.has(id)) : queueNew.value
+  return lessonGroups(queue, newLeft.value - inLesson.size, groupOf)
+})
+/** Temat następnej lekcji z nowymi słowami. */
+export const nextTopic = computed(() => {
+  const g = upcoming.value[0]
+  return g ? topicLabel(groupOf(g[0])) : ''
+})
+export const lessonsLeftToday = computed(() => lessonsLeft(upcoming.value.length, dueToday.value, lessonPending(lesson.value, today.value)))
+export const lessonsDoneToday = computed(() => (lessonsDone.value.day === today.value ? lessonsDone.value.n : 0))
+export const nextLessonPlan = computed(() => nextLesson(upcoming.value[0]?.length ?? 0, dueToday.value))
+
+/** Zapis planu dnia dla service workera (liczba w powiadomieniu i plakietka). */
 export function syncPlan(): void {
-  void savePlan({ day: today.value, perDay: perDayNew.value, introduced: introducedToday.value })
+  void savePlan({ day: today.value, perDay: perDayNew.value, introduced: introducedToday.value, newLessons: upcoming.value.length })
 }
 
 export interface Undo {

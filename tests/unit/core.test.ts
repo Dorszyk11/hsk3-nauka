@@ -9,6 +9,8 @@ import {
   lessonPending,
   lessonsLeft,
   newLeftToday,
+  newLessonsFromPlan,
+  practiceCount,
   nextLesson,
   plural,
   reminderText,
@@ -80,18 +82,22 @@ const qi = (key: string, isNew: boolean, step: QItem['step'], rated?: boolean): 
 const saved = (queue: QItem[], day = '2026-12-12'): SavedLesson => ({ day, queue, goal: 10, units: 2, stats: { reviews: 0, fresh: 0, ok: 0 }, learned: [] })
 
 describe('lekcje dnia', () => {
-  it('ile lekcji zostało: nowe słowa po 5 (każda z 8 powtórkami), nadwyżka powtórek po 15', () => {
-    expect(lessonsLeft(10, 0, null)).toBe(2)
-    expect(lessonsLeft(10, 20, null)).toBe(3)
-    expect(lessonsLeft(3, 8, null)).toBe(1)
+  it('ile lekcji zostało: lekcje z nowymi słowami (każda z 6 powtórkami), nadwyżka powtórek po 15', () => {
+    expect(lessonsLeft(2, 0, null)).toBe(2)
+    expect(lessonsLeft(2, 20, null)).toBe(3)
+    expect(lessonsLeft(3, 8, null)).toBe(3)
     expect(lessonsLeft(0, 31, null)).toBe(3)
     expect(lessonsLeft(0, 0, null)).toBe(0)
   })
-  it('lekcja w toku liczy się raz, a jej słowa nie drugi raz', () => {
-    expect(lessonsLeft(10, 3, { fresh: 5, reviews: 3 })).toBe(2)
-    expect(lessonsLeft(5, 0, { fresh: 5, reviews: 0 })).toBe(1)
-    // dodatkowa lekcja ponad plan: nowe słowa poza „zostało na dziś”
+  it('lekcja w toku liczy się raz, a jej powtórki nie drugi raz', () => {
+    expect(lessonsLeft(1, 3, { fresh: 5, reviews: 3 })).toBe(2)
     expect(lessonsLeft(0, 0, { fresh: 5, reviews: 0 })).toBe(1)
+  })
+  it('service worker: lekcje z nowymi słowami z planu z dzisiaj, inaczej po 5 słów', () => {
+    expect(newLessonsFromPlan({ day: '2026-12-15', perDay: 10, introduced: 3, newLessons: 3 }, '2026-12-15')).toBe(3)
+    expect(newLessonsFromPlan({ day: '2026-12-15', perDay: 10, introduced: 3 }, '2026-12-15')).toBe(2)
+    expect(newLessonsFromPlan({ day: '2026-12-14', perDay: 10, introduced: 10, newLessons: 0 }, '2026-12-15')).toBe(2)
+    expect(newLessonsFromPlan(undefined, '2026-12-15')).toBe(0)
   })
   it('lekcja w toku: różne słowa, bez powrotów już ocenionych, tylko z dziś', () => {
     const q = [qi('501', true, 'choice'), qi('501', true, 'build'), qi('502', true, 'intro'), qi('7', false, 'review'), qi('8', false, 'choice', true)]
@@ -100,11 +106,14 @@ describe('lekcje dnia', () => {
     expect(lessonPending(saved([]), '2026-12-12')).toBeNull()
     expect(lessonPending(null, '2026-12-12')).toBeNull()
   })
-  it('następna lekcja i jej czas', () => {
-    expect(nextLesson(8, 20)).toEqual({ fresh: 5, reviews: 8 })
+  it('następna lekcja, zadania utrwalające i czas', () => {
+    expect(nextLesson(5, 20)).toEqual({ fresh: 5, reviews: 6 })
     expect(nextLesson(0, 20)).toEqual({ fresh: 0, reviews: 15 })
     expect(nextLesson(2, 3)).toEqual({ fresh: 2, reviews: 3 })
-    expect(lessonMinutes(5, 8)).toBe(3)
+    expect(practiceCount(5)).toBe(2)
+    expect(practiceCount(2)).toBe(5)
+    expect(practiceCount(0)).toBe(0)
+    expect(lessonMinutes(5, 6, 2)).toBe(3)
     expect(lessonMinutes(0, 15)).toBe(2)
     expect(lessonMinutes(1, 0)).toBe(1)
   })

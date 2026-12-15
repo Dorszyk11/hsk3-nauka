@@ -1,17 +1,19 @@
 import { useState } from 'preact/hooks'
-import { addDays, lessonMinutes, parseDay, plural } from '../lib/core'
+import { addDays, lessonMinutes, parseDay, plural, practiceCount } from '../lib/core'
 import { WORDS } from '../lib/data'
 import { daysToExam } from '../lib/plan'
 import { go } from '../lib/router'
 import { levelProgress, studiedDays } from '../lib/stats'
 import { cards, logs, settings } from '../lib/store'
 import {
+  groupOf,
   currentLesson,
   dueToday,
   lessonsDoneToday,
   lessonsLeftToday,
   newLeft,
   nextLessonPlan,
+  nextTopic,
   now,
   perDayNew,
   queueNew,
@@ -19,6 +21,7 @@ import {
   triageLeft,
 } from '../lib/actions'
 import { GoalBar } from '../components/goal'
+import { topicLabel } from '../lib/topics'
 import { isStandalone } from '../lib/push'
 import { IChev, IClose, IGear, IPlay } from '../components/icons'
 import { account, cloudEnabled, cloudReady } from '../lib/cloud'
@@ -28,6 +31,11 @@ const WEEKDAYS = ['nd', 'pn', 'wt', 'śr', 'cz', 'pt', 'sb']
 
 function longDate(key: string): string {
   return parseDay(key).toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })
+}
+
+/** Temat dodatkowej lekcji ponad plan (pierwsze słowo w kolejce). */
+function extraTopic(queue: number[]): string {
+  return queue.length ? topicLabel(groupOf(queue[0])) || 'nowe słowa' : 'nowe słowa'
 }
 
 export function Today() {
@@ -134,7 +142,7 @@ export function Today() {
             cur ? (
               `Lekcja w toku: ${Math.round((cur.units / Math.max(1, cur.goal)) * 100)}% zrobione. Dokończ, a wrócisz do tej samej karty.`
             ) : (
-              `Następna: ${lessonParts(next.fresh, next.reviews)}, ok. ${lessonMinutes(next.fresh, next.reviews)} min.`
+              `Następna: ${next.fresh ? `${nextTopic.value} · ` : ''}${lessonParts(next.fresh, next.reviews)}, ok. ${lessonMinutes(next.fresh, next.reviews, practiceCount(next.fresh))} min.`
             )
           ) : total > 0 ? (
             <span class="goal-done">Cel na dziś zrobiony. Dzisiejsze słowa wrócą jutro.</span>
@@ -149,7 +157,7 @@ export function Today() {
         ) : (
           queueNew.value.length > 0 && (
             <button class="btn ghost block" onClick={() => go('/study/extra')}>
-              Dodatkowa lekcja · 5 nowych słów
+              Dodatkowa lekcja · {extraTopic(queueNew.value)}
             </button>
           )
         )}

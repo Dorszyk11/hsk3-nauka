@@ -86,10 +86,15 @@ export function plural(n: number, one: string, few: string, many: string): strin
   return many
 }
 
-/** Lekcja: do 5 nowych słów i do 8 powtórek; lekcja samych powtórek ma do 15. */
+/** Lekcja: do 5 nowych słów z jednego tematu, do 6 powtórek i zadania utrwalające; lekcja samych powtórek ma do 15. */
 export const LESSON_NEW = 5
-export const LESSON_REVIEWS = 8
+export const LESSON_REVIEWS = 6
 export const REVIEW_LESSON = 15
+
+/** Zadania utrwalające na koniec lekcji: 2, a krótsza lekcja (koniec tematu) dostaje tyle więcej, ile brakuje słów. */
+export function practiceCount(fresh: number): number {
+  return fresh > 0 ? 2 + Math.max(0, LESSON_NEW - fresh) : 0
+}
 
 export interface LessonSize {
   fresh: number
@@ -105,26 +110,34 @@ export function lessonPending(l: SavedLesson | null | undefined, today: string):
 }
 
 /**
- * Ile lekcji zostało na dziś: nowe słowa po 5 (każda lekcja bierze do 8 powtórek), nadwyżka powtórek po 15.
- * Lekcja w toku liczy się jako jedna, a jej słowa nie drugi raz.
+ * Ile lekcji zostało na dziś: lekcje z nowymi słowami (każda bierze do 6 powtórek), nadwyżka powtórek po 15.
+ * Lekcja w toku liczy się jako jedna, a jej powtórki nie drugi raz (jej nowych słów nie ma już w `newLessons`).
  */
-export function lessonsLeft(newLeft: number, due: number, pending: LessonSize | null): number {
-  const fresh = Math.max(0, newLeft - (pending?.fresh ?? 0))
+export function lessonsLeft(newLessons: number, due: number, pending: LessonSize | null): number {
   const reviews = Math.max(0, due - (pending?.reviews ?? 0))
-  const withNew = Math.ceil(fresh / LESSON_NEW)
-  const rest = Math.max(0, reviews - withNew * LESSON_REVIEWS)
-  return (pending ? 1 : 0) + withNew + Math.ceil(rest / REVIEW_LESSON)
+  const rest = Math.max(0, reviews - newLessons * LESSON_REVIEWS)
+  return (pending ? 1 : 0) + newLessons + Math.ceil(rest / REVIEW_LESSON)
 }
 
-/** Skład następnej lekcji. */
-export function nextLesson(newLeft: number, due: number): LessonSize {
-  const fresh = Math.min(LESSON_NEW, newLeft)
-  return { fresh, reviews: Math.min(fresh ? LESSON_REVIEWS : REVIEW_LESSON, due) }
+/**
+ * Lekcje z nowymi słowami na dziś dla service workera (nie zna tematów): liczba zapisana przez apkę w planie z dzisiaj,
+ * a gdy plan jest z innego dnia albo w starym formacie, po 5 słów na lekcję.
+ */
+export function newLessonsFromPlan(plan: DayPlan | undefined, today: string): number {
+  if (!plan) return 0
+  if (plan.day === today && plan.newLessons != null) return plan.newLessons
+  return Math.ceil(newLeftToday(plan, today) / LESSON_NEW)
 }
 
-/** Przybliżony czas lekcji: ok. 25 s na nowe słowo (3 kroki) i 8 s na powtórkę. */
-export function lessonMinutes(fresh: number, reviews: number): number {
-  return Math.max(1, Math.round((fresh * 25 + reviews * 8) / 60))
+/** Skład następnej lekcji: `fresh` = nowe słowa jej grupy (tematu). */
+export function nextLesson(fresh: number, due: number): LessonSize {
+  const f = Math.min(LESSON_NEW, fresh)
+  return { fresh: f, reviews: Math.min(f ? LESSON_REVIEWS : REVIEW_LESSON, due) }
+}
+
+/** Przybliżony czas lekcji: ok. 25 s na nowe słowo (3 kroki), 9 s na powtórkę, 15 s na zadanie utrwalające. */
+export function lessonMinutes(fresh: number, reviews: number, practice = 0): number {
+  return Math.max(1, Math.round((fresh * 25 + reviews * 9 + practice * 15) / 60))
 }
 
 export function reminderText(left: number, inProgress: boolean, streak: number): { title: string; body: string } {

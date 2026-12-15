@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { cards, finishLesson, hooks, isSnapshot, lesson, lessonsDone, loadAll, logs, persist, restore, saveLesson, settings, snapshot } from '../../src/lib/store'
+import { cards, finishLesson, hooks, isSnapshot, lesson, lessonsDone, loadAll, logs, persist, prio, restore, saveLesson, settings, snapshot, triage } from '../../src/lib/store'
 import type { SavedLesson } from '../../src/lib/types'
 import { DAY_MS, endOfStudyDay } from '../../src/lib/core'
-import { currentLesson, lessonsDoneToday, lessonsLeftToday, now, rateCard, triageMark, undoRate, undoTriage } from '../../src/lib/actions'
+import { currentLesson, groupOf, lessonsDoneToday, lessonsLeftToday, nextTopic, now, rateCard, triageMark, undoRate, undoTriage, upcoming } from '../../src/lib/actions'
+import { TOPICS } from '../../src/lib/topics'
+import { WORDS } from '../../src/lib/data'
+import type { CardRec } from '../../src/lib/types'
 
 describe('zapis w IndexedDB', () => {
   it('ocena zapisuje kartę i historię, a po ponownym wczytaniu są na miejscu', async () => {
@@ -102,5 +105,51 @@ describe('lekcja w toku i licznik lekcji (tylko na urządzeniu)', () => {
     lessonsDone.value = { day: '2026-12-12', n: 2 }
     expect(lessonsDoneToday.value).toBe(2)
     lesson.value = null
+  })
+})
+
+describe('lekcje według tematów', () => {
+  it('lekcja nie przechodzi przez granicę tematu; lekcja w toku nie liczy swoich słów drugi raz', () => {
+    const t0 = new Date('2026-12-15T12:00:00').getTime()
+    now.value = t0
+    const before = { cards: cards.value, triage: triage.value, settings: settings.value, prio: prio.value, lesson: lesson.value }
+    const known: CardRec = { due: t0 + 30 * 86_400_000, stability: 30, difficulty: 5, scheduled_days: 30, learning_steps: 0, reps: 3, lapses: 0, state: 2, last_review: t0 - 86_400_000 }
+    const first = TOPICS[0]
+    triage.value = Object.fromEntries(WORDS.filter((w) => w.l < 3).map((w) => [w.id, 'u' as const]))
+    settings.value = { ...settings.value, newMode: 'manual', newPerDay: 10, genius: false }
+    prio.value = []
+    lesson.value = null
+    cards.value = Object.fromEntries(first.words.slice(0, first.words.length - 3).map((id) => [String(id), known]))
+    // 3 ostatnie słowa pierwszego tematu, potem następny temat po równo (16 słów → 4 × 4); 3 + 4 + 4 przy limicie 10
+    expect(upcoming.value.map((g) => g.length)).toEqual([3, 4, 4])
+    expect(upcoming.value[0]).toEqual(first.words.slice(-3))
+    expect(lessonsLeftToday.value).toBe(3)
+    expect(nextTopic.value).toBe(first.pl)
+
+    lesson.value = {
+      day: '2026-12-15',
+      queue: first.words.slice(-3).map((id) => ({ key: String(id), wordId: id, dir: 'r' as const, isNew: true, step: 'intro' as const, miss: 0 })),
+      goal: 9,
+      units: 0,
+      stats: { reviews: 0, fresh: 0, ok: 0 },
+      learned: [],
+      topic: first.id,
+    }
+    expect(upcoming.value.map((g) => g.length)).toEqual([4, 4])
+    expect(lessonsLeftToday.value).toBe(3)
+
+    // „ucz teraz” to osobna grupa przed tematami
+    lesson.value = null
+    const pick = TOPICS[5].words[0]
+    prio.value = [pick]
+    expect(groupOf(pick)).toBe('prio')
+    expect(upcoming.value[0]).toEqual([pick])
+    expect(nextTopic.value).toBe('Wybrane słowa')
+
+    cards.value = before.cards
+    triage.value = before.triage
+    settings.value = before.settings
+    prio.value = before.prio
+    lesson.value = before.lesson
   })
 })
