@@ -18,12 +18,20 @@ zadania jak na egzaminie (czytanie i pisanie), gramatykę, wykresy postępów i 
   z kafelków ze znakami. Kroki przeplatają się z innymi kartami, a po pomyłce krok wraca później. Do powtórek FSRS
   słowo trafia po kroku 3: bez pomyłek jako „Dobrze”, z pomyłkami jako „Trudne”. Logika: `src/lib/learn.ts`,
   ekrany: `src/screens/StudySteps.tsx`.
-- **Krótkie lekcje z celem na dziś:** lekcja to do 5 nowych słów i do 8 powtórek (same powtórki: do 15), około
-  3 minut. „Dziś” pokazuje cel w lekcjach i postęp, w lekcji jest pasek, który tylko rośnie. Zła odpowiedź wraca,
-  aż będzie dobra; fiszka z „Nie wiem” wraca jako wybór z 4. Lekcja zapisuje się po każdej karcie i wraca do tej
-  samej karty tego samego dnia. FSRS bez kroków minutowych: nowe słowo wraca następnego dnia, słowo w pierwszym
-  tygodniu nauki jako ćwiczenie (wybór z 4 albo kafelki), dobrze znane jako fiszka. Plakietka na ikonie to liczba
-  lekcji zostałych na dziś. Logika: `src/lib/session.ts`, `src/lib/core.ts`; ekran: `src/screens/Study.tsx`.
+- **Krótkie lekcje tematyczne z celem na dziś:** nowe słowa idą tematami (48 tematów, np. „Powitania
+  i grzeczności”, „Jedzenie”, „Szkoła”), w każdym najpierw słowa z HSK 1–2, potem z HSK 3. Temat dzieli się po równo
+  na lekcje do 5 słów (12 słów → 4 + 4 + 4), krótsza końcówka tematu łączy się z następnym. Lekcja to do 5 nowych
+  słów, do 6 powtórek (same powtórki: do 15) i 2–4 zadania utrwalające ze słowami z wcześniej, około 3 minut.
+  „Dziś” pokazuje cel w lekcjach, temat następnej lekcji i postęp, w lekcji jest pasek, który tylko rośnie.
+  Zła odpowiedź wraca, aż będzie dobra; fiszka z „Nie wiem” wraca jako wybór z 4. Lekcja zapisuje się po każdej
+  karcie i wraca do tej samej karty tego samego dnia. FSRS bez kroków minutowych: nowe słowo wraca następnego dnia,
+  słowo w pierwszym tygodniu nauki jako ćwiczenie, dobrze znane jako fiszka. Plakietka na ikonie to liczba lekcji
+  zostałych na dziś. Logika: `src/lib/session.ts`, `src/lib/core.ts`, `src/lib/plan.ts`; ekran: `src/screens/Study.tsx`.
+- **Zadania w lekcji** (jak w Duolingo i HelloChinese), oprócz kroków nowego słowa i fiszek: wybierz pinyin
+  (4 warianty tonów), uzupełnij zdanie (słowo do luki z 4), ułóż zdanie z kafelków z polskiego zdania, co znaczy
+  to zdanie (3 tłumaczenia) i dopasuj pary (5 znaków ↔ 5 znaczeń). Zdania są tylko ze słów, które już znasz,
+  i z HSK 1–2. Powtórki losują zadanie, a na końcu lekcji są zadania utrwalające: nie zmieniają powtórek FSRS.
+  Logika: `src/lib/drills.ts`; ekrany: `src/screens/DrillCards.tsx`.
 - **Tryb geniusz** (Ustawienia): każda fiszka to „znaczenie → wpisz znaki” chińską klawiaturą, a apka sama
   sprawdza odpowiedź. Przechodzi też słowo o tym samym znaczeniu (汉语 / 中文) i wersja bez końcowego 儿.
 - **Ćwiczenia:** dopasowanie zdań, słowo do luki, krótkie teksty, znak z pinyinu, zdanie z podanym słowem,
@@ -42,6 +50,8 @@ npx playwright test  # testy w WebKit na ekranie iPhone'a (zrzuty w tests/e2e/sh
 Dane: pliki źródłowe są w `data-src/`, a `npm run data` buduje z nich `src/data/*.json`
 (pinyin zdań, z ręcznymi poprawkami czytań w `data-src/pinyin_fixes.json`).
 Czcionkę przycina `scripts/subset-font.sh` do znaków używanych w apce.
+Tematy: `scripts/topics-taxonomy.json` (lista tematów) i `scripts/topics-assign.json` (słowo → temat);
+`node scripts/build-topics.mjs` buduje z nich `src/data/topics.json`.
 
 ## Przypomnienia
 `.github/workflows/reminder.yml` codziennie o 19:00 (czasu polskiego) wysyła Web Push. Liczbę powtórek

@@ -2355,3 +2355,94 @@ details.table th {
   color: var(--jade-ink);
   background: var(--jade-wash);
 }
+
+/* ——— Nowe zadania w lekcji: pinyin, luka, ułóż zdanie, znaczenie zdania, pary ——— */
+
+.drill-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+.drill-prompt {
+  margin: 4px 0 0;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.drill-tr {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+.drill-meaning {
+  font-size: 17px;
+  color: var(--ink-2);
+  text-align: center;
+}
+.drill-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.drill-fix {
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+}
+.drill-zh {
+  font-size: 25px;
+  line-height: 2.1;
+  text-align: center;
+}
+.step-card .zh-line {
+  justify-content: center;
+  text-align: center;
+}
+.choice.py-opt {
+  justify-content: center;
+  font-size: 22px;
+  min-height: 60px;
+}
+.choice.han-opt {
+  justify-content: center;
+  font-family: var(--f-han);
+  font-size: 26px;
+  min-height: 60px;
+}
+.pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.pairs .col {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.choice.pair {
+  justify-content: center;
+  text-align: center;
+  min-height: 56px;
+  padding: 8px 10px;
+}
+.choice.pair.h {
+  font-family: var(--f-han);
+  font-size: 24px;
+}
+.choice.pair.m {
+  font-size: 14px;
+  line-height: 1.25;
+}
+.choice.sel {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.choice.done {
+  opacity: 0.3;
+  border-color: var(--jade);
+  background: var(--jade-wash);
+}

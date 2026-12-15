@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { lessonGroups, newQueue, perDay, triageQueue } from '../../src/lib/plan'
+import { lessonGroups, lessonTopic, newQueue, perDay, triageQueue } from '../../src/lib/plan'
 import { buildQueue, freshenQueue, isYoung, lessonUnits, relearnStep, reviewStep, scheduleStep, type QItem } from '../../src/lib/session'
 import { dueTodayCount, endOfStudyDay, lessonPending } from '../../src/lib/core'
 import { DEFAULT_SETTINGS } from '../../src/lib/store'
@@ -31,11 +31,20 @@ describe('kolejka nowych słów', () => {
     expect(lessonGroups(q, 10, g)).toEqual([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
     expect(lessonGroups(q, 4, g)).toEqual([[1, 2, 3], [4, 5, 6]])
     expect(lessonGroups(q, 0, g)).toEqual([])
-    expect(lessonGroups([4, 1, 5], 10, g)).toEqual([[4], [1], [5]])
+    // końcówki krótsze niż 3 słowa łączą się z następną grupą
+    expect(lessonGroups([4, 1, 5], 10, g)).toEqual([[4, 1, 5]])
+    expect(lessonGroups([1, 4, 5, 6, 7, 8], 10, g).map((x) => x.length)).toEqual([3, 3])
+    expect(lessonTopic([1, 4, 5], g)).toBe('b')
+    expect(lessonTopic([1, 4], g)).toBe('a')
     const twelve = Array.from({ length: 12 }, (_, i) => 10 + i)
     expect(lessonGroups(twelve, 99, () => 'x').map((x) => x.length)).toEqual([4, 4, 4])
     expect(lessonGroups(twelve.slice(0, 11), 99, () => 'x').map((x) => x.length)).toEqual([4, 4, 3])
     expect(lessonGroups(twelve.slice(0, 5), 99, () => 'x').map((x) => x.length)).toEqual([5])
+    // dzienny limit: lekcja wchodzi, gdy przekracza go najwyżej o 2 słowa
+    expect(lessonGroups(twelve, 10, () => 'x').map((x) => x.length)).toEqual([4, 4, 4])
+    expect(lessonGroups(twelve.slice(0, 8), 5, () => 'x').map((x) => x.length)).toEqual([4])
+    expect(lessonGroups(twelve.slice(0, 8), 2, () => 'x').map((x) => x.length)).toEqual([4])
+    expect(lessonGroups(twelve.slice(0, 8), 1, () => 'x').map((x) => x.length)).toEqual([])
   })
   it('przegląd HSK 1–2 pokazuje tylko nieprzejrzane bez karty', () => {
     expect(triageQueue(WORDS, { '3': card(0) }, { 1: 'k' }).map((x) => x.id)).toEqual([2])

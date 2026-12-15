@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks'
-import { addDays, lessonMinutes, parseDay, plural, practiceCount } from '../lib/core'
+import { addDays, LESSON_NEW, lessonMinutes, parseDay, plural, practiceCount } from '../lib/core'
 import { WORDS } from '../lib/data'
-import { daysToExam } from '../lib/plan'
+import { daysToExam, lessonGroups, lessonTopic } from '../lib/plan'
 import { go } from '../lib/router'
 import { levelProgress, studiedDays } from '../lib/stats'
 import { cards, logs, settings } from '../lib/store'
@@ -33,9 +33,10 @@ function longDate(key: string): string {
   return parseDay(key).toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })
 }
 
-/** Temat dodatkowej lekcji ponad plan (pierwsze słowo w kolejce). */
+/** Temat dodatkowej lekcji ponad plan. */
 function extraTopic(queue: number[]): string {
-  return queue.length ? topicLabel(groupOf(queue[0])) || 'nowe słowa' : 'nowe słowa'
+  const g = lessonGroups(queue, LESSON_NEW, groupOf)[0]
+  return (g && topicLabel(lessonTopic(g, groupOf))) || 'nowe słowa'
 }
 
 export function Today() {

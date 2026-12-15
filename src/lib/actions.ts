@@ -1,7 +1,7 @@
 import { computed, signal } from '@preact/signals'
 import { dayKey, dueTodayCount, endOfStudyDay, lessonPending, lessonsLeft, nextLesson } from './core'
 import { WORDS } from './data'
-import { lessonGroups, newQueue, perDay, triageQueue } from './plan'
+import { lessonGroups, lessonTopic, newQueue, perDay, triageQueue } from './plan'
 import { setBadge } from './push'
 import { knownCard, review, type Rating } from './srs'
 import { PRIO_GROUP, TOPIC_OF, TOPIC_ORDER, topicLabel } from './topics'
@@ -44,7 +44,7 @@ export const upcoming = computed(() => {
 /** Temat następnej lekcji z nowymi słowami. */
 export const nextTopic = computed(() => {
   const g = upcoming.value[0]
-  return g ? topicLabel(groupOf(g[0])) : ''
+  return g ? topicLabel(lessonTopic(g, groupOf)) : ''
 })
 export const lessonsLeftToday = computed(() => lessonsLeft(upcoming.value.length, dueToday.value, lessonPending(lesson.value, today.value)))
 export const lessonsDoneToday = computed(() => (lessonsDone.value.day === today.value ? lessonsDone.value.n : 0))

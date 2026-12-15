@@ -7,7 +7,8 @@ const hanzi = (id: string | number) => WORDS.find((w) => w.id === Number(id))!.h
 
 test('fiszki: pinyin zasłonięty, odsłanianie z boku, odwrót po polsku, ocena', async ({ page }) => {
   const errors = await open(page)
-  await seed(page, { cards: { '601': dueCard(), '602': dueCard() } })
+  // słowa, których zdań nie da się użyć w zadaniu (nieznane słowa z HSK 3): powtórka zawsze jako fiszka
+  await seed(page, { cards: { '504': dueCard(), '508': dueCard() } })
   await page.getByRole('button', { name: 'Ucz się' }).click()
   const card = page.locator('.flash').first()
   await expect(card).toBeVisible()
@@ -152,9 +153,10 @@ test('nowe słowo w 3 krokach: pomyłki wracają później, zaliczenie i cofnię
   // słowo z pomyłkami przeszło kroki ostatnie: lekcja się kończy, słowo jest na liście
   await expect(page.getByRole('heading', { name: /^Lekcja 1 z \d+ zrobiona$/ })).toBeVisible()
   await expect(page.locator('.learned-row .h').filter({ hasText: new RegExp(`^${h}$`) })).toHaveCount(1)
+  const learned = await page.locator('.learned-row').count()
   await page.getByRole('button', { name: 'Na razie wystarczy' }).click()
-  expect(await newLeftOnToday(page)).toBe(before - 5)
-  expect(others).toBe(4)
+  expect(await newLeftOnToday(page)).toBe(before - learned)
+  expect(others).toBe(learned - 1)
   expect(errors).toEqual([])
 })
 

@@ -45,25 +45,35 @@ export function newQueue(
   return out
 }
 
+/** Najmniej słów w lekcji z nowymi słowami: krótsze końcówki tematów łączą się z następnym tematem. */
+export const MIN_LESSON = 3
+
 /**
  * Nowe słowa podzielone na lekcje. Kolejne słowa tej samej grupy (temat albo „ucz teraz”) dzielone po równo
- * na lekcje do `size` słów (12 słów → 4 + 4 + 4, nie 5 + 5 + 2). Lekcje bierzemy, dopóki dzienny limit `limit`
- * nie jest wyczerpany: ostatnia lekcja dnia może go przekroczyć o kilka słów, zamiast urywać temat.
+ * na lekcje do `size` słów (12 słów → 4 + 4 + 4, nie 5 + 5 + 2). Grupa krótsza niż 3 słowa łączy się z następną
+ * (inaczej np. bez przeglądu HSK 1–2 temat ma 1 słowo z HSK 3 i lekcja miałaby jedno słowo).
+ * Dzienny limit `limit`: lekcja wchodzi, gdy przekracza go najwyżej o 2 słowa (10 dziennie → 10–12, 5 → 4–5),
+ * zamiast ucinać lekcję w pół tematu.
  */
 export function lessonGroups(queue: number[], limit: number, groupOf: (id: number) => string, size = 5): number[][] {
   const out: number[][] = []
   let used = 0
   let i = 0
+  const fits = (n: number) => used < limit && n <= limit - used + 2
   while (i < queue.length && used < limit) {
-    const g = groupOf(queue[i])
     let j = i
-    while (j < queue.length && groupOf(queue[j]) === g) j++
+    // jedna grupa, a gdy ma mniej niż 3 słowa, także następne
+    while (j < queue.length && j - i < MIN_LESSON) {
+      const g = groupOf(queue[j])
+      while (j < queue.length && groupOf(queue[j]) === g) j++
+    }
     const run = queue.slice(i, j)
     const k = Math.ceil(run.length / size)
     const base = Math.floor(run.length / k)
     let at = 0
-    for (let c = 0; c < k && used < limit; c++) {
+    for (let c = 0; c < k; c++) {
       const n = base + (c < run.length % k ? 1 : 0)
+      if (!fits(n)) return out
       out.push(run.slice(at, at + n))
       at += n
       used += n
@@ -71,6 +81,15 @@ export function lessonGroups(queue: number[], limit: number, groupOf: (id: numbe
     i = j
   }
   return out
+}
+
+/** Temat lekcji: grupa większości jej słów (przy remisie pierwsza). */
+export function lessonTopic(ids: number[], groupOf: (id: number) => string): string | undefined {
+  const count = new Map<string, number>()
+  for (const id of ids) count.set(groupOf(id), (count.get(groupOf(id)) ?? 0) + 1)
+  let best: string | undefined
+  for (const [g, n] of count) if (best === undefined || n > count.get(best)!) best = g
+  return best
 }
 
 /** Słowa HSK 1–2 jeszcze nieprzejrzane (bez karty i bez decyzji). */

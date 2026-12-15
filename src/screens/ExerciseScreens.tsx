@@ -17,9 +17,9 @@ import { shuffle } from '../lib/random'
 import { go } from '../lib/router'
 import { cards, settings } from '../lib/store'
 import { logExercise } from '../lib/actions'
-import { LETTERS, Ruby, SpeakBtn, Tianzige, tr } from '../components/bits'
+import { GapSentence, LETTERS, Ruby, SpeakBtn, Tianzige, tr } from '../components/bits'
 import { IClose } from '../components/icons'
-import type { Example, Seg } from '../lib/types'
+import type { Example } from '../lib/types'
 import { exPool } from './Exercises'
 
 const N = 5
@@ -117,26 +117,6 @@ function useRound<T>(make: () => T): [T, () => void, number] {
   const [seed, setSeed] = useState(0)
   const round = useMemo(make, [seed])
   return [round, () => setSeed((s) => s + 1), seed]
-}
-
-function GapSentence({ before, after, fill, state, showPy }: { before: Seg; after: Seg; fill?: string; state?: 'ok' | 'bad'; showPy: boolean }) {
-  return (
-    <div class={`zh-line ${showPy ? 'show-py' : ''}`} lang="zh-CN" style={{ fontSize: '24px' }}>
-      {before.t.map((t, i) => (
-        <ruby key={`b${i}`}>
-          {t}
-          <rt>{before.py[i]}</rt>
-        </ruby>
-      ))}
-      <span class={`gap ${state ? `filled-${state}` : ''}`}>{fill ?? '　'}</span>
-      {after.t.map((t, i) => (
-        <ruby key={`a${i}`}>
-          {t}
-          <rt>{after.py[i]}</rt>
-        </ruby>
-      ))}
-    </div>
-  )
 }
 
 /* ——— Czytanie 2: słowo do luki ——— */

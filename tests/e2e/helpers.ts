@@ -1,7 +1,10 @@
 import { expect, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
-const DATA: { id: number; h: string; pl: string }[] = JSON.parse(readFileSync('src/data/words.json', 'utf8'))
+const DATA: { id: number; h: string; p: string; pl: string; l: number; ex?: { t: string[]; pl: string } }[] = JSON.parse(readFileSync('src/data/words.json', 'utf8'))
+
+/** Wszystkie słowa HSK 1–2 jako „nie umiem” (stan użytkownika od 14.12): lekcje idą pełnymi tematami. */
+export const ALL_L12_UNKNOWN: Record<number, 'u'> = Object.fromEntries(DATA.filter((w) => w.l <= 2).map((w) => [w.id, 'u']))
 
 /** Otwiera apkę z czystym stanem, zbiera błędy z konsoli. */
 export async function open(page: Page, path = '#/today', opts: { theme?: 'light' | 'dark' } = {}) {
@@ -132,6 +135,30 @@ export async function playStep(page: Page, known: Known): Promise<{ step: string
     const tiles = page.getByLabel('Znaki do ułożenia')
     for (const ch of known.get(id)!.h) await tiles.getByRole('button', { name: ch, exact: true }).first().click()
     await page.getByRole('button', { name: 'Dalej', exact: true }).click()
+  } else if (step === 'pinyin') {
+    const w = DATA.find((x) => x.id === Number(id))!
+    await page.getByRole('group', { name: 'Jak to się czyta?' }).getByRole('button', { name: w.p, exact: true }).click()
+  } else if (step === 'gap') {
+    await page.getByRole('group', { name: 'Które słowo pasuje?' }).getByRole('button', { name: known.get(id)!.h, exact: true }).click()
+  } else if (step === 'meaning') {
+    const w = DATA.find((x) => x.id === Number(id))!
+    await page.getByRole('group', { name: 'Co znaczy to zdanie?' }).getByRole('button', { name: w.ex!.pl, exact: true }).click()
+  } else if (step === 'order') {
+    const w = DATA.find((x) => x.id === Number(id))!
+    const toks = w.ex!.t.slice()
+    if (/^[，。？！、：；…,.?!]+$/.test(toks[toks.length - 1])) toks.pop()
+    const tiles = page.getByLabel('Wyrazy do ułożenia')
+    for (const t of toks) await tiles.getByRole('button', { name: t, exact: true, disabled: false }).first().click()
+    await page.getByRole('button', { name: 'Sprawdź' }).click()
+    await expect(page.locator('.answer-line.ok')).toBeVisible()
+    await page.getByRole('button', { name: 'Dalej', exact: true }).click()
+  } else if (step === 'pairs') {
+    const ids = await card.locator('.pairs .col').first().locator('button').evaluateAll((bs) => bs.map((b) => b.getAttribute('data-id')!))
+    for (const pid of ids) {
+      await card.locator(`.pairs .col >> nth=0`).locator(`button[data-id="${pid}"]`).click()
+      await card.locator(`.pairs .col >> nth=1`).locator(`button[data-id="${pid}"]`).click()
+      await expect(card.locator(`.pairs .col >> nth=0`).locator(`button[data-id="${pid}"]`)).toBeDisabled()
+    }
   } else if (step === 'type') {
     await page.getByLabel('Wpisz znaki').fill(known.get(id)!.h)
     await page.getByRole('button', { name: 'Sprawdź' }).click()

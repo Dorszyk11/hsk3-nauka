@@ -156,3 +156,24 @@ export function tr(o: { pl: string; en: string }): string {
 }
 
 export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G']
+
+/** Zdanie z luką na słowo (pinyin nad wyrazami do odsłonięcia). */
+export function GapSentence({ before, after, fill, state, showPy }: { before: Seg; after: Seg; fill?: string; state?: 'ok' | 'bad'; showPy: boolean }) {
+  return (
+    <div class={`zh-line ${showPy ? 'show-py' : ''}`} lang="zh-CN" style={{ fontSize: '24px' }}>
+      {before.t.map((t, i) => (
+        <ruby key={`b${i}`}>
+          {t}
+          <rt>{before.py[i]}</rt>
+        </ruby>
+      ))}
+      <span class={`gap ${state ? `filled-${state}` : ''}`}>{fill ?? '　'}</span>
+      {after.t.map((t, i) => (
+        <ruby key={`a${i}`}>
+          {t}
+          <rt>{after.py[i]}</rt>
+        </ruby>
+      ))}
+    </div>
+  )
+}

@@ -13,7 +13,7 @@ export function levelTag(w: Word) {
   return w.t === 'S' ? `HSK ${w.l} · stary` : `HSK ${w.l}`
 }
 
-function sayWord(w: Word) {
+export function sayWord(w: Word) {
   if (settings.value.autoSpeak) speak(w.h, settings.value.speechRate)
 }
 
@@ -91,11 +91,12 @@ function WordDetails({ word, head = true, main = true }: { word: Word; head?: bo
   )
 }
 
-function Tags({ word, isNew, task, onReport }: { word: Word; isNew: boolean; task?: string; onReport?: () => void }) {
+/** Znaczniki karty: poziom, „nowe” / „powtórka” / „utrwalenie” (zadanie ze słowem z wcześniej) i zadanie. */
+export function Tags({ word, isNew, task, practice, onReport }: { word: Word; isNew: boolean; task?: string; practice?: boolean; onReport?: () => void }) {
   return (
     <div class="face-tags">
       <span class="tag">{levelTag(word)}</span>
-      {isNew ? <span class="tag jade">nowe</span> : task && <span class="tag">powtórka</span>}
+      {isNew ? <span class="tag jade">nowe</span> : task && <span class="tag">{practice ? 'utrwalenie' : 'powtórka'}</span>}
       {task && <span class="tag">{task}</span>}
       <span style={{ flex: 1 }} />
       {onReport && (

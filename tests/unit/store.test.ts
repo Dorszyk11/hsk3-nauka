@@ -140,10 +140,10 @@ describe('lekcje według tematów', () => {
 
     // „ucz teraz” to osobna grupa przed tematami
     lesson.value = null
-    const pick = TOPICS[5].words[0]
-    prio.value = [pick]
-    expect(groupOf(pick)).toBe('prio')
-    expect(upcoming.value[0]).toEqual([pick])
+    const picks = TOPICS[5].words.slice(0, 3)
+    prio.value = picks
+    expect(groupOf(picks[0])).toBe('prio')
+    expect(upcoming.value[0]).toEqual(picks)
     expect(nextTopic.value).toBe('Wybrane słowa')
 
     cards.value = before.cards

@@ -7,7 +7,7 @@ import { gradeRating } from '../lib/learn'
 import { intervalLabel, preview, RATINGS, type Rating } from '../lib/srs'
 import { cards, finishLesson, lesson, saveLesson, settings } from '../lib/store'
 import { addReport, groupOf, lessonsDoneToday, lessonsLeftToday, newLeft, queueNew, rateCard, syncPlan, today, undoRate, type Undo } from '../lib/actions'
-import { lessonGroups } from '../lib/plan'
+import { lessonGroups, lessonTopic } from '../lib/plan'
 import { TOPIC_OF, TOPICS, topicLabel } from '../lib/topics'
 import { speak } from '../lib/tts'
 import { PenMark, Ruby, Sheet, SpeakBtn, Tianzige, toast, tr } from '../components/bits'
@@ -16,6 +16,7 @@ import { IClose, IFlag, IUndo } from '../components/icons'
 import type { SavedLesson, Word } from '../lib/types'
 import { dayKey, LESSON_NEW, LESSON_REVIEWS, plural, practiceCount, REVIEW_LESSON } from '../lib/core'
 import { BuildCard, ChoiceCard, IntroCard, levelTag, PinyinSlot, TypeCard } from './StudySteps'
+import { GapCard, MeaningCard, OrderCard, PairsCard, PinyinCard } from './DrillCards'
 
 const LABELS: Record<Rating, string> = { 1: 'Nie wiem', 2: 'Trudne', 3: 'Dobrze', 4: 'Łatwe' }
 const PEN: Record<Rating, 'bad' | 'half' | 'ok'> = { 1: 'bad', 2: 'half', 3: 'ok', 4: 'ok' }
@@ -40,7 +41,7 @@ function startLesson(extra: boolean): { id: number; lesson: SavedLesson } {
   }
   const genius = settings.value.genius
   const fresh = lessonGroups(queueNew.value, extra ? LESSON_NEW : newLeft.value, groupOf)[0] ?? []
-  const topic = fresh.length ? groupOf(fresh[0]) : undefined
+  const topic = fresh.length ? lessonTopic(fresh, groupOf) : undefined
   const all = cards.value
   const ctx = makeCtx(WORDS, (id) => !!all[String(id)])
   const vary = (q: QItem) => varyStep(q, WORD_BY_ID.get(q.wordId)!, ctx, Math.random, genius)
@@ -243,6 +244,11 @@ function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
       ) : (
         <BuildCard key={cardKey} word={word} fresh={item.isNew} onDone={(ok) => stepDone(ok)} />
       )
+    else if (item.step === 'pinyin') body = <PinyinCard key={cardKey} word={word} practice={item.practice} onDone={(ok) => stepDone(ok)} />
+    else if (item.step === 'gap') body = <GapCard key={cardKey} word={word} practice={item.practice} onDone={(ok) => stepDone(ok)} />
+    else if (item.step === 'order') body = <OrderCard key={cardKey} word={word} practice={item.practice} onDone={(ok) => stepDone(ok)} />
+    else if (item.step === 'meaning') body = <MeaningCard key={cardKey} word={word} practice={item.practice} onDone={(ok) => stepDone(ok)} />
+    else if (item.step === 'pairs') body = <PairsCard key={cardKey} ids={item.ids ?? [item.wordId]} onDone={(ok) => stepDone(ok)} />
     else body = <TypeCard key={cardKey} word={word} mode="review" intervals={intervals} onRate={(r) => rateReview(r, false)} />
     return (
       <main class="screen full fit">
