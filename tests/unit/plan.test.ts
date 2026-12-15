@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { lessonGroups, newQueue, perDay, triageQueue } from '../../src/lib/plan'
 import { buildQueue, freshenQueue, isYoung, lessonUnits, relearnStep, reviewStep, scheduleStep, type QItem } from '../../src/lib/session'
-import { dueTodayCount, endOfStudyDay } from '../../src/lib/core'
+import { dueTodayCount, endOfStudyDay, lessonPending } from '../../src/lib/core'
 import { DEFAULT_SETTINGS } from '../../src/lib/store'
 import type { CardRec, Word } from '../../src/lib/types'
 
@@ -175,3 +175,28 @@ describe('lekcja', () => {
     expect(scheduleStep([], { ...r, rated: true }, 'choice')).toEqual([{ ...r, rated: true, step: 'choice' }])
   })
 })
+
+describe('lekcja z różnymi zadaniami', () => {
+  const px: QItem = { key: 'x0:7', wordId: 7, dir: 'r', isNew: false, step: 'pairs', miss: 0, practice: true, ids: [7, 8, 9, 10, 11] }
+  it('powtórki dostają zadanie z `vary`, nowe słowa zaczynają od poznania, zadania utrwalające na końcu', () => {
+    const cards = { '1': mature(10), '2': card(20) }
+    const q = buildQueue(cards, [501, 502], 1000, { vary: (x) => (x.step === 'review' ? 'order' : 'gap'), extra: [px] })
+    expect(q.map((x) => [x.key, x.step])).toEqual([
+      ['1', 'order'],
+      ['2', 'gap'],
+      ['501', 'intro'],
+      ['502', 'intro'],
+      ['x0:7', 'pairs'],
+    ])
+  })
+  it('zadanie utrwalające: nie liczy się jako powtórka w toku i zostaje przy wznowieniu', () => {
+    const now = new Date('2026-12-15T12:00:00').getTime()
+    const q: QItem[] = [{ key: '5', wordId: 5, dir: 'r', isNew: false, step: 'order', miss: 0 }, px]
+    const l = { day: '2026-12-15', queue: q, goal: 2, units: 0, stats: { reviews: 0, fresh: 0, ok: 0 }, learned: [] }
+    expect(lessonPending(l, '2026-12-15')).toEqual({ fresh: 0, reviews: 1 })
+    expect(lessonPending({ ...l, queue: [px] }, '2026-12-15')).toEqual({ fresh: 0, reviews: 0 })
+    expect(freshenQueue([px], {}, now)).toEqual([px])
+    expect(lessonUnits([px, ...q])).toBe(3)
+  })
+})
+

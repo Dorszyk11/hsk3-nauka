@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
-import { WORD_BY_ID } from '../lib/data'
+import { WORD_BY_ID, WORDS } from '../lib/data'
+import { makeCtx, practiceItems, varyStep } from '../lib/drills'
 import { go } from '../lib/router'
 import { buildQueue, freshenQueue, lessonUnits, relearnStep, scheduleStep, type QItem } from '../lib/session'
 import { gradeRating } from '../lib/learn'
@@ -7,13 +8,13 @@ import { intervalLabel, preview, RATINGS, type Rating } from '../lib/srs'
 import { cards, finishLesson, lesson, saveLesson, settings } from '../lib/store'
 import { addReport, groupOf, lessonsDoneToday, lessonsLeftToday, newLeft, queueNew, rateCard, syncPlan, today, undoRate, type Undo } from '../lib/actions'
 import { lessonGroups } from '../lib/plan'
-import { TOPICS, topicLabel } from '../lib/topics'
+import { TOPIC_OF, TOPICS, topicLabel } from '../lib/topics'
 import { speak } from '../lib/tts'
 import { PenMark, Ruby, Sheet, SpeakBtn, Tianzige, toast, tr } from '../components/bits'
 import { GoalBar } from '../components/goal'
 import { IClose, IFlag, IUndo } from '../components/icons'
 import type { SavedLesson, Word } from '../lib/types'
-import { dayKey, LESSON_NEW, LESSON_REVIEWS, plural, REVIEW_LESSON } from '../lib/core'
+import { dayKey, LESSON_NEW, LESSON_REVIEWS, plural, practiceCount, REVIEW_LESSON } from '../lib/core'
 import { BuildCard, ChoiceCard, IntroCard, levelTag, PinyinSlot, TypeCard } from './StudySteps'
 
 const LABELS: Record<Rating, string> = { 1: 'Nie wiem', 2: 'Trudne', 3: 'Dobrze', 4: 'Łatwe' }
@@ -39,12 +40,33 @@ function startLesson(extra: boolean): { id: number; lesson: SavedLesson } {
   }
   const genius = settings.value.genius
   const fresh = lessonGroups(queueNew.value, extra ? LESSON_NEW : newLeft.value, groupOf)[0] ?? []
-  const queue = buildQueue(extra ? {} : cards.value, fresh, now, { genius, maxReviews: fresh.length ? LESSON_REVIEWS : REVIEW_LESSON })
+  const topic = fresh.length ? groupOf(fresh[0]) : undefined
+  const all = cards.value
+  const ctx = makeCtx(WORDS, (id) => !!all[String(id)])
+  const vary = (q: QItem) => varyStep(q, WORD_BY_ID.get(q.wordId)!, ctx, Math.random, genius)
+  const base = buildQueue(extra ? {} : all, fresh, now, { genius, maxReviews: fresh.length ? LESSON_REVIEWS : REVIEW_LESSON, vary })
+  const inLesson = new Set(base.map((q) => q.wordId))
+  const extraItems = genius ? [] : practiceItems(practicePool(topic, inLesson), ctx, practiceCount(fresh.length), Math.random)
+  const queue = [...base, ...extraItems]
   const l: SavedLesson = { day, queue, goal: lessonUnits(queue), units: 0, stats: { reviews: 0, fresh: 0, ok: 0 }, learned: [] }
-  if (fresh.length) l.topic = groupOf(fresh[0])
+  if (topic) l.topic = topic
   void saveLesson(queue.length ? l : null)
   syncPlan()
   return { id: ++seq, lesson: l }
+}
+
+/**
+ * Słowa do zadań utrwalających: poznane wcześniej (z kartą), spoza tej lekcji; najpierw z tego samego tematu,
+ * potem ostatnio powtarzane.
+ */
+function practicePool(topic: string | undefined, inLesson: Set<number>): Word[] {
+  const all = cards.value
+  const base = (id: string | undefined) => id?.replace(/-\d+$/, '')
+  const t = base(topic)
+  return WORDS.filter((w) => all[String(w.id)] && !inLesson.has(w.id))
+    .map((w) => ({ w, same: base(TOPIC_OF.get(w.id)?.id) === t ? 1 : 0, last: all[String(w.id)].last_review ?? 0 }))
+    .sort((a, b) => b.same - a.same || b.last - a.last)
+    .map((x) => x.w)
 }
 
 export function Study({ extra = false }: { extra?: boolean }) {
@@ -125,6 +147,8 @@ function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
   const stepDone = (ok: boolean, hinted = false) => {
     if (!item || busy) return
     const cur: QItem = { ...item, miss: item.miss + (ok ? 0 : 1), hinted: item.hinted || hinted }
+    // zadanie utrwalające: bez oceny FSRS, zła odpowiedź wraca tym samym zadaniem
+    if (item.practice) return commit(ok ? pass(rest) : { ...st, queue: scheduleStep(rest, cur, item.step) })
     if (!item.isNew) {
       let u: Undo | undefined
       let stats = st.stats

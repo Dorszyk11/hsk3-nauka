@@ -101,11 +101,11 @@ export interface LessonSize {
   reviews: number
 }
 
-/** Co zostało w lekcji w toku z dzisiaj: różne nowe słowa i powtórki jeszcze bez oceny. */
+/** Co zostało w lekcji w toku z dzisiaj: różne nowe słowa i powtórki jeszcze bez oceny (bez zadań utrwalających). */
 export function lessonPending(l: SavedLesson | null | undefined, today: string): LessonSize | null {
   if (!l || l.day !== today || !l.queue.length) return null
   const fresh = new Set(l.queue.filter((q) => q.isNew).map((q) => q.wordId)).size
-  const reviews = new Set(l.queue.filter((q) => !q.isNew && !q.rated).map((q) => q.key)).size
+  const reviews = new Set(l.queue.filter((q) => !q.isNew && !q.rated && !q.practice).map((q) => q.key)).size
   return { fresh, reviews }
 }
 
