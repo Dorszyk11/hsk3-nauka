@@ -1,11 +1,11 @@
-import { computed, signal } from '@preact/signals'
-import { dayKey, dueTodayCount, endOfStudyDay, lessonPending, lessonsLeft, nextLesson } from './core'
+import { computed, effect, signal } from '@preact/signals'
+import { dayKey, dueTodayCount, endOfStudyDay, LESSON_NEW, lessonPending, lessonsLeft, nextLesson } from './core'
 import { WORDS } from './data'
-import { lessonGroups, lessonTopic, newQueue, perDay, triageQueue } from './plan'
+import { lessonGroups, lessonTopic, MAX_PER_DAY, newQueue, perDay, splitLessons, triageQueue } from './plan'
 import { setBadge } from './push'
 import { knownCard, review, type Rating } from './srs'
 import { PRIO_GROUP, TOPIC_OF, TOPIC_ORDER, topicLabel } from './topics'
-import { cards, exlog, hooks, intro, lesson, lessonsDone, logs, persist, prio, reports, savePlan, settings, triage } from './store'
+import { cards, exlog, hooks, intro, lesson, lessonsDone, loaded, logs, persist, prio, reports, savePlan, settings, triage } from './store'
 import type { CardRec, LogRec } from './types'
 
 /** „Teraz”, odświeżane co minutę i po powrocie do apki. */
@@ -50,10 +50,34 @@ export const lessonsLeftToday = computed(() => lessonsLeft(upcoming.value.length
 export const lessonsDoneToday = computed(() => (lessonsDone.value.day === today.value ? lessonsDone.value.n : 0))
 export const nextLessonPlan = computed(() => nextLesson(upcoming.value[0]?.length ?? 0, dueToday.value))
 
-/** Zapis planu dnia dla service workera (liczba w powiadomieniu i plakietka). */
+/** Nowe słowa zaplanowane na dziś: z lekcji na dziś i te, które zostały w lekcji w toku (linia tempa na „Dziś”). */
+export const newPlanned = computed(() => upcoming.value.flat().length + (lessonPending(lesson.value, today.value)?.fresh ?? 0))
+/** Ile lekcji z nowymi słowami daje dzienne tempo przy obecnej kolejce (Ustawienia). */
+export const lessonsPerDayPlan = computed(() => lessonGroups(queueNew.value, perDayNew.value, groupOf).length)
+
+let lastPlan = ''
+/**
+ * Zapis planu dnia dla service workera (liczba w powiadomieniu i plakietka): lekcje na dziś i wielkości następnych
+ * lekcji, z których service worker policzy lekcje następnego dnia, jeśli apka nie zostanie otwarta.
+ */
 export function syncPlan(): void {
-  void savePlan({ day: today.value, perDay: perDayNew.value, introduced: introducedToday.value, newLessons: upcoming.value.length })
+  const plan = {
+    day: today.value,
+    perDay: perDayNew.value,
+    introduced: introducedToday.value,
+    newLessons: upcoming.value.length,
+    ahead: splitLessons(queueNew.value, groupOf, LESSON_NEW, MAX_PER_DAY + 2).map((g) => g.length),
+  }
+  const key = JSON.stringify(plan)
+  if (key === lastPlan) return
+  lastPlan = key
+  void savePlan(plan)
 }
+
+// plan odświeża się sam przy każdej zmianie danych (karty z chmury, ustawienia, nowy dzień po powrocie do apki)
+effect(() => {
+  if (loaded.value) syncPlan()
+})
 
 export interface Undo {
   key: string

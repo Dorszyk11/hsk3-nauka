@@ -120,12 +120,29 @@ export function lessonsLeft(newLessons: number, due: number, pending: LessonSize
 }
 
 /**
- * Lekcje z nowymi słowami na dziś dla service workera (nie zna tematów): liczba zapisana przez apkę w planie z dzisiaj,
- * a gdy plan jest z innego dnia albo w starym formacie, po 5 słów na lekcję.
+ * Ile kolejnych lekcji (o wielkościach `sizes`) mieści się w dziennym limicie nowych słów: lekcja wchodzi, gdy
+ * przekracza limit najwyżej o 2 słowa (10 dziennie → 4 + 4 + 4, 5 dziennie → jedna lekcja 4 słów).
+ */
+export function lessonsWithin(sizes: number[], limit: number): number {
+  let used = 0
+  let n = 0
+  for (const size of sizes) {
+    if (used >= limit || size > limit - used + 2) break
+    used += size
+    n++
+  }
+  return n
+}
+
+/**
+ * Lekcje z nowymi słowami na dziś dla service workera (nie zna tematów): liczba zapisana przez apkę w planie z dzisiaj.
+ * Gdy plan jest z innego dnia, ta sama reguła co w apce na wielkościach następnych lekcji (`ahead`);
+ * w starym formacie planu po 5 słów na lekcję.
  */
 export function newLessonsFromPlan(plan: DayPlan | undefined, today: string): number {
   if (!plan) return 0
   if (plan.day === today && plan.newLessons != null) return plan.newLessons
+  if (plan.day !== today && plan.ahead) return lessonsWithin(plan.ahead, newLeftToday(plan, today))
   return Math.ceil(newLeftToday(plan, today) / LESSON_NEW)
 }
 

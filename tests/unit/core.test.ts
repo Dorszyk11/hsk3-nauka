@@ -8,6 +8,7 @@ import {
   lessonMinutes,
   lessonPending,
   lessonsLeft,
+  lessonsWithin,
   newLeftToday,
   newLessonsFromPlan,
   practiceCount,
@@ -98,6 +99,17 @@ describe('lekcje dnia', () => {
     expect(newLessonsFromPlan({ day: '2026-12-15', perDay: 10, introduced: 3 }, '2026-12-15')).toBe(2)
     expect(newLessonsFromPlan({ day: '2026-12-14', perDay: 10, introduced: 10, newLessons: 0 }, '2026-12-15')).toBe(2)
     expect(newLessonsFromPlan(undefined, '2026-12-15')).toBe(0)
+    // plan z wczoraj z wielkościami następnych lekcji: ta sama reguła co w apce (10 dziennie → 4 + 4 + 4)
+    expect(newLessonsFromPlan({ day: '2026-12-14', perDay: 10, introduced: 10, newLessons: 0, ahead: [4, 4, 4, 4] }, '2026-12-15')).toBe(3)
+    expect(newLessonsFromPlan({ day: '2026-12-14', perDay: 5, introduced: 5, newLessons: 0, ahead: [4, 4] }, '2026-12-15')).toBe(1)
+  })
+  it('lekcje w dziennym limicie: najwyżej 2 słowa ponad limit', () => {
+    expect(lessonsWithin([4, 4, 4, 4], 10)).toBe(3)
+    expect(lessonsWithin([4, 4], 5)).toBe(1)
+    expect(lessonsWithin([4, 4], 2)).toBe(1)
+    expect(lessonsWithin([4], 1)).toBe(0)
+    expect(lessonsWithin([5, 5, 5], 0)).toBe(0)
+    expect(lessonsWithin([], 10)).toBe(0)
   })
   it('lekcja w toku: różne słowa, bez powrotów już ocenionych, tylko z dziś', () => {
     const q = [qi('501', true, 'choice'), qi('501', true, 'build'), qi('502', true, 'intro'), qi('7', false, 'review'), qi('8', false, 'choice', true)]

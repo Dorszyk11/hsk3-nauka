@@ -137,6 +137,8 @@ export interface DayPlan {
   introduced: number
   /** Lekcje z nowymi słowami zostałe na dziś (bez lekcji w toku), policzone przez apkę według tematów. */
   newLessons?: number
+  /** Wielkości następnych lekcji z nowymi słowami (cała kolejka, bez limitu dnia): do liczenia lekcji następnego dnia. */
+  ahead?: number[]
 }
 
 /** Rodzaj karty w lekcji: kroki nowego słowa (poznanie, wybór z 4, kafelki) albo powtórka (fiszka / wpisywanie). */

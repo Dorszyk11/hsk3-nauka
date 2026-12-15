@@ -251,7 +251,12 @@ test('lekcja kończąca temat: „Dziś”, plan dla przypomnienia i ekran końc
     )
   await expect(page.locator('.goal-head .val')).toHaveText('Lekcja 1 z 3')
   await expect(page.locator('.goal-sub')).toContainText(`Następna: ${TOPIC1} · 4 nowe słowa`)
+  // linia tempa: słowa z zaplanowanych lekcji (4 + 4 + 4), nie sam limit 10
+  await expect(page.locator('.pace')).toContainText('dziś 12 nowych słów')
   await expect.poll(planLessons).toBe(3)
+  await page.goto('#/settings')
+  await expect(page.getByText('3 lekcje dziennie (po 3–5 słów)')).toBeVisible()
+  await page.goto('#/today')
   await page.getByRole('button', { name: 'Ucz się · lekcja 1' }).click()
   await expect(page.locator('.lesson-topic')).toHaveText(TOPIC1)
   const known: Known = new Map()

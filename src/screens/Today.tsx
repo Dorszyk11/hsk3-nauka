@@ -11,7 +11,7 @@ import {
   dueToday,
   lessonsDoneToday,
   lessonsLeftToday,
-  newLeft,
+  newPlanned,
   nextLessonPlan,
   nextTopic,
   now,
@@ -44,7 +44,7 @@ export function Today() {
   const s = settings.value
   const days = daysToExam(s, t)
   const due = dueToday.value
-  const fresh = newLeft.value
+  const fresh = newPlanned.value
   const studied = studiedDays(logs.value)
   const streak = streakDays(studied, t)
   const tri = triageLeft.value.length

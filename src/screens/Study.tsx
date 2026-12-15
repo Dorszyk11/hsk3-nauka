@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { WORD_BY_ID, WORDS } from '../lib/data'
 import { makeCtx, practiceItems, varyStep } from '../lib/drills'
 import { go } from '../lib/router'
-import { buildQueue, freshenQueue, lessonUnits, relearnStep, scheduleStep, type QItem } from '../lib/session'
+import { buildQueue, freshenQueue, lessonUnits, relearnStep, reviewRating, scheduleStep, type QItem } from '../lib/session'
 import { gradeRating } from '../lib/learn'
 import { intervalLabel, preview, RATINGS, type Rating } from '../lib/srs'
 import { cards, finishLesson, lesson, saveLesson, settings } from '../lib/store'
@@ -154,7 +154,7 @@ function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
       let u: Undo | undefined
       let stats = st.stats
       if (!item.rated) {
-        u = rateCard(item.key, ok ? (hinted ? 2 : 3) : 1).undo
+        u = rateCard(item.key, reviewRating(item.step, ok, hinted)).undo
         stats = { ...stats, reviews: stats.reviews + 1, ok: stats.ok + (ok ? 1 : 0) }
       }
       if (!ok) return commit({ ...st, stats, queue: scheduleStep(rest, { ...cur, rated: true }, item.step) }, u)

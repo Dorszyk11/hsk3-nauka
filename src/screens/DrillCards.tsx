@@ -77,7 +77,8 @@ export function PinyinCard({ word, practice = false, onDone }: { word: Word; pra
           <Tags word={word} isNew={false} practice={practice} task="jak to się czyta?" />
           <div class="front-main">
             <Tianzige text={word.h} size={size(word.h)} />
-            {pick !== null && <div class="drill-meaning">{tr(word)}</div>}
+            {/* znaczenie od razu: rozstrzyga znaki o kilku wymowach (好 hǎo „dobry” / hào w 爱好) */}
+            <div class="drill-meaning">{tr(word)}</div>
           </div>
         </div>
       </div>

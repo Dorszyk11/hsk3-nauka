@@ -71,6 +71,16 @@ export function scheduleStep(rest: QItem[], item: QItem, step: Step, gap = STEP_
   return next
 }
 
+/**
+ * Ocena FSRS powtórki zrobionej jako zadanie (pierwsza odpowiedź): dobrze = Dobrze, z podpowiedzią = Trudne.
+ * Źle przy zadaniu o samym słowie = Nie wiem; przy „ułóż zdanie” i „co znaczy to zdanie” = Trudne, bo pomyłka
+ * może dotyczyć szyku albo innych słów zdania, a nie zapomnianego słowa.
+ */
+export function reviewRating(step: Step, ok: boolean, hinted: boolean): 1 | 2 | 3 {
+  if (ok) return hinted ? 2 : 3
+  return step === 'order' || step === 'meaning' ? 2 : 1
+}
+
 /** Powrót po złej odpowiedzi na powtórkę: wybór z 4 (汉字 → znaczenie), w drugą stronę kafelki, w trybie geniusz wpisywanie. */
 export function relearnStep(item: QItem, genius: boolean): Step {
   return genius || item.dir === 'p' ? 'build' : 'choice'

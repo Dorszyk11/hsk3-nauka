@@ -151,6 +151,8 @@ test('dobra odpowiedź przechodzi sama; cofnięcie wraca do zadania; zła kolejn
   const errors = await start(page)
   const c = card(page)
   await expect(c).toHaveAttribute('data-step', 'pinyin')
+  // znaczenie widać od razu: rozstrzyga znaki o kilku wymowach (好 hǎo / hào)
+  await expect(c.locator('.drill-meaning')).toHaveText(word(17).pl)
   await page.getByRole('group', { name: 'Jak to się czyta?' }).getByRole('button', { name: word(17).p, exact: true }).click()
   await expect(c).toHaveAttribute('data-step', 'gap')
   expect(await lessonUnits(page)).toBe(1)

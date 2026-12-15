@@ -1,8 +1,9 @@
 import { LESSON_NEW, plural } from '../lib/core'
+import { MIN_LESSON } from '../lib/plan'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { go } from '../lib/router'
 import { persist, reports, resetAll, settings } from '../lib/store'
-import { perDayNew, queueNew, syncPlan } from '../lib/actions'
+import { lessonsPerDayPlan, perDayNew, queueNew, syncPlan } from '../lib/actions'
 import { exportBackup, importBackup } from '../lib/backup'
 import { currentSubscription, isStandalone, pushSupported, subscribe, subscriptionCode, unsubscribe } from '../lib/push'
 import { canSpeak, speak } from '../lib/tts'
@@ -101,7 +102,7 @@ export function Settings() {
             Nowe słowa dziennie
             <div class="sub">
               {s.newMode === 'auto' && s.examDate ? `Teraz ${perDayNew.value}/dzień · ` : ''}
-              {lessonsPerDay(perDayNew.value)} · zostało {queueNew.value.length} do poznania
+              {lessonsPerDay(lessonsPerDayPlan.value)} · zostało {queueNew.value.length} do poznania
             </div>
           </div>
           {s.newMode === 'auto' && s.examDate ? (
@@ -381,8 +382,7 @@ export function Settings() {
   )
 }
 
-/** „2 lekcje po 5 słów” przy 10 nowych słowach dziennie. */
-function lessonsPerDay(perDay: number): string {
-  const n = Math.ceil(perDay / LESSON_NEW)
-  return n === 0 ? 'bez nowych słów' : `${n} ${plural(n, 'lekcja', 'lekcje', 'lekcji')} po ${LESSON_NEW} słów`
+/** „3 lekcje dziennie (po 3–5 słów)” przy 10 nowych słowach dziennie (tematy dzielone po równo). */
+function lessonsPerDay(n: number): string {
+  return n === 0 ? 'bez nowych słów' : `${n} ${plural(n, 'lekcja', 'lekcje', 'lekcji')} dziennie (po ${MIN_LESSON}–${LESSON_NEW} słów)`
 }

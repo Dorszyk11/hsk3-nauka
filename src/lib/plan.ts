@@ -1,4 +1,4 @@
-import { daysBetween } from './core'
+import { daysBetween, lessonsWithin } from './core'
 import type { CardRec, Settings, Word } from './types'
 
 const TIER_ORDER: Record<string, number> = { A: 0, B: 1, C: 2, S: 3 }
@@ -49,18 +49,15 @@ export function newQueue(
 export const MIN_LESSON = 3
 
 /**
- * Nowe słowa podzielone na lekcje. Kolejne słowa tej samej grupy (temat albo „ucz teraz”) dzielone po równo
- * na lekcje do `size` słów (12 słów → 4 + 4 + 4, nie 5 + 5 + 2). Grupa krótsza niż 3 słowa łączy się z następną
- * (inaczej np. bez przeglądu HSK 1–2 temat ma 1 słowo z HSK 3 i lekcja miałaby jedno słowo).
- * Dzienny limit `limit`: lekcja wchodzi, gdy przekracza go najwyżej o 2 słowa (10 dziennie → 10–12, 5 → 4–5),
- * zamiast ucinać lekcję w pół tematu.
+ * Kolejka nowych słów podzielona na lekcje, bez dziennego limitu. Kolejne słowa tej samej grupy (temat albo
+ * „ucz teraz”) dzielone po równo na lekcje do `size` słów (12 słów → 4 + 4 + 4, nie 5 + 5 + 2). Grupa krótsza niż
+ * 3 słowa łączy się z następną (inaczej np. bez przeglądu HSK 1–2 temat ma 1 słowo z HSK 3 i lekcja miałaby jedno
+ * słowo). Kończy po grupie, w której łącznie jest co najmniej `words` słów.
  */
-export function lessonGroups(queue: number[], limit: number, groupOf: (id: number) => string, size = 5): number[][] {
+export function splitLessons(queue: number[], groupOf: (id: number) => string, size = 5, words = Infinity): number[][] {
   const out: number[][] = []
-  let used = 0
   let i = 0
-  const fits = (n: number) => used < limit && n <= limit - used + 2
-  while (i < queue.length && used < limit) {
+  while (i < queue.length && i < words) {
     let j = i
     // jedna grupa, a gdy ma mniej niż 3 słowa, także następne
     while (j < queue.length && j - i < MIN_LESSON) {
@@ -73,14 +70,22 @@ export function lessonGroups(queue: number[], limit: number, groupOf: (id: numbe
     let at = 0
     for (let c = 0; c < k; c++) {
       const n = base + (c < run.length % k ? 1 : 0)
-      if (!fits(n)) return out
       out.push(run.slice(at, at + n))
       at += n
-      used += n
     }
     i = j
   }
   return out
+}
+
+/**
+ * Nowe słowa na dziś podzielone na lekcje (`splitLessons`). Dzienny limit `limit`: lekcja wchodzi, gdy przekracza
+ * go najwyżej o 2 słowa (`lessonsWithin`), zamiast ucinać lekcję w pół tematu.
+ */
+export function lessonGroups(queue: number[], limit: number, groupOf: (id: number) => string, size = 5): number[][] {
+  if (limit <= 0) return []
+  const groups = splitLessons(queue, groupOf, size, limit + 2)
+  return groups.slice(0, lessonsWithin(groups.map((g) => g.length), limit))
 }
 
 /** Temat lekcji: grupa większości jej słów (przy remisie pierwsza). */

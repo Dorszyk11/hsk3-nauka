@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { cards, finishLesson, hooks, isSnapshot, lesson, lessonsDone, loadAll, logs, persist, prio, restore, saveLesson, settings, snapshot, triage } from '../../src/lib/store'
+import { cards, finishLesson, hooks, isSnapshot, lesson, lessonsDone, loadAll, logs, persist, prio, readPlan, restore, saveLesson, settings, snapshot, triage } from '../../src/lib/store'
 import type { SavedLesson } from '../../src/lib/types'
-import { DAY_MS, endOfStudyDay } from '../../src/lib/core'
-import { currentLesson, groupOf, lessonsDoneToday, lessonsLeftToday, nextTopic, now, rateCard, triageMark, undoRate, undoTriage, upcoming } from '../../src/lib/actions'
+import { DAY_MS, endOfStudyDay, newLessonsFromPlan } from '../../src/lib/core'
+import { currentLesson, groupOf, lessonsDoneToday, lessonsLeftToday, lessonsPerDayPlan, newPlanned, nextTopic, now, rateCard, syncPlan, today, triageMark, undoRate, undoTriage, upcoming } from '../../src/lib/actions'
 import { TOPICS } from '../../src/lib/topics'
 import { WORDS } from '../../src/lib/data'
 import type { CardRec } from '../../src/lib/types'
@@ -146,6 +146,61 @@ describe('lekcje według tematów', () => {
     expect(upcoming.value[0]).toEqual(picks)
     expect(nextTopic.value).toBe('Wybrane słowa')
 
+    cards.value = before.cards
+    triage.value = before.triage
+    settings.value = before.settings
+    prio.value = before.prio
+    lesson.value = before.lesson
+  })
+})
+
+describe('plan dnia dla przypomnienia i ekranu „Dziś”', () => {
+  it('z wczorajszego planu service worker liczy tyle lekcji, ile apka następnego dnia; plan odświeża się sam', async () => {
+    await loadAll()
+    const t0 = new Date('2026-12-15T12:00:00').getTime()
+    now.value = t0
+    const before = { cards: cards.value, triage: triage.value, settings: settings.value, prio: prio.value, lesson: lesson.value }
+    const later: CardRec = { due: t0 + 30 * 86_400_000, stability: 30, difficulty: 5, scheduled_days: 30, learning_steps: 0, reps: 3, lapses: 0, state: 2, last_review: t0 - 86_400_000 }
+    const first = TOPICS[0]
+    triage.value = Object.fromEntries(WORDS.filter((w) => w.l < 3).map((w) => [w.id, 'u' as const]))
+    settings.value = { ...settings.value, newMode: 'manual', newPerDay: 10, genius: false }
+    prio.value = []
+    lesson.value = null
+    cards.value = Object.fromEntries(first.words.slice(0, 8).map((id) => [String(id), later]))
+    const tick = () => new Promise((r) => setTimeout(r, 30))
+
+    // „Dziś” pokazuje słowa z zaplanowanych lekcji (4 + 4 + 4), nie sam limit 10; ustawienia: 3 lekcje dziennie
+    expect(upcoming.value.map((g) => g.length)).toEqual([4, 4, 4])
+    expect(newPlanned.value).toBe(12)
+    expect(lessonsPerDayPlan.value).toBe(3)
+
+    syncPlan()
+    await tick()
+    const yesterday = await readPlan()
+    now.value = t0 + DAY_MS
+    expect(today.value).toBe('2026-12-16')
+    expect(newLessonsFromPlan(yesterday, today.value)).toBe(upcoming.value.length)
+
+    // zmiana kart (np. z chmury) bez akcji w apce: plan zapisuje się sam
+    cards.value = Object.fromEntries(first.words.map((id) => [String(id), later]))
+    await tick()
+    const fresh = await readPlan()
+    expect(fresh?.day).toBe('2026-12-16')
+    expect(fresh?.newLessons).toBe(upcoming.value.length)
+    expect(fresh?.ahead?.slice(0, upcoming.value.length)).toEqual(upcoming.value.map((g) => g.length))
+
+    // lekcja w toku: jej nowe słowa liczą się w „dziś N nowych słów”
+    lesson.value = {
+      day: '2026-12-16',
+      queue: TOPICS[1].words.slice(0, 2).map((id) => ({ key: String(id), wordId: id, dir: 'r' as const, isNew: true, step: 'intro' as const, miss: 0 })),
+      goal: 6,
+      units: 0,
+      stats: { reviews: 0, fresh: 0, ok: 0 },
+      learned: [],
+    }
+    expect(newPlanned.value).toBe(2 + upcoming.value.flat().length)
+
+    now.value = t0
     cards.value = before.cards
     triage.value = before.triage
     settings.value = before.settings

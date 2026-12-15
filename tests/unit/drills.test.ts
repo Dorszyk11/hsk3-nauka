@@ -34,6 +34,14 @@ describe('wybierz pinyin', () => {
   })
 })
 
+describe('wybierz pinyin: bez zadania, gdy zapis jest niejednoznaczny', () => {
+  it('słowa z 一 / 不 (zmiana tonu) i hasła z dwiema wymowami dostają inne zadanie', () => {
+    const by = (h: string) => WORDS.find((w) => w.h === h)!
+    for (const h of ['一点儿', '不客气', '一起', '谁', '一', '不']) expect(pinyinOptions(by(h), WORDS, seeded(1)), h).toBeNull()
+    expect(pinyinOptions(by('茶'), WORDS, seeded(1))).not.toBeNull()
+  })
+})
+
 describe('zdania', () => {
   it('zdanie zrozumiałe: każde słowo to cel, słowo poznane albo HSK 1–2', () => {
     const w = WORDS.find((x) => x.l === 3 && x.ex && !understandable(x, none))!

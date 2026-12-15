@@ -36,8 +36,13 @@ export function toneVariants(p: string): string[] {
     .filter((x) => (seen.has(x) ? false : (seen.add(x), true)))
 }
 
-/** Wybierz pinyin: poprawny i 3 zapisy z innymi tonami (żaden nie jest wymową innego hasła z tym znakiem). */
+/**
+ * Wybierz pinyin: poprawny i 3 zapisy z innymi tonami (żaden nie jest wymową innego hasła z tym znakiem).
+ * Bez zadania (null), gdy zapis jest niejednoznaczny: 一 i 不 zmieniają ton zależnie od sąsiada (yìdiǎnr, ale yī),
+ * a hasło z dwiema wymowami (谁 shéi/shuí) nie ma jednej poprawnej.
+ */
 export function pinyinOptions(w: Word, all: Word[], rnd: Rng): string[] | null {
+  if (/[一不]/.test(w.h) || w.p.includes('/')) return null
   const banned = new Set(all.filter((x) => x.h === w.h && x.id !== w.id).map((x) => x.p.normalize('NFC')))
   const vs = toneVariants(w.p).filter((v) => !banned.has(v))
   if (vs.length < 3) return null

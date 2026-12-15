@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { lessonGroups, lessonTopic, newQueue, perDay, triageQueue } from '../../src/lib/plan'
-import { buildQueue, freshenQueue, isYoung, lessonUnits, relearnStep, reviewStep, scheduleStep, type QItem } from '../../src/lib/session'
+import { buildQueue, freshenQueue, isYoung, lessonUnits, relearnStep, reviewRating, reviewStep, scheduleStep, type QItem } from '../../src/lib/session'
 import { dueTodayCount, endOfStudyDay, lessonPending } from '../../src/lib/core'
 import { DEFAULT_SETTINGS } from '../../src/lib/store'
 import type { CardRec, Word } from '../../src/lib/types'
@@ -209,3 +209,13 @@ describe('lekcja z różnymi zadaniami', () => {
   })
 })
 
+describe('ocena powtórki jako zadania', () => {
+  it('dobrze = Dobrze, z podpowiedzią = Trudne; źle przy zadaniu o słowie = Nie wiem, przy zdaniu = Trudne', () => {
+    expect(reviewRating('choice', true, false)).toBe(3)
+    expect(reviewRating('build', true, true)).toBe(2)
+    for (const step of ['choice', 'build', 'pinyin', 'gap'] as const) expect(reviewRating(step, false, false)).toBe(1)
+    // ułóż zdanie / co znaczy to zdanie: pomyłka może dotyczyć szyku albo innych słów, nie samego słowa
+    expect(reviewRating('order', false, false)).toBe(2)
+    expect(reviewRating('meaning', false, false)).toBe(2)
+  })
+})
