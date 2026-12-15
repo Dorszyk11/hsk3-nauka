@@ -140,7 +140,12 @@ export interface DayPlan {
 }
 
 /** Rodzaj karty w lekcji: kroki nowego słowa (poznanie, wybór z 4, kafelki) albo powtórka (fiszka / wpisywanie). */
-export type Step = 'intro' | 'choice' | 'build' | 'review'
+/**
+ * Zadanie w lekcji. Nowe słowo: intro → choice → build. Powtórka: review (fiszka / wpisywanie), choice, build albo
+ * pinyin (wybierz pinyin), gap (uzupełnij zdanie), order (ułóż zdanie), meaning (co znaczy to zdanie).
+ * Zadanie utrwalające: pairs (dopasuj pary) i te same zadania ze zdaniem.
+ */
+export type Step = 'intro' | 'choice' | 'build' | 'review' | 'pinyin' | 'gap' | 'order' | 'meaning' | 'pairs'
 
 /** Pozycja kolejki lekcji. */
 export interface QItem {
@@ -156,6 +161,10 @@ export interface QItem {
   hinted?: boolean
   /** Powtórka już oceniona w FSRS: wraca po złej odpowiedzi, aż będzie dobra, bez ponownej oceny. */
   rated?: boolean
+  /** Zadanie utrwalające ze słowem z wcześniej: bez oceny FSRS, klucz zaczyna się od „x”. */
+  practice?: boolean
+  /** Słowa zadania „dopasuj pary”. */
+  ids?: number[]
 }
 
 export interface LessonStats {
