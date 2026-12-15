@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { WORD_BY_ID, WORDS } from '../lib/data'
 import { makeCtx, practiceItems, varyStep } from '../lib/drills'
 import { go } from '../lib/router'
-import { buildQueue, freshenQueue, lessonUnits, relearnStep, reviewRating, scheduleStep, type QItem } from '../lib/session'
+import { buildQueue, dropUnknown, freshenQueue, lessonUnits, relearnStep, reviewRating, scheduleStep, type QItem } from '../lib/session'
 import { gradeRating } from '../lib/learn'
 import { intervalLabel, preview, RATINGS, type Rating } from '../lib/srs'
 import { cards, finishLesson, lesson, saveLesson, settings } from '../lib/store'
@@ -27,12 +27,14 @@ let seq = 0
  * Lekcja z dzisiaj, która jeszcze trwa (wraca do tej samej karty), albo nowa: do 5 nowych słów z jednego tematu
  * i do 6 powtórek, same powtórki do 15. Dodatkowa lekcja: następna porcja tematu ponad plan, bez powtórek.
  */
+const known = (id: number) => WORD_BY_ID.has(id)
+
 function startLesson(extra: boolean): { id: number; lesson: SavedLesson } {
   const now = Date.now()
   const day = dayKey(now)
   const saved = lesson.value
   if (saved && saved.day === day && saved.queue.length) {
-    const queue = freshenQueue(saved.queue, cards.value, now)
+    const queue = dropUnknown(freshenQueue(saved.queue, cards.value, now), known)
     if (queue.length) {
       const l = { ...saved, queue }
       void saveLesson(l)
@@ -42,13 +44,14 @@ function startLesson(extra: boolean): { id: number; lesson: SavedLesson } {
   const genius = settings.value.genius
   const fresh = lessonGroups(queueNew.value, extra ? LESSON_NEW : newLeft.value, groupOf)[0] ?? []
   const topic = fresh.length ? lessonTopic(fresh, groupOf) : undefined
-  const all = cards.value
+  // tylko karty słów z listy (karta usuniętego słowa nie może wywrócić lekcji)
+  const all = Object.fromEntries(Object.entries(cards.value).filter(([k]) => known(parseInt(k, 10))))
   const ctx = makeCtx(WORDS, (id) => !!all[String(id)])
   const vary = (q: QItem) => varyStep(q, WORD_BY_ID.get(q.wordId)!, ctx, Math.random, genius)
   const base = buildQueue(extra ? {} : all, fresh, now, { genius, maxReviews: fresh.length ? LESSON_REVIEWS : REVIEW_LESSON, vary })
   const inLesson = new Set(base.map((q) => q.wordId))
   const extraItems = genius ? [] : practiceItems(practicePool(topic, inLesson), ctx, practiceCount(fresh.length), Math.random)
-  const queue = [...base, ...extraItems]
+  const queue = dropUnknown([...base, ...extraItems], known)
   const l: SavedLesson = { day, queue, goal: lessonUnits(queue), units: 0, stats: { reviews: 0, fresh: 0, ok: 0 }, learned: [] }
   if (topic) l.topic = topic
   void saveLesson(queue.length ? l : null)

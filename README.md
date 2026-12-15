@@ -20,7 +20,8 @@ zadania jak na egzaminie (czytanie i pisanie), gramatykę, wykresy postępów i 
   ekrany: `src/screens/StudySteps.tsx`.
 - **Krótkie lekcje tematyczne z celem na dziś:** nowe słowa idą tematami (48 tematów, np. „Powitania
   i grzeczności”, „Jedzenie”, „Szkoła”), w każdym najpierw słowa z HSK 1–2, potem z HSK 3. Temat dzieli się po równo
-  na lekcje do 5 słów (12 słów → 4 + 4 + 4), krótsza końcówka tematu łączy się z następnym. Lekcja to do 5 nowych
+  na lekcje do 5 słów (12 słów → 4 + 4 + 4), krótsza końcówka tematu łączy się z następnym. Słowa „ucz teraz”
+  z listy słów to osobna lekcja „Wybrane słowa” przed tematami. Lekcja to do 5 nowych
   słów, do 6 powtórek (same powtórki: do 15) i 2–4 zadania utrwalające ze słowami z wcześniej, około 3 minut.
   „Dziś” pokazuje cel w lekcjach, temat następnej lekcji i postęp, w lekcji jest pasek, który tylko rośnie.
   Zła odpowiedź wraca, aż będzie dobra; fiszka z „Nie wiem” wraca jako wybór z 4. Lekcja zapisuje się po każdej

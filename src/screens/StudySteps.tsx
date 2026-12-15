@@ -151,7 +151,7 @@ export function IntroCard({ word, onNext, onReport }: { word: Word; onNext: () =
 /* ——— Krok 2: wybór z 4 ——— */
 
 /** `fresh`: krok nowego słowa (znacznik „nowe”); inaczej powtórka w lekcji. */
-export function ChoiceCard({ word, fresh = true, onDone }: { word: Word; fresh?: boolean; onDone: (ok: boolean) => void }) {
+export function ChoiceCard({ word, fresh = true, practice = false, onDone }: { word: Word; fresh?: boolean; practice?: boolean; onDone: (ok: boolean) => void }) {
   const lang = settings.value.lang
   const opts = useMemo(() => choiceOptions(word, WORDS, lang, Math.random), [word.id])
   const [showPy, setShowPy] = useState(settings.value.pinyinOpen || hasHomograph(word, WORDS))
@@ -172,7 +172,7 @@ export function ChoiceCard({ word, fresh = true, onDone }: { word: Word; fresh?:
     <>
       <div class="flash-wrap">
         <div class="step-card slide-in" data-step="choice" data-word-id={word.id}>
-          <Tags word={word} isNew={fresh} task="co to znaczy?" />
+          <Tags word={word} isNew={fresh} practice={practice} task="co to znaczy?" />
           <div class="front-main">
             <Tianzige text={word.h} size={[...word.h].length <= 1 ? 124 : [...word.h].length === 2 ? 104 : [...word.h].length === 3 ? 80 : 62} />
             <PinyinSlot text={word.p} show={showPy} onSet={setShowPy} />

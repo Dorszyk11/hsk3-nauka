@@ -45,6 +45,9 @@ export function newQueue(
   return out
 }
 
+/** Grupa słów „ucz teraz” (z listy słów): osobne lekcje „Wybrane słowa” przed tematami. */
+export const PRIO_GROUP = 'prio'
+
 /** Najmniej słów w lekcji z nowymi słowami: krótsze końcówki tematów łączą się z następnym tematem. */
 export const MIN_LESSON = 3
 
@@ -52,16 +55,17 @@ export const MIN_LESSON = 3
  * Kolejka nowych słów podzielona na lekcje, bez dziennego limitu. Kolejne słowa tej samej grupy (temat albo
  * „ucz teraz”) dzielone po równo na lekcje do `size` słów (12 słów → 4 + 4 + 4, nie 5 + 5 + 2). Grupa krótsza niż
  * 3 słowa łączy się z następną (inaczej np. bez przeglądu HSK 1–2 temat ma 1 słowo z HSK 3 i lekcja miałaby jedno
- * słowo). Kończy po grupie, w której łącznie jest co najmniej `words` słów.
+ * słowo); słowa „ucz teraz” to zawsze osobna lekcja, choćby z 1 słowem (dopełniają ją zadania utrwalające). Kończy po grupie, w której łącznie jest co najmniej `words` słów.
  */
 export function splitLessons(queue: number[], groupOf: (id: number) => string, size = 5, words = Infinity): number[][] {
   const out: number[][] = []
   let i = 0
   while (i < queue.length && i < words) {
     let j = i
-    // jedna grupa, a gdy ma mniej niż 3 słowa, także następne
+    // jedna grupa, a gdy ma mniej niż 3 słowa, także następne; „ucz teraz” zawsze osobno
     while (j < queue.length && j - i < MIN_LESSON) {
       const g = groupOf(queue[j])
+      if (j > i && (g === PRIO_GROUP || groupOf(queue[i]) === PRIO_GROUP)) break
       while (j < queue.length && groupOf(queue[j]) === g) j++
     }
     const run = queue.slice(i, j)

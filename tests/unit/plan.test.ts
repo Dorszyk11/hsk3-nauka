@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { lessonGroups, lessonTopic, newQueue, perDay, triageQueue } from '../../src/lib/plan'
-import { buildQueue, freshenQueue, isYoung, lessonUnits, relearnStep, reviewRating, reviewStep, scheduleStep, type QItem } from '../../src/lib/session'
+import { lessonGroups, lessonTopic, newQueue, perDay, PRIO_GROUP, triageQueue } from '../../src/lib/plan'
+import { buildQueue, dropUnknown, freshenQueue, isYoung, lessonUnits, relearnStep, reviewRating, reviewStep, scheduleStep, type QItem } from '../../src/lib/session'
 import { dueTodayCount, endOfStudyDay, lessonPending } from '../../src/lib/core'
 import { DEFAULT_SETTINGS } from '../../src/lib/store'
 import type { CardRec, Word } from '../../src/lib/types'
@@ -217,5 +217,26 @@ describe('ocena powtórki jako zadania', () => {
     // ułóż zdanie / co znaczy to zdanie: pomyłka może dotyczyć szyku albo innych słów, nie samego słowa
     expect(reviewRating('order', false, false)).toBe(2)
     expect(reviewRating('meaning', false, false)).toBe(2)
+  })
+})
+
+describe('słowa „ucz teraz”', () => {
+  it('osobna lekcja „Wybrane słowa”, nawet z 1–2 słowami: nie łączą się z tematem', () => {
+    const g = (id: number) => (id < 10 ? PRIO_GROUP : 'temat')
+    expect(lessonGroups([1, 20, 21, 22, 23], 10, g)).toEqual([[1], [20, 21, 22, 23]])
+    expect(lessonGroups([1, 2, 20, 21, 22, 23], 10, g)).toEqual([[1, 2], [20, 21, 22, 23]])
+    // krótki temat dalej łączy się z następnym
+    const t = (id: number) => (id < 10 ? PRIO_GROUP : id < 30 ? 'a' : 'b')
+    expect(lessonGroups([1, 20, 30, 31, 32], 10, t)).toEqual([[1], [20, 30, 31, 32]])
+  })
+})
+
+describe('lekcja bez słów spoza listy', () => {
+  it('pomija zadania ze słowem, którego nie ma w danych, i pary z mniej niż 2 znanymi słowami', () => {
+    const has = (id: number) => id < 1000
+    const q = (wordId: number, extra: Partial<QItem> = {}): QItem => ({ key: String(wordId), wordId, dir: 'r', isNew: false, step: 'review', miss: 0, ...extra })
+    const queue = [q(5), q(99999), q(6, { step: 'pairs', practice: true, key: 'x0:6', ids: [6, 99998, 99999] }), q(7, { step: 'pairs', practice: true, key: 'x1:7', ids: [7, 8, 99999] })]
+    expect(dropUnknown(queue, has).map((x) => x.key)).toEqual(['5', 'x1:7'])
+    expect(dropUnknown(queue, has)[1].ids).toEqual([7, 8])
   })
 })

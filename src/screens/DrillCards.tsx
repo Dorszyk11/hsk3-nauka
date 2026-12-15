@@ -69,7 +69,7 @@ export function PinyinCard({ word, practice = false, onDone }: { word: Word; pra
     if (pick !== null) sayWord(word)
   }, [pick])
   useAutoNext(ok, done)
-  if (!opts) return <ChoiceCard word={word} fresh={false} onDone={onDone} />
+  if (!opts) return <ChoiceCard word={word} fresh={false} practice={practice} onDone={onDone} />
   return (
     <>
       <div class="flash-wrap">
@@ -116,7 +116,7 @@ export function GapCard({ word, practice = false, onDone }: { word: Word; practi
     saySentence(word)
   }, [pick])
   useAutoNext(ok, done, 1100)
-  if (!word.ex || !word.ex.t.includes(word.h)) return <ChoiceCard word={word} fresh={false} onDone={onDone} />
+  if (!word.ex || !word.ex.t.includes(word.h)) return <ChoiceCard word={word} fresh={false} practice={practice} onDone={onDone} />
   const { before, after } = splitAt(word.ex, word.h)
   return (
     <>
@@ -166,7 +166,7 @@ export function OrderCard({ word, practice = false, onDone }: { word: Word; prac
   const [checked, setChecked] = useState<boolean | null>(null)
   const [showPy, setShowPy] = useState(false)
   const done = useOnce(onDone)
-  if (!item) return <ChoiceCard word={word} fresh={false} onDone={onDone} />
+  if (!item) return <ChoiceCard word={word} fresh={false} practice={practice} onDone={onDone} />
   const tile = (id: number) => item.tiles.find((t) => t.id === id)!
   const toks = picked.map((id) => tile(id).tok)
   const allPlaced = picked.length === item.tiles.length
@@ -249,7 +249,7 @@ export function MeaningCard({ word, practice = false, onDone }: { word: Word; pr
   const ok = pick === null ? null : opts[pick].id === word.id
   useEffect(() => saySentence(word), [word.id])
   useAutoNext(ok, done, 1000)
-  if (!word.ex) return <ChoiceCard word={word} fresh={false} onDone={onDone} />
+  if (!word.ex) return <ChoiceCard word={word} fresh={false} practice={practice} onDone={onDone} />
   return (
     <>
       <div class="flash-wrap">
@@ -311,8 +311,9 @@ export function PairsCard({ ids, onDone }: { ids: number[]; onDone: Done }) {
     return () => clearTimeout(t)
   }, [selL, selR])
 
-  const all = words.length > 0 && matched.length === words.length
-  useAutoNext(all ? true : null, done, 500)
+  // wszystkie pary dopasowane albo nie ma czego dopasować (słowa spoza listy): dalej
+  const all = matched.length === words.length
+  useAutoNext(all ? true : null, done, words.length ? 500 : 0)
 
   const cls = (id: number, side: 'l' | 'r') => {
     if (matched.includes(id)) return 'done'

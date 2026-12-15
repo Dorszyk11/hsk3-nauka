@@ -222,3 +222,28 @@ test('prawdziwa lekcja: temat, powtórki jako różne zadania i utrwalenie słó
   expect(steps.filter((s) => s === 'intro')).toHaveLength(4)
   expect(errors).toEqual([])
 })
+
+test('drobiazgi: zadanie zastępcze ma znacznik „utrwalenie”; słowa spoza listy nie psują lekcji', async ({ page }) => {
+  const errors = await open(page)
+  // 一起: bez zadania pinyin (zmiana tonu 一), więc wybór z 4; pary z nieistniejącymi słowami znikają; karta 99999 też
+  await seed(page, {
+    settings: { lang: 'pl', autoSpeak: false, newMode: 'manual', newPerDay: 0 },
+    cards: { '99999': dueCard() },
+    lesson: { ...LESSON(), queue: [item(0, 2, 'pairs', { ids: [99998, 99999] }), item(1, 473, 'pinyin'), item(2, 17, 'pinyin')], goal: 3 },
+  })
+  await page.goto('#/study')
+  const c = card(page)
+  await expect(c).toHaveAttribute('data-step', 'choice')
+  await expect(c).toHaveAttribute('data-word-id', '473')
+  await expect(c.locator('.tag', { hasText: 'utrwalenie' })).toBeVisible()
+  await expect(c.locator('.tag', { hasText: 'powtórka' })).toHaveCount(0)
+  const known: Known = new Map()
+  await playStep(page, known)
+  await playStep(page, known)
+  await expect(page.getByRole('heading', { name: /zrobiona$/ })).toBeVisible()
+  // nowa lekcja z samą kartą spoza listy: nic do zrobienia, bez błędu
+  await page.goto('#/today')
+  await page.goto('#/study')
+  await expect(page.locator('main').first()).toBeVisible()
+  expect(errors).toEqual([])
+})

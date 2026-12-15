@@ -87,6 +87,24 @@ export function relearnStep(item: QItem, genius: boolean): Step {
 }
 
 /**
+ * Lekcja tylko ze słowami z danych (np. karta słowa usuniętego z listy albo uszkodzony zapis): pomija takie zadania,
+ * a w parach zostawia znane słowa; pary z mniej niż 2 słowami znikają.
+ */
+export function dropUnknown(queue: QItem[], has: (id: number) => boolean): QItem[] {
+  const out: QItem[] = []
+  for (const q of queue) {
+    if (!has(q.wordId)) continue
+    if (!q.ids) {
+      out.push(q)
+      continue
+    }
+    const ids = q.ids.filter(has)
+    if (ids.length >= 2) out.push(ids.length === q.ids.length ? q : { ...q, ids })
+  }
+  return out
+}
+
+/**
  * Wznowiona lekcja: pomija pozycje nieaktualne od zapisu (np. zmienione na innym urządzeniu): nowe słowo, które ma
  * już kartę, i powtórkę bez oceny, której nie ma już na dziś. Powroty po ocenie i zadania utrwalające zostają.
  */
