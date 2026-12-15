@@ -10,8 +10,8 @@ export function isL12(w: Word): boolean {
 /**
  * Kolejka nowych słów:
  * 1) słowa, które ktoś kazał uczyć „teraz” (z listy słów),
- * 2) słowa z HSK 1–2 oznaczone w przeglądzie jako „nie znam”,
- * 3) HSK 3: najpierw grupa A, potem B, potem C, w oficjalnej kolejności.
+ * 2) z kolejnością tematów (`order`): słowa tematów po kolei, potem słowa spoza tematów;
+ *    bez niej: HSK 1–2 oznaczone w przeglądzie jako „nie znam”, potem HSK 3 grupami A → B → C.
  * Nieprzejrzane słowa z HSK 1–2 nie wchodzą do kolejki: trafiają do nauki przez szybki przegląd.
  */
 export function newQueue(
@@ -19,6 +19,7 @@ export function newQueue(
   cards: Record<string, CardRec>,
   triage: Record<number, 'k' | 'u'>,
   prio: number[],
+  order?: number[],
 ): number[] {
   const byId = new Map(words.map((w) => [w.id, w]))
   const seen = new Set<number>()
@@ -29,9 +30,39 @@ export function newQueue(
     out.push(id)
   }
   for (const id of prio) if (byId.has(id)) push(id)
+  const eligible = (w: Word) => !isL12(w) || triage[w.id] === 'u'
+  if (order) {
+    for (const id of order) {
+      const w = byId.get(id)
+      if (w && eligible(w)) push(id)
+    }
+    for (const w of words) if (eligible(w)) push(w.id)
+    return out
+  }
   for (const w of words) if (isL12(w) && triage[w.id] === 'u') push(w.id)
   const l3 = words.filter((w) => w.l === 3).sort((a, b) => TIER_ORDER[a.t] - TIER_ORDER[b.t] || a.id - b.id)
   for (const w of l3) push(w.id)
+  return out
+}
+
+/**
+ * Nowe słowa podzielone na lekcje: kolejne słowa tej samej grupy (temat albo „ucz teraz”), do `size` w lekcji,
+ * razem najwyżej `limit` (dzienny limit nowych słów). Koniec tematu daje krótszą lekcję.
+ */
+export function lessonGroups(queue: number[], limit: number, groupOf: (id: number) => string, size = 5): number[][] {
+  const out: number[][] = []
+  let cur: number[] = []
+  let g = ''
+  for (const id of queue.slice(0, Math.max(0, limit))) {
+    const gi = groupOf(id)
+    if (cur.length && (gi !== g || cur.length >= size)) {
+      out.push(cur)
+      cur = []
+    }
+    g = gi
+    cur.push(id)
+  }
+  if (cur.length) out.push(cur)
   return out
 }
 

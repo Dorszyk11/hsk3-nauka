@@ -4,6 +4,7 @@ import { WORDS } from './data'
 import { newQueue, perDay, triageQueue } from './plan'
 import { setBadge } from './push'
 import { knownCard, review, type Rating } from './srs'
+import { TOPIC_ORDER } from './topics'
 import { cards, exlog, hooks, intro, lesson, lessonsDone, logs, persist, prio, reports, savePlan, settings, triage } from './store'
 import type { CardRec, LogRec } from './types'
 
@@ -19,7 +20,7 @@ if (typeof window !== 'undefined') {
 }
 
 export const today = computed(() => dayKey(now.value))
-export const queueNew = computed(() => newQueue(WORDS, cards.value, triage.value, prio.value))
+export const queueNew = computed(() => newQueue(WORDS, cards.value, triage.value, prio.value, TOPIC_ORDER))
 export const perDayNew = computed(() => perDay(settings.value, queueNew.value.length, today.value))
 export const introducedToday = computed(() => intro.value[today.value] ?? 0)
 export const newLeft = computed(() => Math.max(0, Math.min(queueNew.value.length, perDayNew.value - introducedToday.value)))

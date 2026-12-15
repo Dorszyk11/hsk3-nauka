@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { newQueue, perDay, triageQueue } from '../../src/lib/plan'
+import { lessonGroups, newQueue, perDay, triageQueue } from '../../src/lib/plan'
 import { buildQueue, freshenQueue, isYoung, lessonUnits, relearnStep, reviewStep, scheduleStep, type QItem } from '../../src/lib/session'
 import { dueTodayCount, endOfStudyDay } from '../../src/lib/core'
 import { DEFAULT_SETTINGS } from '../../src/lib/store'
@@ -19,6 +19,18 @@ describe('kolejka nowych słów', () => {
   it('pomija słowa z kartą i nieprzejrzane HSK 1–2', () => {
     const q = newQueue(WORDS, { '502': card(0) }, {}, [])
     expect(q).toEqual([504, 501, 503])
+  })
+  it('z kolejnością tematów: „ucz teraz”, potem słowa tematów po kolei, na końcu słowa spoza tematów', () => {
+    const q = newQueue(WORDS, { '504': card(0) }, { 1: 'u', 3: 'u' }, [503], [3, 502, 1, 504, 2, 503])
+    // 2: nieprzejrzane HSK 1–2, 504: ma kartę, 503: już z „ucz teraz”, 501: spoza tematów
+    expect(q).toEqual([503, 3, 502, 1, 501])
+  })
+  it('lekcje dzielą kolejkę na granicy tematu, do 5 słów i do dziennego limitu', () => {
+    const g = (id: number) => (id <= 3 ? 'a' : 'b')
+    expect(lessonGroups([1, 2, 3, 4, 5, 6, 7, 8, 9], 10, g)).toEqual([[1, 2, 3], [4, 5, 6, 7, 8], [9]])
+    expect(lessonGroups([1, 2, 3, 4, 5, 6, 7, 8, 9], 4, g)).toEqual([[1, 2, 3], [4]])
+    expect(lessonGroups([1, 2, 3], 0, g)).toEqual([])
+    expect(lessonGroups([4, 1, 5], 10, g)).toEqual([[4], [1], [5]])
   })
   it('przegląd HSK 1–2 pokazuje tylko nieprzejrzane bez karty', () => {
     expect(triageQueue(WORDS, { '3': card(0) }, { 1: 'k' }).map((x) => x.id)).toEqual([2])

@@ -13,6 +13,14 @@ export interface Example extends Seg {
   en: string
 }
 
+/** Temat lekcji (albo jego część). */
+export interface Topic {
+  id: string
+  pl: string
+  en: string
+  words: number[]
+}
+
 export interface Word {
   id: number
   h: string
