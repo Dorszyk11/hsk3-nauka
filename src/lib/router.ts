@@ -7,6 +7,10 @@ function current(): string {
 
 export const route = signal(current())
 
+/** Ekrany na całą wysokość, bez dolnego paska: lekcja, ćwiczenie, test próbny, logowanie. */
+const FULL = ['/study', '/triage', '/ex/', '/mock', '/grammar/', '/account']
+export const isFull = (r: string) => FULL.some((p) => r.startsWith(p))
+
 if (typeof window !== 'undefined') {
   window.addEventListener('hashchange', () => {
     route.value = current()

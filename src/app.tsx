@@ -1,6 +1,6 @@
 import { useEffect } from 'preact/hooks'
 import { effect } from '@preact/signals'
-import { route } from './lib/router'
+import { isFull, route } from './lib/router'
 import { loaded, settings } from './lib/store'
 import { TabBar } from './components/TabBar'
 import { Toast } from './components/bits'
@@ -26,15 +26,13 @@ function applyTheme(): void {
 effect(applyTheme)
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme)
 
-const FULL = ['/study', '/triage', '/ex/', '/mock', '/grammar/', '/account']
-
 export function App() {
   const r = route.value
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [r])
   if (!loaded.value) return null
-  const full = FULL.some((p) => r.startsWith(p))
+  const full = isFull(r)
   let screen
   if (r === '/study') screen = <Study />
   else if (r === '/study/extra') screen = <Study mode="extra" />

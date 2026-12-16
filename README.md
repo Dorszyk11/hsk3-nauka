@@ -43,6 +43,10 @@ zadania jak na egzaminie (czytanie i pisanie), gramatykę, wykresy postępów i 
   układanie zdań i test próbny na czas. Słuchania (30 z 70 zadań egzaminu) apka nie ćwiczy.
 - **Gramatyka:** 32 konstrukcje z przykładami i ćwiczeniem szyku oraz 20 kluczy znaków.
 
+## Aktualizacje
+Nowej wersji apka szuka przy starcie i przy każdym powrocie na ekran, a potem sama się przeładowuje; w trakcie lekcji,
+ćwiczenia albo testu czeka, aż z nich wyjdziesz (`src/lib/update.ts`).
+
 ## Rozwój
 ```bash
 npm install
