@@ -3,7 +3,7 @@ import { WORDS } from '../lib/data'
 import { toneless } from '../lib/exercises'
 import { intervalLabel, isMastered } from '../lib/srs'
 import { cards, triage } from '../lib/store'
-import { learnNow, newLeft, resetWord } from '../lib/actions'
+import { currentLesson, learnNow, lessonLeftToday, resetWord } from '../lib/actions'
 import { Ruby, Sheet, SpeakBtn, Tianzige, toast, tr } from '../components/bits'
 import { ISearch } from '../components/icons'
 import type { CardRec, Word } from '../lib/types'
@@ -206,9 +206,9 @@ function WordSheet({ w, onClose }: { w: Word; onClose: () => void }) {
             onClick={() => {
               learnNow(w.id)
               toast(
-                newLeft.value > 0
-                  ? 'Słowo będzie pierwsze w dzisiejszej nauce'
-                  : 'Dzisiejsze nowe słowa już były. To słowo będzie pierwsze w kolejce nowych',
+                lessonLeftToday.value > 0 && !currentLesson.value
+                  ? 'Słowo będzie pierwsze w dzisiejszej lekcji'
+                  : 'Słowo będzie pierwsze w następnej lekcji',
               )
               onClose()
             }}

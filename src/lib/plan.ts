@@ -1,4 +1,4 @@
-import { daysBetween, lessonsWithin } from './core'
+import { daysBetween, LESSON_NEW } from './core'
 import type { CardRec, Settings, Word } from './types'
 
 const TIER_ORDER: Record<string, number> = { A: 0, B: 1, C: 2, S: 3 }
@@ -52,15 +52,15 @@ export const PRIO_GROUP = 'prio'
 export const MIN_LESSON = 3
 
 /**
- * Kolejka nowych słów podzielona na lekcje, bez dziennego limitu. Kolejne słowa tej samej grupy (temat albo
+ * Kolejka nowych słów podzielona na lekcje. Kolejne słowa tej samej grupy (temat albo
  * „ucz teraz”) dzielone po równo na lekcje do `size` słów (12 słów → 4 + 4 + 4, nie 5 + 5 + 2). Grupa krótsza niż
  * 3 słowa łączy się z następną (inaczej np. bez przeglądu HSK 1–2 temat ma 1 słowo z HSK 3 i lekcja miałaby jedno
- * słowo); słowa „ucz teraz” to zawsze osobna lekcja, choćby z 1 słowem (dopełniają ją zadania utrwalające). Kończy po grupie, w której łącznie jest co najmniej `words` słów.
+ * słowo); słowa „ucz teraz” to zawsze osobna lekcja, choćby z 1 słowem (dopełniają ją zadania utrwalające).
  */
-export function splitLessons(queue: number[], groupOf: (id: number) => string, size = 5, words = Infinity): number[][] {
+export function splitLessons(queue: number[], groupOf: (id: number) => string, size = LESSON_NEW): number[][] {
   const out: number[][] = []
   let i = 0
-  while (i < queue.length && i < words) {
+  while (i < queue.length) {
     let j = i
     // jedna grupa, a gdy ma mniej niż 3 słowa, także następne; „ucz teraz” zawsze osobno
     while (j < queue.length && j - i < MIN_LESSON) {
@@ -82,16 +82,6 @@ export function splitLessons(queue: number[], groupOf: (id: number) => string, s
   return out
 }
 
-/**
- * Nowe słowa na dziś podzielone na lekcje (`splitLessons`). Dzienny limit `limit`: lekcja wchodzi, gdy przekracza
- * go najwyżej o 2 słowa (`lessonsWithin`), zamiast ucinać lekcję w pół tematu.
- */
-export function lessonGroups(queue: number[], limit: number, groupOf: (id: number) => string, size = 5): number[][] {
-  if (limit <= 0) return []
-  const groups = splitLessons(queue, groupOf, size, limit + 2)
-  return groups.slice(0, lessonsWithin(groups.map((g) => g.length), limit))
-}
-
 /** Temat lekcji: grupa większości jej słów (przy remisie pierwsza). */
 export function lessonTopic(ids: number[], groupOf: (id: number) => string): string | undefined {
   const count = new Map<string, number>()
@@ -104,20 +94,6 @@ export function lessonTopic(ids: number[], groupOf: (id: number) => string): str
 /** Słowa HSK 1–2 jeszcze nieprzejrzane (bez karty i bez decyzji). */
 export function triageQueue(words: Word[], cards: Record<string, CardRec>, triage: Record<number, 'k' | 'u'>): Word[] {
   return words.filter((w) => isL12(w) && triage[w.id] === undefined && !cards[String(w.id)])
-}
-
-export const MIN_PER_DAY = 5
-export const MAX_PER_DAY = 60
-/** Ostatnie dni przed egzaminem zostają na same powtórki. */
-export const REVIEW_BUFFER_DAYS = 5
-
-/** Ile nowych słów dziennie: ręcznie albo tak, żeby zdążyć przed egzaminem. */
-export function perDay(settings: Settings, remaining: number, today: string): number {
-  if (settings.newMode === 'manual' || !settings.examDate) return settings.newPerDay
-  const days = daysBetween(today, settings.examDate) - REVIEW_BUFFER_DAYS
-  if (days <= 0) return Math.min(remaining, MAX_PER_DAY)
-  const need = Math.ceil(remaining / days)
-  return Math.max(MIN_PER_DAY, Math.min(MAX_PER_DAY, need))
 }
 
 export function daysToExam(settings: Settings, today: string): number | null {

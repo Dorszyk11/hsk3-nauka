@@ -3,8 +3,8 @@ import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from
 import { NavigationRoute, registerRoute } from 'workbox-routing'
 import { clientsClaim } from 'workbox-core'
 import { createStore, get } from 'idb-keyval'
-import { dayKey, dueTodayCount, lessonPending, lessonsLeft, newLessonsFromPlan, reminderText, streakDays } from './lib/core'
-import type { CardRec, DayPlan, LogRec, SavedLesson, Settings } from './lib/types'
+import { dayKey, dueTodayCount, inProgress, lessonLeft, lostStreak, reminderText, streakDays, studiedDays } from './lib/core'
+import type { CardRec, DayPlan, ExLog, LogRec, SavedLesson, Settings } from './lib/types'
 
 declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<{ url: string; revision: string | null }> }
 
@@ -19,19 +19,22 @@ const db = createStore('hsk3-nauka', 'kv')
 async function summary(): Promise<{ title: string; body: string; count: number }> {
   const now = Date.now()
   const today = dayKey(now)
-  const [cards, plan, logs, settings, lesson] = await Promise.all([
+  const [cards, plan, logs, settings, lesson, lessonsDone, exlog] = await Promise.all([
     get<Record<string, CardRec>>('cards', db),
     get<DayPlan>('plan', db),
     get<LogRec[]>('logs', db),
     get<Settings>('settings', db),
     get<SavedLesson | null>('lesson', db),
+    get<{ day: string; n: number }>('lessonsDone', db),
+    get<ExLog[]>('exlog', db),
   ])
   const due = cards ? dueTodayCount(cards, now, { genius: !!settings?.genius }) : 0
-  const pending = lessonPending(lesson, today)
-  // to samo liczenie co na ekranie „Dziś”: plakietka = lekcje zostałe na dziś
-  const left = lessonsLeft(newLessonsFromPlan(plan, today), due, pending)
-  const s = logs ? streakDays(new Set(logs.map((l) => dayKey(l.t))), today) : 0
-  return { ...reminderText(left, !!pending, s), count: left }
+  const current = inProgress(lesson, today) ? lesson : null
+  const running = !!current && !current.rescue
+  // to samo liczenie co na ekranie „Dziś”; bez zapisanej liczby słów (starszy plan) zakładamy, że są nowe
+  const left = lessonLeft(lessonsDone?.day === today ? lessonsDone.n : 0, running, plan?.words ?? 1, due)
+  const days = studiedDays(logs ?? [], exlog ?? [], current)
+  return { ...reminderText(left, running, streakDays(days, today), lostStreak(days, today)), count: left }
 }
 
 self.addEventListener('push', (event) => {

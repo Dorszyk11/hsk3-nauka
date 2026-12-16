@@ -1,9 +1,8 @@
-import { LESSON_NEW, plural } from '../lib/core'
-import { MIN_LESSON } from '../lib/plan'
+import { LESSON_NEW, LESSON_REVIEWS } from '../lib/core'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { go } from '../lib/router'
 import { persist, reports, resetAll, settings } from '../lib/store'
-import { lessonsPerDayPlan, perDayNew, queueNew, syncPlan } from '../lib/actions'
+import { queueNew, syncPlan } from '../lib/actions'
 import { exportBackup, importBackup } from '../lib/backup'
 import { currentSubscription, isStandalone, pushSupported, subscribe, subscriptionCode, unsubscribe } from '../lib/push'
 import { canSpeak, speak } from '../lib/tts'
@@ -93,46 +92,18 @@ export function Settings() {
         <div class="setting">
           <label class="main" for="exam">
             Data egzaminu
-            <div class="sub">Apka rozłoży nowe słowa tak, żeby zdążyć</div>
+            <div class="sub">„Dziś” pokaże, ile dni zostało</div>
           </label>
           <input id="exam" type="date" value={s.examDate ?? ''} onChange={(e) => update({ examDate: (e.target as HTMLInputElement).value || null })} />
         </div>
         <div class="setting">
           <div class="main">
-            Nowe słowa dziennie
+            Jedna lekcja dziennie
             <div class="sub">
-              {s.newMode === 'auto' && s.examDate ? `Teraz ${perDayNew.value}/dzień · ` : ''}
-              {lessonsPerDay(lessonsPerDayPlan.value)} · zostało {queueNew.value.length} do poznania
+              Do {LESSON_NEW} nowych słów z jednego tematu i do {LESSON_REVIEWS} powtórek · zostało {queueNew.value.length} do poznania
             </div>
           </div>
-          {s.newMode === 'auto' && s.examDate ? (
-            <button class="text-btn" onClick={() => update({ newMode: 'manual', newPerDay: perDayNew.value })}>
-              Ustaw ręcznie
-            </button>
-          ) : (
-            <div class="stepper">
-              <button aria-label="Mniej" onClick={() => update({ newMode: 'manual', newPerDay: Math.max(0, s.newPerDay - 5) })}>
-                −
-              </button>
-              <span class="num">{s.newPerDay}</span>
-              <button aria-label="Więcej" onClick={() => update({ newMode: 'manual', newPerDay: Math.min(100, s.newPerDay + 5) })}>
-                +
-              </button>
-            </div>
-          )}
         </div>
-        {s.newMode === 'manual' && s.examDate && (
-          <div class="setting">
-            <div class="main">
-              <div class="sub" style={{ fontSize: '14px' }}>
-                Wróć do tempa liczonego z daty egzaminu
-              </div>
-            </div>
-            <button class="text-btn" onClick={() => update({ newMode: 'auto' })}>
-              Automatycznie
-            </button>
-          </div>
-        )}
         <div class="setting">
           <div class="main">
             Pinyin od razu widoczny
@@ -380,9 +351,4 @@ export function Settings() {
       )}
     </main>
   )
-}
-
-/** „3 lekcje dziennie (po 3–5 słów)” przy 10 nowych słowach dziennie (tematy dzielone po równo). */
-function lessonsPerDay(n: number): string {
-  return n === 0 ? 'bez nowych słów' : `${n} ${plural(n, 'lekcja', 'lekcje', 'lekcji')} dziennie (po ${MIN_LESSON}–${LESSON_NEW} słów)`
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { accuracy, forecast, history, perDayCounts, streak } from '../../src/lib/stats'
+import { accuracy, forecast, history, perDayCounts } from '../../src/lib/stats'
 import type { CardRec, LogRec } from '../../src/lib/types'
 
 const at = (s: string) => new Date(s).getTime()
@@ -21,10 +21,6 @@ describe('statystyki', () => {
       { day: '2026-12-10', reviews: 1, fresh: 0 },
       { day: '2026-12-11', reviews: 2, fresh: 0 },
     ])
-  })
-  it('seria trzech dni', () => {
-    expect(streak(LOGS, '2026-12-11')).toBe(3)
-    expect(streak(LOGS, '2026-12-13')).toBe(0)
   })
   it('trafność pomija pierwsze pokazy i przegląd', () => {
     expect(accuracy(LOGS)).toEqual({ ok: 2, n: 3 })

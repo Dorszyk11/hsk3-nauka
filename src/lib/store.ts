@@ -1,5 +1,6 @@
 import { signal } from '@preact/signals'
 import { createStore, get, set, setMany, getMany, clear } from 'idb-keyval'
+import { RESCUE } from './core'
 import { DEFAULT_SETTINGS } from './defaults'
 import type { CardRec, DayPlan, ExLog, LogRec, Report, SavedLesson, Settings } from './types'
 
@@ -13,7 +14,7 @@ export const cards = signal<Record<string, CardRec>>({})
 export const logs = signal<LogRec[]>([])
 export const settings = signal<Settings>(DEFAULT_SETTINGS)
 export const triage = signal<Record<number, 'k' | 'u'>>({})
-/** Ile nowych słów wprowadzono danego dnia. */
+/** Ile nowych słów wprowadzono danego dnia (historia; cel dnia liczy lekcje). */
 export const intro = signal<Record<string, number>>({})
 export const exlog = signal<ExLog[]>([])
 export const prio = signal<number[]>([])
@@ -73,8 +74,13 @@ export function saveLesson(l: SavedLesson | null): Promise<unknown> {
   return chain
 }
 
-/** Koniec lekcji: licznik lekcji dnia +1, zapis lekcji znika. */
-export function finishLesson(day: string): Promise<unknown> {
+/** Koniec lekcji: licznik lekcji dnia +1, zapis lekcji znika. Lekcja za wczoraj zalicza wczoraj, a nie dzisiejszy cel. */
+export function finishLesson({ day, rescue }: Pick<SavedLesson, 'day' | 'rescue'>, at = Date.now()): Promise<unknown> {
+  if (rescue) {
+    exlog.value = [...exlog.value, { t: at, kind: RESCUE, ok: 1, n: 1, day: rescue.day, from: rescue.from }]
+    void persist('exlog')
+    return saveLesson(null)
+  }
   const n = lessonsDone.value.day === day ? lessonsDone.value.n + 1 : 1
   lessonsDone.value = { day, n }
   lesson.value = null

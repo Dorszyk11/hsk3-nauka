@@ -105,6 +105,9 @@ export interface ExLog {
   kind: string
   ok: number
   n: number
+  /** Lekcja za wczoraj (kind „rescue”): dzień, który zalicza, i start lekcji (`t` = koniec). */
+  day?: string
+  from?: number
 }
 
 export interface Report {
@@ -119,8 +122,6 @@ export type Theme = 'auto' | 'light' | 'dark'
 export interface Settings {
   lang: Lang
   examDate: string | null
-  newMode: 'auto' | 'manual'
-  newPerDay: number
   production: boolean
   /** Każda fiszka: znaczenie → wpisz znaki chińską klawiaturą. */
   genius: boolean
@@ -132,13 +133,8 @@ export interface Settings {
 
 /** Zapisywane przez apkę, czytane przez service worker przy powiadomieniu. */
 export interface DayPlan {
-  day: string
-  perDay: number
-  introduced: number
-  /** Lekcje z nowymi słowami zostałe na dziś (bez lekcji w toku), policzone przez apkę według tematów. */
-  newLessons?: number
-  /** Wielkości następnych lekcji z nowymi słowami (cała kolejka, bez limitu dnia): do liczenia lekcji następnego dnia. */
-  ahead?: number[]
+  /** Ile nowych słów czeka w kolejce. Starszy zapis planu (dzienny limit słów) nie ma tego pola. */
+  words?: number
 }
 
 /** Rodzaj karty w lekcji: kroki nowego słowa (poznanie, wybór z 4, kafelki) albo powtórka (fiszka / wpisywanie). */
@@ -188,4 +184,6 @@ export interface SavedLesson {
   learned: number[]
   /** Grupa nowych słów lekcji: id tematu albo „prio” (słowa „ucz teraz”). Starsze zapisy jej nie mają. */
   topic?: string
+  /** Lekcja za wczoraj (ratowanie serii): dzień, który zaliczy, i kiedy się zaczęła. */
+  rescue?: { day: string; from: number }
 }

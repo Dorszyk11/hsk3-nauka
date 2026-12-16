@@ -1,4 +1,4 @@
-import { addDays, dayKey, DAY_MS, endOfStudyDay, streakDays } from './core'
+import { addDays, dayKey, DAY_MS, endOfStudyDay } from './core'
 import type { CardRec, LogRec, Word } from './types'
 
 export interface DayCount {
@@ -21,14 +21,6 @@ export function perDayCounts(logs: LogRec[], today: string, n: number): DayCount
     else d.reviews++
   }
   return [...map.values()]
-}
-
-export function streak(logs: LogRec[], today: string): number {
-  return streakDays(studiedDays(logs), today)
-}
-
-export function studiedDays(logs: LogRec[]): Set<string> {
-  return new Set(logs.map((l) => dayKey(l.t)))
 }
 
 /** Trafność: odsetek powtórek (nie pierwszych pokazów), w których słowo było pamiętane. */

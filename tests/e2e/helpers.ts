@@ -6,6 +6,10 @@ const DATA: { id: number; h: string; p: string; pl: string; l: number; ex?: { t:
 /** Wszystkie słowa HSK 1–2 jako „nie umiem” (stan użytkownika od 14.12): lekcje idą pełnymi tematami. */
 export const ALL_L12_UNKNOWN: Record<number, 'u'> = Object.fromEntries(DATA.filter((w) => w.l <= 2).map((w) => [w.id, 'u']))
 
+/** Całe HSK 3 już poznane, powtórki dopiero za kilka dni: z pustym przeglądem HSK 1–2 nie ma nowych słów. */
+export const ALL_L3_LEARNED = (): Record<string, ReturnType<typeof dueCard>> =>
+  Object.fromEntries(DATA.filter((w) => w.l === 3).map((w) => [String(w.id), { ...dueCard(), due: Date.now() + 5 * 86_400_000 }]))
+
 /** Otwiera apkę z czystym stanem, zbiera błędy z konsoli. */
 export async function open(page: Page, path = '#/today', opts: { theme?: 'light' | 'dark' } = {}) {
   const errors: string[] = []
@@ -95,9 +99,9 @@ export async function lessonUnits(page: Page): Promise<number> {
   return Number(await page.getByRole('progressbar', { name: 'Postęp lekcji' }).getAttribute('aria-valuenow'))
 }
 
-/** Ile nowych słów zostało na dziś (z linii tempa na ekranie „Dziś”). */
-export async function newLeftOnToday(page: Page): Promise<number> {
-  const m = (await page.locator('.pace').textContent())!.match(/dziś (\d+) now/)
+/** Ile słów zostało do poznania (z linii pod celem na ekranie „Dziś”). */
+export async function wordsLeftOnToday(page: Page): Promise<number> {
+  const m = (await page.locator('.pace').textContent())!.match(/zostało (\d+) sł/)
   return m ? Number(m[1]) : 0
 }
 

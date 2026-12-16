@@ -131,7 +131,7 @@ test('nowe zadania: pinyin, luka, ułóż zdanie, znaczenie zdania, pary; zła o
     await playStep(page, known)
   }
   expect(Object.fromEntries(seen)).toEqual({ pinyin: 2, gap: 2, order: 2, meaning: 2, pairs: 1 })
-  await expect(page.getByRole('heading', { name: /zrobiona$/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Cel na dziś zrobiony' })).toBeVisible()
   // zadania utrwalające nie zmieniają powtórek
   const cards = await page.evaluate(
     () =>
@@ -185,7 +185,7 @@ test('lekcja z nowymi zadaniami wraca po przeładowaniu: to samo zadanie i pasek
   expect(await lessonUnits(page)).toBe(2)
   // przez ekran „Dziś”: ta sama lekcja
   await page.goto('#/today')
-  await page.getByRole('button', { name: 'Dokończ lekcję 1' }).click()
+  await page.getByRole('button', { name: 'Dokończ lekcję' }).click()
   expect(await stepKey(page)).toBe(here)
   expect(await lessonUnits(page)).toBe(2)
   // pary po przeładowaniu: te same słowa
@@ -202,11 +202,11 @@ test('prawdziwa lekcja: temat, powtórki jako różne zadania i utrwalenie słó
   const later = { ...dueCard(), due: Date.now() + 5 * 86_400_000 }
   const learned = [2, 3, 9, 10, 12, 16, 17, 18, 19, 20]
   await seed(page, {
-    settings: { newMode: 'manual', newPerDay: 10, lang: 'pl', autoSpeak: false },
+    settings: { lang: 'pl', autoSpeak: false },
     triage: ALL_L12_UNKNOWN,
     cards: Object.fromEntries(learned.map((id) => [String(id), later])),
   })
-  await page.getByRole('button', { name: 'Ucz się · lekcja 1' }).click()
+  await page.getByRole('button', { name: 'Ucz się' }).click()
   const known: Known = new Map()
   const steps: string[] = []
   let practice = 0
@@ -215,7 +215,7 @@ test('prawdziwa lekcja: temat, powtórki jako różne zadania i utrwalenie słó
     if ((await c.count()) && (await c.locator('.tag', { hasText: 'utrwalenie' }).count())) practice++
     steps.push((await playStep(page, known)).step)
   }
-  await expect(page.getByRole('heading', { name: 'Lekcja 1 z 3 zrobiona' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Cel na dziś zrobiony' })).toBeVisible()
   // 4 nowe słowa → 3 zadania utrwalające: najpierw pary, potem zdania
   expect(practice).toBe(3)
   expect(steps.slice(-3)[0]).toBe('pairs')
@@ -227,7 +227,7 @@ test('drobiazgi: zadanie zastępcze ma znacznik „utrwalenie”; słowa spoza l
   const errors = await open(page)
   // 一起: bez zadania pinyin (zmiana tonu 一), więc wybór z 4; pary z nieistniejącymi słowami znikają; karta 99999 też
   await seed(page, {
-    settings: { lang: 'pl', autoSpeak: false, newMode: 'manual', newPerDay: 0 },
+    settings: { lang: 'pl', autoSpeak: false },
     cards: { '99999': dueCard() },
     lesson: { ...LESSON(), queue: [item(0, 2, 'pairs', { ids: [99998, 99999] }), item(1, 473, 'pinyin'), item(2, 17, 'pinyin')], goal: 3 },
   })
@@ -240,10 +240,10 @@ test('drobiazgi: zadanie zastępcze ma znacznik „utrwalenie”; słowa spoza l
   const known: Known = new Map()
   await playStep(page, known)
   await playStep(page, known)
-  await expect(page.getByRole('heading', { name: /zrobiona$/ })).toBeVisible()
-  // nowa lekcja z samą kartą spoza listy: nic do zrobienia, bez błędu
+  await expect(page.getByRole('heading', { name: 'Cel na dziś zrobiony' })).toBeVisible()
+  // dodatkowa lekcja przy karcie spoza listy w powtórkach: bez błędu, same słowa z listy
   await page.goto('#/today')
-  await page.goto('#/study')
-  await expect(page.locator('main').first()).toBeVisible()
+  await page.goto('#/study/extra')
+  await expect(c).toHaveAttribute('data-step', 'intro')
   expect(errors).toEqual([])
 })

@@ -1,31 +1,30 @@
 import { useState } from 'preact/hooks'
-import { addDays, LESSON_NEW, lessonMinutes, parseDay, plural, practiceCount } from '../lib/core'
+import { addDays, daysOf, lessonMinutes, parseDay, plural, practiceCount } from '../lib/core'
 import { WORDS } from '../lib/data'
-import { daysToExam, lessonGroups, lessonTopic } from '../lib/plan'
+import { daysToExam } from '../lib/plan'
 import { go } from '../lib/router'
-import { levelProgress, studiedDays } from '../lib/stats'
-import { cards, logs, settings } from '../lib/store'
+import { levelProgress } from '../lib/stats'
+import { cards, settings } from '../lib/store'
 import {
-  groupOf,
   currentLesson,
   dueToday,
+  hasNextLesson,
+  lessonLeftToday,
   lessonsDoneToday,
-  lessonsLeftToday,
-  newPlanned,
   nextLessonPlan,
   nextTopic,
   now,
-  perDayNew,
   queueNew,
+  rescuable,
+  streak,
+  studied,
   today,
   triageLeft,
 } from '../lib/actions'
 import { GoalBar } from '../components/goal'
-import { topicLabel } from '../lib/topics'
 import { isStandalone } from '../lib/push'
 import { IChev, IClose, IGear, IPlay } from '../components/icons'
 import { account, cloudEnabled, cloudReady } from '../lib/cloud'
-import { streakDays } from '../lib/core'
 
 const WEEKDAYS = ['nd', 'pn', 'wt', 'śr', 'cz', 'pt', 'sb']
 
@@ -33,20 +32,11 @@ function longDate(key: string): string {
   return parseDay(key).toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })
 }
 
-/** Temat dodatkowej lekcji ponad plan. */
-function extraTopic(queue: number[]): string {
-  const g = lessonGroups(queue, LESSON_NEW, groupOf)[0]
-  return (g && topicLabel(lessonTopic(g, groupOf))) || 'nowe słowa'
-}
-
 export function Today() {
   const t = today.value
   const s = settings.value
   const days = daysToExam(s, t)
   const due = dueToday.value
-  const fresh = newPlanned.value
-  const studied = studiedDays(logs.value)
-  const streak = streakDays(studied, t)
   const tri = triageLeft.value.length
   const lv = levelProgress(WORDS, cards.value)
   const [hideInstall, setHideInstall] = useState(() => localStorage.getItem('hideInstall') === '1')
@@ -55,11 +45,52 @@ export function Today() {
   const showCloud = cloudEnabled && cloudReady.value && !account.value && !hideCloud && !showInstall
   const week = Array.from({ length: 7 }, (_, i) => addDays(t, i - 6))
   void now.value
-  const done = lessonsDoneToday.value
-  const left = lessonsLeftToday.value
-  const total = done + left
+  const done = lessonsDoneToday.value > 0
+  const left = lessonLeftToday.value
   const cur = currentLesson.value
+  const pct = cur ? Math.round((cur.units / Math.max(1, cur.goal)) * 100) : 0
   const next = nextLessonPlan.value
+  const lost = rescuable.value
+
+  // gdy wczoraj nie było lekcji, seria z przyciskiem ratowania idzie na samą górę
+  const streakPanel = (
+    <section class="panel" aria-label="Seria">
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+        <span class="num" style={{ fontSize: '28px', fontWeight: 700 }}>
+          {streak.value}
+        </span>
+        <span class="muted">{plural(streak.value, 'dzień', 'dni', 'dni')} nauki z rzędu</span>
+      </div>
+      <div class="week">
+        {week.map((d) => {
+          const on = studied.value.has(d)
+          const miss = lost > 0 && d === addDays(t, -1)
+          return (
+            <div class="d" key={d}>
+              <span class={`dot ${on ? 'on' : ''} ${d === t ? 'today' : ''} ${miss ? 'miss' : ''}`}>{on ? '学' : miss ? '!' : ''}</span>
+              {WEEKDAYS[parseDay(d).getDay()]}
+            </div>
+          )
+        })}
+      </div>
+      {lost > 0 && (
+        <div class="rescue">
+          <p>
+            {cur?.rescue
+              ? `Wczorajsza lekcja w toku: ${pct}% zrobione. Dokończ ją, a uratujesz serię ${daysOf(lost)}.`
+              : cur
+                ? `Wczoraj nie było lekcji. Dokończ rozpoczętą, potem zrób wczorajszą, a uratujesz serię ${daysOf(lost)}.`
+                : `Wczoraj nie było lekcji. Zrób ją dzisiaj, a uratujesz serię ${daysOf(lost)}.`}
+          </p>
+          {(!cur || cur.rescue) && (
+            <button class="btn primary block" onClick={() => go('/study/rescue')}>
+              {cur ? 'Dokończ wczorajszą lekcję' : 'Zrób wczorajszą lekcję'}
+            </button>
+          )}
+        </div>
+      )}
+    </section>
+  )
 
   return (
     <main class="screen">
@@ -115,6 +146,8 @@ export function Today() {
         </div>
       )}
 
+      {lost > 0 && streakPanel}
+
       <section class="panel" aria-label="Plan na dziś">
         {days !== null ? (
           <button class="row" style={{ padding: 0, minHeight: 0, marginBottom: '16px' }} onClick={() => go('/settings')}>
@@ -135,39 +168,38 @@ export function Today() {
         )}
         <div class="goal-head">
           <h2>Cel na dziś</h2>
-          {total > 0 && <span class="val">{left === 0 ? `${done}/${total} ✓` : `Lekcja ${done + 1} z ${total}`}</span>}
+          {(done || left > 0) && <span class="val">{done ? 'Zrobiony ✓' : '1 lekcja'}</span>}
         </div>
-        <GoalBar done={done} left={left} current={cur ? cur.units / Math.max(1, cur.goal) : undefined} />
+        {(done || left > 0) && <GoalBar fill={done ? 1 : cur && !cur.rescue ? pct / 100 : 0} />}
         <p class="goal-sub">
-          {left > 0 ? (
-            cur ? (
-              `Lekcja w toku: ${Math.round((cur.units / Math.max(1, cur.goal)) * 100)}% zrobione. Dokończ, a wrócisz do tej samej karty.`
+          {cur ? (
+            cur.rescue ? (
+              done ? 'Dzisiejsza lekcja zrobiona, wczorajsza w toku.' : 'Dzisiejsza lekcja czeka, aż dokończysz wczorajszą.'
             ) : (
-              `Następna: ${next.fresh ? `${nextTopic.value} · ` : ''}${lessonParts(next.fresh, next.reviews)}, ok. ${lessonMinutes(next.fresh, next.reviews, practiceCount(next.fresh))} min.`
+              `${done ? 'Dodatkowa lekcja' : 'Lekcja'} w toku: ${pct}% zrobione. Dokończ, a wrócisz do tej samej karty.`
             )
-          ) : total > 0 ? (
+          ) : left > 0 ? (
+            `${next.fresh ? nextTopic.value : 'Dzień powtórek'} · ${lessonParts(next.fresh, next.reviews)}, ok. ${lessonMinutes(next.fresh, next.reviews, practiceCount(next.fresh))} min.`
+          ) : done ? (
             <span class="goal-done">Cel na dziś zrobiony. Dzisiejsze słowa wrócą jutro.</span>
           ) : (
             'Na dziś nie ma nic do nauki.'
           )}
         </p>
-        {left > 0 ? (
+        {cur?.rescue && lost > 0 ? null : cur || left > 0 ? (
           <button class="btn primary block" onClick={() => go('/study')}>
-            <IPlay /> {cur ? `Dokończ lekcję ${done + 1}` : `Ucz się · lekcja ${done + 1}`}
+            <IPlay /> {!cur ? 'Ucz się' : cur.rescue ? 'Dokończ wczorajszą lekcję' : done ? 'Dokończ dodatkową lekcję' : 'Dokończ lekcję'}
           </button>
         ) : (
-          queueNew.value.length > 0 && (
+          hasNextLesson.value && (
             <button class="btn ghost block" onClick={() => go('/study/extra')}>
-              Dodatkowa lekcja · {extraTopic(queueNew.value)}
+              Dodatkowa lekcja · {next.fresh ? nextTopic.value || 'nowe słowa' : 'powtórki'}
             </button>
           )
         )}
         <p class="faint pace" style={{ fontSize: '13px', margin: '10px 0 0', textAlign: 'center' }}>
-          {s.newMode === 'auto' && s.examDate
-            ? `Tempo: ${perDayNew.value} nowych dziennie, żeby zdążyć przed egzaminem`
-            : `Tempo: ${perDayNew.value} nowych dziennie`}
-          {` · zostało ${queueNew.value.length} do poznania`}
-          {due + fresh > 0 && ` · dziś ${lessonParts(fresh, due)}`}
+          {`Jedna lekcja dziennie · zostało ${queueNew.value.length} ${plural(queueNew.value.length, 'słowo', 'słowa', 'słów')} do poznania`}
+          {due > 0 && ` · ${due} ${plural(due, 'powtórka', 'powtórki', 'powtórek')} w kolejce`}
         </p>
       </section>
 
@@ -188,25 +220,7 @@ export function Today() {
         </button>
       )}
 
-      <section class="panel" aria-label="Seria">
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
-          <span class="num" style={{ fontSize: '28px', fontWeight: 700 }}>
-            {streak}
-          </span>
-          <span class="muted">{plural(streak, 'dzień', 'dni', 'dni')} nauki z rzędu</span>
-        </div>
-        <div class="week">
-          {week.map((d) => {
-            const on = studied.has(d)
-            return (
-              <div class="d" key={d}>
-                <span class={`dot ${on ? 'on' : ''} ${d === t ? 'today' : ''}`}>{on ? '学' : ''}</span>
-                {WEEKDAYS[parseDay(d).getDay()]}
-              </div>
-            )
-          })}
-        </div>
-      </section>
+      {lost === 0 && streakPanel}
 
       <section class="panel" aria-label="Poziomy">
         <div class="lvl-total">

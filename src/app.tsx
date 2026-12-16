@@ -37,7 +37,8 @@ export function App() {
   const full = FULL.some((p) => r.startsWith(p))
   let screen
   if (r === '/study') screen = <Study />
-  else if (r === '/study/extra') screen = <Study extra />
+  else if (r === '/study/extra') screen = <Study mode="extra" />
+  else if (r === '/study/rescue') screen = <Study mode="rescue" />
   else if (r === '/triage') screen = <Triage />
   else if (r === '/ex') screen = <Exercises />
   else if (r === '/ex/match') screen = <ExMatch />

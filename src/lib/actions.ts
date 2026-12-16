@@ -1,7 +1,7 @@
 import { computed, effect, signal } from '@preact/signals'
-import { dayKey, dueTodayCount, endOfStudyDay, LESSON_NEW, lessonPending, lessonsLeft, nextLesson } from './core'
+import { dayKey, dueTodayCount, endOfStudyDay, inProgress, lessonLeft, lostStreak, nextLesson, streakDays, studiedDays } from './core'
 import { WORDS } from './data'
-import { lessonGroups, lessonTopic, MAX_PER_DAY, newQueue, perDay, splitLessons, triageQueue } from './plan'
+import { lessonTopic, newQueue, splitLessons, triageQueue } from './plan'
 import { setBadge } from './push'
 import { knownCard, review, type Rating } from './srs'
 import { PRIO_GROUP, TOPIC_OF, TOPIC_ORDER, topicLabel } from './topics'
@@ -14,60 +14,48 @@ if (typeof window !== 'undefined') {
   setInterval(() => (now.value = Date.now()), 60_000)
   document.addEventListener('visibilitychange', () => {
     now.value = Date.now()
-    // plakietka na ikonie: ile lekcji zostało na dziś (z lekcją w toku)
-    if (document.visibilityState === 'hidden') void setBadge(lessonsLeftToday.value)
+    // plakietka na ikonie: czy została lekcja na dziś
+    if (document.visibilityState === 'hidden') void setBadge(lessonLeftToday.value)
   })
 }
 
 export const today = computed(() => dayKey(now.value))
 export const queueNew = computed(() => newQueue(WORDS, cards.value, triage.value, prio.value, TOPIC_ORDER))
-export const perDayNew = computed(() => perDay(settings.value, queueNew.value.length, today.value))
-export const introducedToday = computed(() => intro.value[today.value] ?? 0)
-export const newLeft = computed(() => Math.max(0, Math.min(queueNew.value.length, perDayNew.value - introducedToday.value)))
 export const dueToday = computed(() => dueTodayCount(cards.value, now.value, { genius: settings.value.genius }))
 export const triageLeft = computed(() => triageQueue(WORDS, cards.value, triage.value))
 /** Lekcja w toku z dzisiejszego dnia nauki (wczorajsza przepada). */
-export const currentLesson = computed(() => (lessonPending(lesson.value, today.value) ? lesson.value : null))
+export const currentLesson = computed(() => (inProgress(lesson.value, today.value) ? lesson.value : null))
 
 /** Grupa słowa przy podziale na lekcje: „ucz teraz” albo temat. */
 export function groupOf(id: number): string {
   return prio.value.includes(id) ? PRIO_GROUP : (TOPIC_OF.get(id)?.id ?? 'inne')
 }
 
-/** Nowe słowa na dziś podzielone na lekcje (jeden temat w lekcji), bez słów lekcji w toku. */
-export const upcoming = computed(() => {
-  const cur = currentLesson.value
-  const inLesson = new Set(cur ? cur.queue.filter((q) => q.isNew).map((q) => q.wordId) : [])
-  const queue = inLesson.size ? queueNew.value.filter((id) => !inLesson.has(id)) : queueNew.value
-  return lessonGroups(queue, newLeft.value - inLesson.size, groupOf)
+/** Nowe słowa następnej lekcji (jeden temat); puste, gdy zaległości jest tyle, że lekcja będzie z samych powtórek. */
+export const nextFresh = computed(() => {
+  const g = splitLessons(queueNew.value, groupOf)[0] ?? []
+  return nextLesson(g.length, dueToday.value).fresh ? g : []
 })
-/** Temat następnej lekcji z nowymi słowami. */
-export const nextTopic = computed(() => {
-  const g = upcoming.value[0]
-  return g ? topicLabel(lessonTopic(g, groupOf)) : ''
-})
-export const lessonsLeftToday = computed(() => lessonsLeft(upcoming.value.length, dueToday.value, lessonPending(lesson.value, today.value)))
-export const lessonsDoneToday = computed(() => (lessonsDone.value.day === today.value ? lessonsDone.value.n : 0))
-export const nextLessonPlan = computed(() => nextLesson(upcoming.value[0]?.length ?? 0, dueToday.value))
+export const nextLessonPlan = computed(() => nextLesson(nextFresh.value.length, dueToday.value))
+/** Temat następnej lekcji; pusty, gdy to same powtórki. */
+export const nextTopic = computed(() => (nextFresh.value.length ? topicLabel(lessonTopic(nextFresh.value, groupOf)) : ''))
+export const hasNextLesson = computed(() => nextLessonPlan.value.fresh + nextLessonPlan.value.reviews > 0)
 
-/** Nowe słowa zaplanowane na dziś: z lekcji na dziś i te, które zostały w lekcji w toku (linia tempa na „Dziś”). */
-export const newPlanned = computed(() => upcoming.value.flat().length + (lessonPending(lesson.value, today.value)?.fresh ?? 0))
-/** Ile lekcji z nowymi słowami daje dzienne tempo przy obecnej kolejce (Ustawienia). */
-export const lessonsPerDayPlan = computed(() => lessonGroups(queueNew.value, perDayNew.value, groupOf).length)
+export const lessonsDoneToday = computed(() => (lessonsDone.value.day === today.value ? lessonsDone.value.n : 0))
+/** Cel dnia to jedna lekcja: 1 = jeszcze czeka (także w toku), 0 = zrobiona albo nie ma czego się uczyć. */
+export const lessonLeftToday = computed(() =>
+  lessonLeft(lessonsDoneToday.value, !!currentLesson.value && !currentLesson.value.rescue, nextLessonPlan.value.fresh, nextLessonPlan.value.reviews),
+)
+
+export const studied = computed(() => studiedDays(logs.value, exlog.value, currentLesson.value))
+export const streak = computed(() => streakDays(studied.value, today.value))
+/** Długość serii, którą można dziś uratować wczorajszą lekcją (0 = nic do ratowania albo nie ma z czego zrobić lekcji). */
+export const rescuable = computed(() => (hasNextLesson.value || currentLesson.value?.rescue ? lostStreak(studied.value, today.value) : 0))
 
 let lastPlan = ''
-/**
- * Zapis planu dnia dla service workera (liczba w powiadomieniu i plakietka): lekcje na dziś i wielkości następnych
- * lekcji, z których service worker policzy lekcje następnego dnia, jeśli apka nie zostanie otwarta.
- */
+/** Zapis dla service workera (nie zna listy słów): ile nowych słów czeka, czyli czy jest z czego zrobić lekcję. */
 export function syncPlan(): void {
-  const plan = {
-    day: today.value,
-    perDay: perDayNew.value,
-    introduced: introducedToday.value,
-    newLessons: upcoming.value.length,
-    ahead: splitLessons(queueNew.value, groupOf, LESSON_NEW, MAX_PER_DAY + 2).map((g) => g.length),
-  }
+  const plan = { words: queueNew.value.length }
   const key = JSON.stringify(plan)
   if (key === lastPlan) return
   lastPlan = key

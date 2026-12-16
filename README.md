@@ -18,16 +18,20 @@ zadania jak na egzaminie (czytanie i pisanie), gramatykę, wykresy postępów i 
   z kafelków ze znakami. Kroki przeplatają się z innymi kartami, a po pomyłce krok wraca później. Do powtórek FSRS
   słowo trafia po kroku 3: bez pomyłek jako „Dobrze”, z pomyłkami jako „Trudne”. Logika: `src/lib/learn.ts`,
   ekrany: `src/screens/StudySteps.tsx`.
-- **Krótkie lekcje tematyczne z celem na dziś:** nowe słowa idą tematami (48 tematów, np. „Powitania
+- **Jedna lekcja dziennie, tematami:** nowe słowa idą tematami (48 tematów, np. „Powitania
   i grzeczności”, „Jedzenie”, „Szkoła”), w każdym najpierw słowa z HSK 1–2, potem z HSK 3. Temat dzieli się po równo
   na lekcje do 5 słów (12 słów → 4 + 4 + 4), krótsza końcówka tematu łączy się z następnym. Słowa „ucz teraz”
-  z listy słów to osobna lekcja „Wybrane słowa” przed tematami. Lekcja to do 5 nowych
-  słów, do 6 powtórek (same powtórki: do 15) i 2–4 zadania utrwalające ze słowami z wcześniej, około 3 minut.
-  „Dziś” pokazuje cel w lekcjach, temat następnej lekcji i postęp, w lekcji jest pasek, który tylko rośnie.
+  z listy słów to osobna lekcja „Wybrane słowa” przed tematami. Lekcja to do 5 nowych słów, do 15 powtórek
+  i 2–4 zadania utrwalające ze słowami z wcześniej, około 5 minut. Gdy zaległych powtórek jest ponad 30, lekcja jest
+  z samych powtórek (do 25), żeby zaległości nie rosły. Po niej cel na dziś jest zrobiony; „Dodatkowa lekcja” jest
+  na życzenie. W lekcji jest pasek, który tylko rośnie.
   Zła odpowiedź wraca, aż będzie dobra; fiszka z „Nie wiem” wraca jako wybór z 4. Lekcja zapisuje się po każdej
   karcie i wraca do tej samej karty tego samego dnia. FSRS bez kroków minutowych: nowe słowo wraca następnego dnia,
-  słowo w pierwszym tygodniu nauki jako ćwiczenie, dobrze znane jako fiszka. Plakietka na ikonie to liczba lekcji
-  zostałych na dziś. Logika: `src/lib/session.ts`, `src/lib/core.ts`, `src/lib/plan.ts`; ekran: `src/screens/Study.tsx`.
+  słowo w pierwszym tygodniu nauki jako ćwiczenie, dobrze znane jako fiszka. Plakietka na ikonie: 1, dopóki
+  dzisiejsza lekcja czeka. Logika: `src/lib/session.ts`, `src/lib/core.ts`, `src/lib/plan.ts`; ekran: `src/screens/Study.tsx`.
+- **Ratowanie serii:** gdy wczoraj nie było lekcji, a przedwczoraj seria trwała, można dziś zrobić wczorajszą lekcję.
+  Zalicza tylko wczoraj: dzisiejsza dalej czeka. Po dwóch dniach przerwy seria zaczyna się od nowa. Zapis to wpis
+  `rescue` w historii ćwiczeń (`exlog`), więc idzie też do chmury bez zmian w bazie.
 - **Zadania w lekcji** (jak w Duolingo i HelloChinese), oprócz kroków nowego słowa i fiszek: wybierz pinyin
   (4 warianty tonów), uzupełnij zdanie (słowo do luki z 4), ułóż zdanie z kafelków z polskiego zdania, co znaczy
   to zdanie (3 tłumaczenia) i dopasuj pary (5 znaków ↔ 5 znaczeń). Zdania są tylko ze słów, które już znasz,

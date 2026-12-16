@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { cards, finishLesson, hooks, isSnapshot, lesson, lessonsDone, loadAll, logs, persist, prio, readPlan, restore, saveLesson, settings, snapshot, triage } from '../../src/lib/store'
+import { cards, exlog, finishLesson, hooks, isSnapshot, lesson, lessonsDone, loadAll, logs, persist, prio, readPlan, restore, saveLesson, settings, snapshot, triage } from '../../src/lib/store'
 import type { SavedLesson } from '../../src/lib/types'
-import { DAY_MS, endOfStudyDay, newLessonsFromPlan } from '../../src/lib/core'
-import { currentLesson, groupOf, lessonsDoneToday, lessonsLeftToday, lessonsPerDayPlan, newPlanned, nextTopic, now, rateCard, syncPlan, today, triageMark, undoRate, undoTriage, upcoming } from '../../src/lib/actions'
+import { DAY_MS, endOfStudyDay } from '../../src/lib/core'
+import { currentLesson, groupOf, hasNextLesson, lessonLeftToday, lessonsDoneToday, nextFresh, nextLessonPlan, nextTopic, now, queueNew, rateCard, rescuable, streak, syncPlan, triageMark, undoRate, undoTriage } from '../../src/lib/actions'
 import { TOPICS } from '../../src/lib/topics'
 import { WORDS } from '../../src/lib/data'
 import type { CardRec } from '../../src/lib/types'
@@ -79,10 +79,10 @@ describe('lekcja w toku i licznik lekcji (tylko na urządzeniu)', () => {
     lesson.value = null
     await loadAll()
     expect(lesson.value).toEqual(l)
-    await finishLesson('2026-12-12')
-    await finishLesson('2026-12-12')
+    await finishLesson({ day: '2026-12-12' })
+    await finishLesson({ day: '2026-12-12' })
     expect(lessonsDone.value).toEqual({ day: '2026-12-12', n: 2 })
-    await finishLesson('2026-12-13')
+    await finishLesson({ day: '2026-12-13' })
     expect(lessonsDone.value).toEqual({ day: '2026-12-13', n: 1 })
     lesson.value = l
     lessonsDone.value = { day: '', n: 0 }
@@ -92,59 +92,90 @@ describe('lekcja w toku i licznik lekcji (tylko na urządzeniu)', () => {
     expect(calls).toEqual([])
     hooks.changed = prev
   })
-  it('lekcja z innego dnia nie jest w toku i nie liczy się do zostałych', () => {
+  it('lekcja z innego dnia nie jest w toku; zrobiona lekcja zamyka cel dnia', () => {
     now.value = new Date('2026-12-12T12:00:00').getTime()
+    lessonsDone.value = { day: '2026-12-11', n: 4 }
     lesson.value = l
     expect(currentLesson.value).toBe(l)
-    const withLesson = lessonsLeftToday.value
+    expect(lessonLeftToday.value).toBe(1)
     lesson.value = { ...l, day: '2026-12-11' }
     expect(currentLesson.value).toBeNull()
-    expect(lessonsLeftToday.value).toBeLessThan(withLesson + 1)
-    lessonsDone.value = { day: '2026-12-11', n: 4 }
     expect(lessonsDoneToday.value).toBe(0)
-    lessonsDone.value = { day: '2026-12-12', n: 2 }
-    expect(lessonsDoneToday.value).toBe(2)
+    expect(lessonLeftToday.value).toBe(1)
+    lessonsDone.value = { day: '2026-12-12', n: 1 }
+    expect(lessonLeftToday.value).toBe(0)
     lesson.value = null
+    lessonsDone.value = { day: '', n: 0 }
+  })
+  it('lekcja za wczoraj ratuje serię, ale nie zamyka dzisiejszego celu', async () => {
+    const before = { logs: logs.value, exlog: exlog.value }
+    const changed: string[][] = []
+    const prev = hooks.changed
+    hooks.changed = (k) => void changed.push(k)
+    const at = (s: string) => new Date(s).getTime()
+    const log = (s: string) => ({ t: at(s), k: '501', r: 3 as const, s: 2 as const, i: 3 })
+    now.value = at('2026-12-16T18:00:00')
+    exlog.value = []
+    logs.value = ['11', '12', '13', '14'].map((d) => log(`2026-12-${d}T18:00:00`))
+    expect(streak.value).toBe(0)
+    expect(rescuable.value).toBe(4)
+
+    const rescue = { day: '2026-12-15', from: at('2026-12-16T18:00:00') }
+    await saveLesson({ ...l, day: '2026-12-16', rescue })
+    expect(lessonLeftToday.value).toBe(1)
+    logs.value = [...logs.value, log('2026-12-16T18:02:00')]
+    expect(rescuable.value).toBe(4)
+    await finishLesson({ day: '2026-12-16', rescue }, at('2026-12-16T18:03:00'))
+    expect(streak.value).toBe(5)
+    expect(rescuable.value).toBe(0)
+    expect(lessonsDoneToday.value).toBe(0)
+    expect(lessonLeftToday.value).toBe(1)
+    expect(lesson.value).toBeNull()
+    // idzie do chmury i zostaje po ponownym wczytaniu
+    expect(changed).toEqual([['exlog']])
+    exlog.value = []
+    await loadAll()
+    expect(exlog.value).toEqual([{ t: at('2026-12-16T18:03:00'), kind: 'rescue', ok: 1, n: 1, ...rescue }])
+    hooks.changed = prev
+    logs.value = before.logs
+    exlog.value = before.exlog
   })
 })
 
-describe('lekcje według tematów', () => {
-  it('lekcja nie przechodzi przez granicę tematu; lekcja w toku nie liczy swoich słów drugi raz', () => {
+describe('następna lekcja', () => {
+  it('jeden temat w lekcji; „ucz teraz” przed tematami; przy dużych zaległościach same powtórki', async () => {
     const t0 = new Date('2026-12-15T12:00:00').getTime()
     now.value = t0
     const before = { cards: cards.value, triage: triage.value, settings: settings.value, prio: prio.value, lesson: lesson.value }
     const known: CardRec = { due: t0 + 30 * 86_400_000, stability: 30, difficulty: 5, scheduled_days: 30, learning_steps: 0, reps: 3, lapses: 0, state: 2, last_review: t0 - 86_400_000 }
     const first = TOPICS[0]
     triage.value = Object.fromEntries(WORDS.filter((w) => w.l < 3).map((w) => [w.id, 'u' as const]))
-    settings.value = { ...settings.value, newMode: 'manual', newPerDay: 10, genius: false }
+    settings.value = { ...settings.value, genius: false }
     prio.value = []
     lesson.value = null
-    cards.value = Object.fromEntries(first.words.slice(0, first.words.length - 3).map((id) => [String(id), known]))
-    // 3 ostatnie słowa pierwszego tematu, potem następny temat po równo (16 słów → 4 × 4); 3 + 4 + 4 przy limicie 10
-    expect(upcoming.value.map((g) => g.length)).toEqual([3, 4, 4])
-    expect(upcoming.value[0]).toEqual(first.words.slice(-3))
-    expect(lessonsLeftToday.value).toBe(3)
+    cards.value = Object.fromEntries(first.words.slice(0, -3).map((id) => [String(id), known]))
+    expect(nextFresh.value).toEqual(first.words.slice(-3))
     expect(nextTopic.value).toBe(first.pl)
+    expect(nextLessonPlan.value).toEqual({ fresh: 3, reviews: 0 })
 
-    lesson.value = {
-      day: '2026-12-15',
-      queue: first.words.slice(-3).map((id) => ({ key: String(id), wordId: id, dir: 'r' as const, isNew: true, step: 'intro' as const, miss: 0 })),
-      goal: 9,
-      units: 0,
-      stats: { reviews: 0, fresh: 0, ok: 0 },
-      learned: [],
-      topic: first.id,
-    }
-    expect(upcoming.value.map((g) => g.length)).toEqual([4, 4])
-    expect(lessonsLeftToday.value).toBe(3)
-
-    // „ucz teraz” to osobna grupa przed tematami
-    lesson.value = null
     const picks = TOPICS[5].words.slice(0, 3)
     prio.value = picks
     expect(groupOf(picks[0])).toBe('prio')
-    expect(upcoming.value[0]).toEqual(picks)
+    expect(nextFresh.value).toEqual(picks)
     expect(nextTopic.value).toBe('Wybrane słowa')
+    prio.value = []
+
+    // 31 zaległych powtórek: bez nowych słów
+    cards.value = Object.fromEntries(WORDS.slice(0, 31).map((w) => [String(w.id), { ...known, due: t0 - 1000 }]))
+    expect(nextLessonPlan.value).toEqual({ fresh: 0, reviews: 25 })
+    expect(nextFresh.value).toEqual([])
+    expect(nextTopic.value).toBe('')
+    expect(lessonLeftToday.value).toBe(1)
+
+    // wszystko poznane i nic na dziś: nie ma lekcji
+    cards.value = Object.fromEntries(WORDS.map((w) => [String(w.id), known]))
+    expect(hasNextLesson.value).toBe(false)
+    expect(lessonLeftToday.value).toBe(0)
 
     cards.value = before.cards
     triage.value = before.triage
@@ -154,57 +185,19 @@ describe('lekcje według tematów', () => {
   })
 })
 
-describe('plan dnia dla przypomnienia i ekranu „Dziś”', () => {
-  it('z wczorajszego planu service worker liczy tyle lekcji, ile apka następnego dnia; plan odświeża się sam', async () => {
+describe('zapis dla przypomnienia', () => {
+  it('liczba nowych słów w kolejce zapisuje się sama po zmianie kart (np. z chmury)', async () => {
     await loadAll()
-    const t0 = new Date('2026-12-15T12:00:00').getTime()
-    now.value = t0
-    const before = { cards: cards.value, triage: triage.value, settings: settings.value, prio: prio.value, lesson: lesson.value }
-    const later: CardRec = { due: t0 + 30 * 86_400_000, stability: 30, difficulty: 5, scheduled_days: 30, learning_steps: 0, reps: 3, lapses: 0, state: 2, last_review: t0 - 86_400_000 }
-    const first = TOPICS[0]
-    triage.value = Object.fromEntries(WORDS.filter((w) => w.l < 3).map((w) => [w.id, 'u' as const]))
-    settings.value = { ...settings.value, newMode: 'manual', newPerDay: 10, genius: false }
-    prio.value = []
-    lesson.value = null
-    cards.value = Object.fromEntries(first.words.slice(0, 8).map((id) => [String(id), later]))
+    const before = cards.value
     const tick = () => new Promise((r) => setTimeout(r, 30))
-
-    // „Dziś” pokazuje słowa z zaplanowanych lekcji (4 + 4 + 4), nie sam limit 10; ustawienia: 3 lekcje dziennie
-    expect(upcoming.value.map((g) => g.length)).toEqual([4, 4, 4])
-    expect(newPlanned.value).toBe(12)
-    expect(lessonsPerDayPlan.value).toBe(3)
-
     syncPlan()
     await tick()
-    const yesterday = await readPlan()
-    now.value = t0 + DAY_MS
-    expect(today.value).toBe('2026-12-16')
-    expect(newLessonsFromPlan(yesterday, today.value)).toBe(upcoming.value.length)
-
-    // zmiana kart (np. z chmury) bez akcji w apce: plan zapisuje się sam
-    cards.value = Object.fromEntries(first.words.map((id) => [String(id), later]))
+    const was = (await readPlan())!.words!
+    expect(was).toBe(queueNew.value.length)
+    const id = String(queueNew.value[0])
+    cards.value = { ...before, [id]: { due: 0, stability: 1, difficulty: 5, scheduled_days: 1, learning_steps: 0, reps: 1, lapses: 0, state: 2 } }
     await tick()
-    const fresh = await readPlan()
-    expect(fresh?.day).toBe('2026-12-16')
-    expect(fresh?.newLessons).toBe(upcoming.value.length)
-    expect(fresh?.ahead?.slice(0, upcoming.value.length)).toEqual(upcoming.value.map((g) => g.length))
-
-    // lekcja w toku: jej nowe słowa liczą się w „dziś N nowych słów”
-    lesson.value = {
-      day: '2026-12-16',
-      queue: TOPICS[1].words.slice(0, 2).map((id) => ({ key: String(id), wordId: id, dir: 'r' as const, isNew: true, step: 'intro' as const, miss: 0 })),
-      goal: 6,
-      units: 0,
-      stats: { reviews: 0, fresh: 0, ok: 0 },
-      learned: [],
-    }
-    expect(newPlanned.value).toBe(2 + upcoming.value.flat().length)
-
-    now.value = t0
-    cards.value = before.cards
-    triage.value = before.triage
-    settings.value = before.settings
-    prio.value = before.prio
-    lesson.value = before.lesson
+    expect((await readPlan())!.words).toBe(was - 1)
+    cards.value = before
   })
 })

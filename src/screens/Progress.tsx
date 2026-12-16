@@ -1,11 +1,10 @@
-import { addDays, dayKey, parseDay, plural } from '../lib/core'
+import { addDays, dayKey, parseDay, plural, RESCUE } from '../lib/core'
 import { WORD_BY_ID } from '../lib/data'
 import { parseKey } from '../lib/session'
 import { isMastered } from '../lib/srs'
-import { accuracy, forecast, hardest, history, perDayCounts, studiedDays } from '../lib/stats'
+import { accuracy, forecast, hardest, history, perDayCounts } from '../lib/stats'
 import { cards, exlog, logs } from '../lib/store'
-import { now, today } from '../lib/actions'
-import { streakDays } from '../lib/core'
+import { now, streak, studied, today } from '../lib/actions'
 import { Columns, Lines } from '../components/Charts'
 import { tr } from '../components/bits'
 
@@ -27,8 +26,6 @@ export function Progress() {
   const t = today.value
   const ls = logs.value
   const cs = cards.value
-  const studied = studiedDays(ls)
-  const streak = streakDays(studied, t)
   const since30 = parseDay(addDays(t, -29)).getTime()
   const acc = accuracy(ls, since30)
   const recKeys = Object.keys(cs).filter((k) => !k.endsWith('p'))
@@ -75,7 +72,7 @@ export function Progress() {
   const since = parseDay(addDays(t, -29)).getTime()
   const exAgg = new Map<string, { ok: number; n: number }>()
   for (const e of exlog.value) {
-    if (e.t < since) continue
+    if (e.t < since || e.kind === RESCUE) continue
     const a = exAgg.get(e.kind) ?? { ok: 0, n: 0 }
     a.ok += e.ok
     a.n += e.n
@@ -93,8 +90,8 @@ export function Progress() {
 
       <div class="tiles4">
         <div class="stat">
-          <div class="n">{streak}</div>
-          <div class="l">{plural(streak, 'dzień', 'dni', 'dni')} z rzędu</div>
+          <div class="n">{streak.value}</div>
+          <div class="l">{plural(streak.value, 'dzień', 'dni', 'dni')} z rzędu</div>
         </div>
         <div class="stat">
           <div class="n">{acc.n ? `${Math.round((acc.ok / acc.n) * 100)}%` : '—'}</div>
@@ -149,7 +146,7 @@ export function Progress() {
       <section class="panel">
         <div class="chart-title">Kalendarz nauki</div>
         <div class="chart-sub">Ostatnie {weeks} tygodni. Ciemniejszy kwadrat = więcej kart.</div>
-        <div class="heat" role="img" aria-label={`Kalendarz nauki: ${studied.size} dni z nauką`}>
+        <div class="heat" role="img" aria-label={`Kalendarz nauki: ${studied.value.size} dni z nauką`}>
           {cells.map((c) => (
             <i key={c.day} class={`${c.lvl} ${c.out ? 'out' : ''}`} title={`${short(c.day)}: ${c.n}`} />
           ))}

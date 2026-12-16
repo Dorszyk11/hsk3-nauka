@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { dueCard, learnWords, lessonUnits, newLeftOnToday, open, playStep, seed, shot, stepKey, type Known } from './helpers'
+import { dueCard, learnWords, lessonUnits, wordsLeftOnToday, open, playStep, seed, shot, stepKey, type Known } from './helpers'
 
 const WORDS: { id: number; h: string }[] = JSON.parse(readFileSync('src/data/words.json', 'utf8'))
 const hanzi = (id: string | number) => WORDS.find((w) => w.id === Number(id))!.h
@@ -36,13 +36,13 @@ test('fiszki: pinyin zasłonięty, odsłanianie z boku, odwrót po polsku, ocena
 
 test('postęp zostaje po przeładowaniu', async ({ page }) => {
   await open(page)
-  const before = await newLeftOnToday(page)
+  const before = await wordsLeftOnToday(page)
   await page.getByRole('button', { name: 'Ucz się' }).click()
   await learnWords(page, 1)
   await page.getByRole('button', { name: 'Zakończ lekcję' }).click()
-  expect(await newLeftOnToday(page)).toBe(before - 1)
+  expect(await wordsLeftOnToday(page)).toBe(before - 1)
   await page.reload()
-  await expect(page.locator('.pace')).toContainText(`dziś ${before - 1} nowych słów`)
+  await expect(page.locator('.pace')).toContainText(`zostało ${before - 1} sł`)
   await page.getByRole('button', { name: 'Postępy' }).click()
   await shot(page, 'flow-04-progress-after')
 })
@@ -107,7 +107,7 @@ test('nowe słowo w 3 krokach: pomyłki wracają później, zaliczenie i cofnię
   const tag = info.project.name
   // na SE w trybie ciemnym, żeby zrzuty pokazały oba motywy
   const errors = await open(page, '#/today', { theme: tag === 'iphone-se' ? 'dark' : 'light' })
-  const before = await newLeftOnToday(page)
+  const before = await wordsLeftOnToday(page)
   await page.getByRole('button', { name: 'Ucz się' }).click()
   const card = page.locator('.step-card').first()
   await expect(card).toHaveAttribute('data-step', 'intro')
@@ -151,11 +151,11 @@ test('nowe słowo w 3 krokach: pomyłki wracają później, zaliczenie i cofnię
   await page.getByRole('button', { name: 'Dalej', exact: true }).click()
 
   // słowo z pomyłkami przeszło kroki ostatnie: lekcja się kończy, słowo jest na liście
-  await expect(page.getByRole('heading', { name: /^Lekcja 1 z \d+ zrobiona$/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Cel na dziś zrobiony' })).toBeVisible()
   await expect(page.locator('.learned-row .h').filter({ hasText: new RegExp(`^${h}$`) })).toHaveCount(1)
   const learned = await page.locator('.learned-row').count()
-  await page.getByRole('button', { name: 'Na razie wystarczy' }).click()
-  expect(await newLeftOnToday(page)).toBe(before - learned)
+  await page.getByRole('button', { name: 'Wróć do „Dziś”' }).click()
+  expect(await wordsLeftOnToday(page)).toBe(before - learned)
   expect(others).toBe(learned - 1)
   expect(errors).toEqual([])
 })

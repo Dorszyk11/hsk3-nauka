@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { lessonGroups, lessonTopic, newQueue, perDay, PRIO_GROUP, triageQueue } from '../../src/lib/plan'
+import { lessonTopic, newQueue, PRIO_GROUP, splitLessons, triageQueue } from '../../src/lib/plan'
 import { buildQueue, dropUnknown, freshenQueue, isYoung, lessonUnits, relearnStep, reviewRating, reviewStep, scheduleStep, type QItem } from '../../src/lib/session'
-import { dueTodayCount, endOfStudyDay, lessonPending } from '../../src/lib/core'
-import { DEFAULT_SETTINGS } from '../../src/lib/store'
+import { dueTodayCount, endOfStudyDay } from '../../src/lib/core'
 import type { CardRec, Word } from '../../src/lib/types'
 
 const w = (id: number, l: 1 | 2 | 3, t: Word['t']): Word => ({ id, h: `字${id}`, p: 'zi', pl: 'x', en: 'x', l, t })
@@ -25,46 +24,24 @@ describe('kolejka nowych słów', () => {
     // 2: nieprzejrzane HSK 1–2, 504: ma kartę, 503: już z „ucz teraz”, 501: spoza tematów
     expect(q).toEqual([503, 3, 502, 1, 501])
   })
-  it('lekcje: granica tematu, temat po równo do 5 słów, limit dnia bez urywania lekcji', () => {
+  it('lekcje: granica tematu, temat po równo do 5 słów', () => {
     const g = (id: number) => (id <= 3 ? 'a' : 'b')
-    const q = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-    expect(lessonGroups(q, 10, g)).toEqual([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
-    expect(lessonGroups(q, 4, g)).toEqual([[1, 2, 3], [4, 5, 6]])
-    expect(lessonGroups(q, 0, g)).toEqual([])
+    expect(splitLessons([1, 2, 3, 4, 5, 6, 7, 8, 9], g)).toEqual([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+    expect(splitLessons([], g)).toEqual([])
     // końcówki krótsze niż 3 słowa łączą się z następną grupą
-    expect(lessonGroups([4, 1, 5], 10, g)).toEqual([[4, 1, 5]])
-    expect(lessonGroups([1, 4, 5, 6, 7, 8], 10, g).map((x) => x.length)).toEqual([3, 3])
+    expect(splitLessons([4, 1, 5], g)).toEqual([[4, 1, 5]])
+    expect(splitLessons([1, 4, 5, 6, 7, 8], g).map((x) => x.length)).toEqual([3, 3])
     expect(lessonTopic([1, 4, 5], g)).toBe('b')
     expect(lessonTopic([1, 4], g)).toBe('a')
     const twelve = Array.from({ length: 12 }, (_, i) => 10 + i)
-    expect(lessonGroups(twelve, 99, () => 'x').map((x) => x.length)).toEqual([4, 4, 4])
-    expect(lessonGroups(twelve.slice(0, 11), 99, () => 'x').map((x) => x.length)).toEqual([4, 4, 3])
-    expect(lessonGroups(twelve.slice(0, 5), 99, () => 'x').map((x) => x.length)).toEqual([5])
-    // dzienny limit: lekcja wchodzi, gdy przekracza go najwyżej o 2 słowa
-    expect(lessonGroups(twelve, 10, () => 'x').map((x) => x.length)).toEqual([4, 4, 4])
-    expect(lessonGroups(twelve.slice(0, 8), 5, () => 'x').map((x) => x.length)).toEqual([4])
-    expect(lessonGroups(twelve.slice(0, 8), 2, () => 'x').map((x) => x.length)).toEqual([4])
-    expect(lessonGroups(twelve.slice(0, 8), 1, () => 'x').map((x) => x.length)).toEqual([])
+    expect(splitLessons(twelve, () => 'x').map((x) => x.length)).toEqual([4, 4, 4])
+    // po każdej zrobionej lekcji reszta tematu dzieli się tak samo
+    expect(splitLessons(twelve.slice(4), () => 'x').map((x) => x.length)).toEqual([4, 4])
+    expect(splitLessons(twelve.slice(0, 11), () => 'x').map((x) => x.length)).toEqual([4, 4, 3])
+    expect(splitLessons(twelve.slice(0, 5), () => 'x').map((x) => x.length)).toEqual([5])
   })
   it('przegląd HSK 1–2 pokazuje tylko nieprzejrzane bez karty', () => {
     expect(triageQueue(WORDS, { '3': card(0) }, { 1: 'k' }).map((x) => x.id)).toEqual([2])
-  })
-})
-
-describe('tempo nauki', () => {
-  it('bez daty egzaminu: ustawienie ręczne', () => {
-    expect(perDay({ ...DEFAULT_SETTINGS, newPerDay: 12 }, 500, '2026-12-11')).toBe(12)
-  })
-  it('z datą: rozkłada resztę na dni przed buforem powtórek', () => {
-    // 35 dni do egzaminu, 5 dni bufora → 30 dni na 450 słów = 15 dziennie
-    expect(perDay({ ...DEFAULT_SETTINGS, examDate: '2027-01-15' }, 450, '2026-12-11')).toBe(15)
-  })
-  it('trzyma granice 5–60', () => {
-    expect(perDay({ ...DEFAULT_SETTINGS, examDate: '2027-06-01' }, 20, '2026-12-11')).toBe(5)
-    expect(perDay({ ...DEFAULT_SETTINGS, examDate: '2026-12-20' }, 900, '2026-12-11')).toBe(60)
-  })
-  it('ręczne ustawienie wygrywa z datą', () => {
-    expect(perDay({ ...DEFAULT_SETTINGS, examDate: '2027-01-15', newMode: 'manual', newPerDay: 7 }, 450, '2026-12-11')).toBe(7)
   })
 })
 
@@ -202,8 +179,6 @@ describe('lekcja z różnymi zadaniami', () => {
     const now = new Date('2026-12-15T12:00:00').getTime()
     const q: QItem[] = [{ key: '5', wordId: 5, dir: 'r', isNew: false, step: 'order', miss: 0 }, px]
     const l = { day: '2026-12-15', queue: q, goal: 2, units: 0, stats: { reviews: 0, fresh: 0, ok: 0 }, learned: [] }
-    expect(lessonPending(l, '2026-12-15')).toEqual({ fresh: 0, reviews: 1 })
-    expect(lessonPending({ ...l, queue: [px] }, '2026-12-15')).toEqual({ fresh: 0, reviews: 0 })
     expect(freshenQueue([px], {}, now)).toEqual([px])
     expect(lessonUnits([px, ...q])).toBe(3)
   })
@@ -223,11 +198,11 @@ describe('ocena powtórki jako zadania', () => {
 describe('słowa „ucz teraz”', () => {
   it('osobna lekcja „Wybrane słowa”, nawet z 1–2 słowami: nie łączą się z tematem', () => {
     const g = (id: number) => (id < 10 ? PRIO_GROUP : 'temat')
-    expect(lessonGroups([1, 20, 21, 22, 23], 10, g)).toEqual([[1], [20, 21, 22, 23]])
-    expect(lessonGroups([1, 2, 20, 21, 22, 23], 10, g)).toEqual([[1, 2], [20, 21, 22, 23]])
+    expect(splitLessons([1, 20, 21, 22, 23], g)).toEqual([[1], [20, 21, 22, 23]])
+    expect(splitLessons([1, 2, 20, 21, 22, 23], g)).toEqual([[1, 2], [20, 21, 22, 23]])
     // krótki temat dalej łączy się z następnym
     const t = (id: number) => (id < 10 ? PRIO_GROUP : id < 30 ? 'a' : 'b')
-    expect(lessonGroups([1, 20, 30, 31, 32], 10, t)).toEqual([[1], [20, 30, 31, 32]])
+    expect(splitLessons([1, 20, 30, 31, 32], t)).toEqual([[1], [20, 30, 31, 32]])
   })
 })
 

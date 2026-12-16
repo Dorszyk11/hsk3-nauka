@@ -5,16 +5,16 @@ import { go } from '../lib/router'
 import { buildQueue, dropUnknown, freshenQueue, lessonUnits, relearnStep, reviewRating, scheduleStep, type QItem } from '../lib/session'
 import { gradeRating } from '../lib/learn'
 import { intervalLabel, preview, RATINGS, type Rating } from '../lib/srs'
-import { cards, finishLesson, lesson, saveLesson, settings } from '../lib/store'
-import { addReport, groupOf, lessonsDoneToday, lessonsLeftToday, newLeft, queueNew, rateCard, syncPlan, today, undoRate, type Undo } from '../lib/actions'
-import { lessonGroups, lessonTopic } from '../lib/plan'
+import { cards, finishLesson, saveLesson, settings } from '../lib/store'
+import { addReport, currentLesson, groupOf, lessonLeftToday, nextFresh, nextLessonPlan, now as clock, rateCard, rescuable, streak, syncPlan, today, undoRate, type Undo } from '../lib/actions'
+import { lessonTopic } from '../lib/plan'
 import { TOPIC_OF, TOPICS, topicLabel } from '../lib/topics'
 import { speak } from '../lib/tts'
 import { PenMark, Ruby, Sheet, SpeakBtn, Tianzige, toast, tr } from '../components/bits'
 import { GoalBar } from '../components/goal'
 import { IClose, IFlag, IUndo } from '../components/icons'
 import type { SavedLesson, Word } from '../lib/types'
-import { dayKey, LESSON_NEW, LESSON_REVIEWS, plural, practiceCount, REVIEW_LESSON } from '../lib/core'
+import { addDays, daysOf, plural, practiceCount } from '../lib/core'
 import { BuildCard, ChoiceCard, IntroCard, levelTag, PinyinSlot, TypeCard } from './StudySteps'
 import { GapCard, MeaningCard, OrderCard, PairsCard, PinyinCard } from './DrillCards'
 
@@ -23,37 +23,46 @@ const PEN: Record<Rating, 'bad' | 'half' | 'ok'> = { 1: 'bad', 2: 'half', 3: 'ok
 
 let seq = 0
 
-/**
- * Lekcja z dzisiaj, która jeszcze trwa (wraca do tej samej karty), albo nowa: do 5 nowych słów z jednego tematu
- * i do 6 powtórek, same powtórki do 15. Dodatkowa lekcja: następna porcja tematu ponad plan, bez powtórek.
- */
+/** Dzisiejsza lekcja, dodatkowa (po celu) albo za wczoraj (ratowanie serii). */
+export type Mode = 'today' | 'extra' | 'rescue'
+
 const known = (id: number) => WORD_BY_ID.has(id)
 
-function startLesson(extra: boolean): { id: number; lesson: SavedLesson } {
-  const now = Date.now()
-  const day = dayKey(now)
-  const saved = lesson.value
-  if (saved && saved.day === day && saved.queue.length) {
+/**
+ * Lekcja z dzisiaj, która jeszcze trwa (wraca do tej samej karty), albo nowa według `nextLessonPlan`: do 5 nowych słów
+ * z jednego tematu i do 15 powtórek. Każda następna lekcja bierze kolejną porcję, więc wczorajsza i dzisiejsza to
+ * dwie różne lekcje. Po zrobionej dzisiejszej lekcji kolejne są tylko na życzenie (`extra`, `rescue`).
+ */
+function startLesson(mode: Mode): { id: number; lesson: SavedLesson } {
+  clock.value = Date.now()
+  const now = clock.value
+  const day = today.value
+  const saved = currentLesson.value
+  if (saved) {
     const queue = dropUnknown(freshenQueue(saved.queue, cards.value, now), known)
     if (queue.length) {
       const l = { ...saved, queue }
       void saveLesson(l)
       return { id: ++seq, lesson: l }
     }
+    void saveLesson(null)
   }
+  const rescue = mode === 'rescue' && rescuable.value > 0
+  const on = rescue || mode === 'extra' || lessonLeftToday.value > 0
   const genius = settings.value.genius
-  const fresh = lessonGroups(queueNew.value, extra ? LESSON_NEW : newLeft.value, groupOf)[0] ?? []
+  const fresh = on ? nextFresh.value : []
   const topic = fresh.length ? lessonTopic(fresh, groupOf) : undefined
   // tylko karty słów z listy (karta usuniętego słowa nie może wywrócić lekcji)
   const all = Object.fromEntries(Object.entries(cards.value).filter(([k]) => known(parseInt(k, 10))))
   const ctx = makeCtx(WORDS, (id) => !!all[String(id)])
   const vary = (q: QItem) => varyStep(q, WORD_BY_ID.get(q.wordId)!, ctx, Math.random, genius)
-  const base = buildQueue(extra ? {} : all, fresh, now, { genius, maxReviews: fresh.length ? LESSON_REVIEWS : REVIEW_LESSON, vary })
+  const base = buildQueue(on ? all : {}, fresh, now, { genius, maxReviews: nextLessonPlan.value.reviews, vary })
   const inLesson = new Set(base.map((q) => q.wordId))
   const extraItems = genius ? [] : practiceItems(practicePool(topic, inLesson), ctx, practiceCount(fresh.length), Math.random)
   const queue = dropUnknown([...base, ...extraItems], known)
   const l: SavedLesson = { day, queue, goal: lessonUnits(queue), units: 0, stats: { reviews: 0, fresh: 0, ok: 0 }, learned: [] }
   if (topic) l.topic = topic
+  if (rescue) l.rescue = { day: addDays(day, -1), from: now }
   void saveLesson(queue.length ? l : null)
   syncPlan()
   return { id: ++seq, lesson: l }
@@ -73,12 +82,12 @@ function practicePool(topic: string | undefined, inLesson: Set<number>): Word[] 
     .map((x) => x.w)
 }
 
-export function Study({ extra = false }: { extra?: boolean }) {
-  const [run, setRun] = useState(() => startLesson(extra))
-  return <Lesson key={run.id} init={run.lesson} onNext={() => setRun(startLesson(false))} />
+export function Study({ mode = 'today' }: { mode?: Mode }) {
+  const [run, setRun] = useState(() => startLesson(mode))
+  return <Lesson key={run.id} init={run.lesson} onNext={(m) => setRun(startLesson(m))} />
 }
 
-function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
+function Lesson({ init, onNext }: { init: SavedLesson; onNext: (mode: Mode) => void }) {
   const [st, setSt] = useState(init)
   const [flipped, setFlipped] = useState(false)
   const [showPy, setShowPy] = useState(settings.value.pinyinOpen)
@@ -111,7 +120,7 @@ function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
     if (next.queue.length) void saveLesson(next)
     else if (!finished.current) {
       finished.current = true
-      void finishLesson(next.day)
+      void finishLesson(next)
     }
     syncPlan()
     setMark(null)
@@ -202,7 +211,7 @@ function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
   // inaczej wczorajsza lekcja liczyłaby się do wczoraj
   const day = today.value
   useEffect(() => {
-    if (day !== st.day && st.queue.length) onNext()
+    if (day !== st.day && st.queue.length) onNext('today')
   }, [day])
 
   if (!item || !word) return <LessonEnd st={st} onNext={onNext} />
@@ -221,7 +230,7 @@ function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
       <button class="icon-btn" aria-label="Cofnij ostatnią odpowiedź" disabled={!undos.length} onClick={undo} style={{ opacity: undos.length ? 1 : 0.3 }}>
         <IUndo />
       </button>
-      {st.topic && <div class="lesson-topic">{topicLabel(st.topic)}</div>}
+      {(st.rescue || st.topic) && <div class="lesson-topic">{[st.rescue && 'Wczorajsza lekcja', st.topic && topicLabel(st.topic)].filter(Boolean).join(' · ')}</div>}
     </div>
   )
 
@@ -368,10 +377,11 @@ function Lesson({ init, onNext }: { init: SavedLesson; onNext: () => void }) {
   )
 }
 
-/** Koniec lekcji: nowe słowa z tej lekcji, wynik powtórek, cel dnia i następna lekcja. */
-function LessonEnd({ st, onNext }: { st: SavedLesson; onNext: () => void }) {
-  const done = lessonsDoneToday.value
-  const left = lessonsLeftToday.value
+/** Koniec lekcji: nowe słowa z tej lekcji, wynik powtórek, cel dnia albo uratowana seria. */
+function LessonEnd({ st, onNext }: { st: SavedLesson; onNext: (mode: Mode) => void }) {
+  const left = lessonLeftToday.value
+  const lost = rescuable.value
+  const days = streak.value
   if (st.goal === 0) {
     return (
       <main class="screen full">
@@ -385,7 +395,7 @@ function LessonEnd({ st, onNext }: { st: SavedLesson; onNext: () => void }) {
         <div class="empty" style={{ flex: 1 }}>
           <span class="han">好</span>
           <h2 style={{ margin: '0 0 8px' }}>Na dziś nic więcej</h2>
-          <p>Wszystkie lekcje zrobione. Kolejne słowa czekają na jutro.</p>
+          <p>Dzisiejsza lekcja zrobiona. Kolejne słowa czekają na jutro.</p>
         </div>
         <div class="stack">
           <button class="btn primary block" onClick={() => go('/today')}>
@@ -412,12 +422,11 @@ function LessonEnd({ st, onNext }: { st: SavedLesson; onNext: () => void }) {
         <span class="han" aria-hidden="true">
           好
         </span>
-        <h2>{left === 0 ? 'Cel na dziś zrobiony' : `Lekcja ${done} z ${done + left} zrobiona`}</h2>
-        <GoalBar done={done} left={left} />
+        <h2>{st.rescue ? 'Seria uratowana' : 'Cel na dziś zrobiony'}</h2>
+        {!st.rescue && <GoalBar fill={1} />}
         <p class="muted">
-          {left === 0
-            ? `${done} ${plural(done, 'lekcja', 'lekcje', 'lekcji')} dzisiaj. Kolejne słowa jutro.`
-            : `Na dziś ${plural(left, 'została', 'zostały', 'zostało')} jeszcze ${left} ${plural(left, 'lekcja', 'lekcje', 'lekcji')}.`}
+          {days > 0 && `${days} ${plural(days, 'dzień', 'dni', 'dni')} nauki z rzędu. `}
+          {left > 0 ? 'Została jeszcze dzisiejsza lekcja.' : lost > 0 ? `Zrób jeszcze wczorajszą lekcję, a uratujesz serię ${daysOf(lost)}.` : 'Kolejne słowa jutro.'}
         </p>
         {topic && (
           <p class="topic-progress">
@@ -447,10 +456,10 @@ function LessonEnd({ st, onNext }: { st: SavedLesson; onNext: () => void }) {
         )}
       </div>
       <div class="stack">
-        {left > 0 ? (
+        {left > 0 || lost > 0 ? (
           <>
-            <button class="btn primary block" onClick={onNext}>
-              Następna lekcja
+            <button class="btn primary block" onClick={() => onNext(left > 0 ? 'today' : 'rescue')}>
+              {left > 0 ? 'Dzisiejsza lekcja' : 'Zrób wczorajszą lekcję'}
             </button>
             <button class="btn ghost block" onClick={() => go('/today')}>
               Na razie wystarczy
